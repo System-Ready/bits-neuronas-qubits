@@ -1,0 +1,175 @@
+<!-- ===================== 5 · AGENTES Y RAZONAMIENTO ===================== -->
+<section class="slide bloque" data-bloque="5 · Agentes y razonamiento simulado" data-inicio="165">
+  <div class="img-bloque" style="background-image:url(img/generadas/05_portada.jpg), url(img/libros/img_05_02_chain_of_thought.jpg)"></div>
+  <div class="hora">2:45</div>
+  <div class="num">5</div>
+  <h1>Agentes y razonamiento simulado</h1>
+  <p class="lema">Las novedades de los últimos dos años: qué cambian y qué no</p>
+  <aside class="notas"><p>Vuelta del descanso. Primero responde a la pregunta del descanso (diapositiva siguiente). Energía alta: es el momento más difícil de la sesión.</p></aside>
+</section>
+
+<section class="slide" data-t="Paradoja de Moravec">
+  <div class="etiqueta">la pregunta del descanso</div>
+  <h2>¿Ajedrez o doblar una camiseta?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">El ajedrez lo resolvimos en <b>1997</b>.</p>
+      <p class="f">Doblar ropa arrugada sigue siendo un reto para los robots de hoy.</p>
+      <p class="f cita" style="font-size:40px">Lo difícil es fácil y lo fácil es difícil.</p>
+      <p class="f autor" style="padding-left:58px">— paradoja de Moravec (1988)</p>
+    </div>
+    <img class="img f" src="img/libros/hojalata.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Lo que a nosotros nos cuesta (cálculo, ajedrez) es reciente en la evolución; lo que nos parece trivial (percibir, manipular) lleva cientos de millones de años de optimización. Abre el tema: no todos los problemas son difíciles de la misma manera.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un agente">
+  <h2>De conversar a actuar: los agentes</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 800 560" style="width:100%">
+      <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8eef4"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <circle cx="400" cy="280" r="110" fill="#0c131b" stroke="#ff3d9a" stroke-width="4"/>
+        <text x="400" y="272" fill="#ff3d9a" font-size="34">LLM</text><text x="400" y="310" fill="#8fa1b3" font-size="20">predice tokens</text>
+        <rect x="290" y="20" width="220" height="70" rx="12" fill="#0c131b" stroke="#2fe0d0" stroke-width="3"/><text x="400" y="64" fill="#2fe0d0" font-size="26">1 · planear</text>
+        <rect x="600" y="245" width="190" height="70" rx="12" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="695" y="289" fill="#ffb020" font-size="26">2 · actuar</text>
+        <rect x="290" y="470" width="220" height="70" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/><text x="400" y="514" fill="#7cf06a" font-size="26">3 · observar</text>
+        <rect x="10" y="245" width="190" height="70" rx="12" fill="#0c131b" stroke="#a98bff" stroke-width="3"/><text x="105" y="289" fill="#a98bff" font-size="26">4 · recordar</text>
+        <path d="M510 60 Q680 80 690 240" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M690 318 Q680 480 512 505" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M288 505 Q120 480 110 320" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M110 243 Q120 80 288 60" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <text x="760" y="200" fill="#8fa1b3" font-size="18" text-anchor="end">buscar · programar</text>
+        <text x="760" y="360" fill="#8fa1b3" font-size="18" text-anchor="end">ejecutar · enviar</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">Un agente es un LLM metido en un <b>bucle</b>, con <span class="a">herramientas</span>: buscador, intérprete de código, navegador, correo, otras IA…</p>
+      <p class="f">Puede encadenar decenas o cientos de pasos sin intervención humana.</p>
+      <p class="f tenue">Programar una aplicación entera, investigar un tema, operar un ordenador.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>El progreso es real y rapidísimo. No se trata de minimizarlo. Pero ¿qué hay en el centro del bucle? El mismo predictor de tokens.</p></aside>
+</section>
+
+<section class="slide" data-t="Los errores se multiplican">
+  <h2>Cuando los pasos se encadenan, los errores <em>se multiplican</em></h2>
+  <table class="t" style="max-width:1400px">
+    <tr><th>acierto en cada paso</th><th>10 pasos</th><th>50 pasos</th><th>100 pasos</th></tr>
+    <tr class="f"><td class="mono">99 %</td><td class="v">90 %</td><td class="a">61 %</td><td class="m">37 %</td></tr>
+    <tr class="f"><td class="mono">95 %</td><td class="a">60 %</td><td class="m">8 %</td><td class="m">0,6 %</td></tr>
+    <tr class="f"><td class="mono">90 %</td><td class="m">35 %</td><td class="m">0,5 %</td><td class="m">≈ 0 %</td></tr>
+  </table>
+  <p class="f mt">Probabilidad de que <b>todos</b> los pasos salgan bien (si son independientes).</p>
+  <aside class="notas"><p>0,95¹⁰ ≈ 0,60; 0,95⁵⁰ ≈ 0,077; 0,99¹⁰⁰ ≈ 0,37. Simplificación: los agentes buenos detectan y corrigen errores, y eso mejora mucho las cifras. Pero la intuición es correcta: la fiabilidad por paso es lo que manda. Un agente no arregla la falta de comprensión: la multiplica por el número de pasos.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Agentes: el motor es el mismo">
+  <p class="grande">Los agentes amplían lo que el modelo <span class="r">puede hacer</span>.<br>No cambian lo que el modelo <span class="r">es</span>.</p>
+  <p class="f tenue mt" style="font-size:34px">Sin mundo, sin aprendizaje continuo, sin anclaje en la verdad: ahora con manos.</p>
+  <aside class="notas"><p>Vuelve sobre la lista del bloque 4. Ninguno de los cinco problemas se resuelve con un bucle. Algunos se agravan (responsabilidad: ¿quién respondió al correo?).</p></aside>
+</section>
+
+<section class="slide" data-t="Modelos de razonamiento">
+  <div class="etiqueta">desde 2024</div>
+  <h2>Los modelos de «razonamiento»</h2>
+  <ul>
+    <li class="f">Se entrenan con <span class="m">refuerzo</span> sobre su propia cadena de pensamiento</li>
+    <li class="f">Se les premia por acertar en tareas <b>verificables</b>: problemas matemáticos, programas que deben pasar pruebas</li>
+    <li class="f">Generan largos razonamientos intermedios, revisan pasos, se corrigen</li>
+    <li class="f">Mejoran muchísimo en matemáticas, programación y ciencia</li>
+  </ul>
+  <aside class="notas"><p>Anexo de nuestro libro, «Modelos de razonamiento y memoria externa». Es un avance genuino. La pregunta es filosófica y técnica a la vez: ¿razonan o simulan razonar?</p></aside>
+</section>
+
+<section class="slide" data-t="Razonamiento simulado">
+  <div class="cols">
+    <div>
+      <div class="etiqueta">razonamiento simulado</div>
+      <h2>Un borrador que se lee a sí mismo</h2>
+      <p class="f">La cadena de pensamiento es <b>texto generado</b> que el modelo vuelve a leer.</p>
+      <p class="f">Funciona: escribir pasos intermedios da más «espacio de cálculo».</p>
+      <p class="f">Pero se ha documentado que la cadena <span class="m">no siempre refleja</span> cómo se llegó a la respuesta.</p>
+    </div>
+    <img class="img" src="img/libros/img_05_02_chain_of_thought.jpg" alt="">
+  </div>
+  <aside class="notas"><p>«Siguen siendo estrategias de generación y de agregación estadística: no introducen un sujeto que busque la necesidad de lo que afirma» (anexo). Estudios de fidelidad de la cadena de pensamiento han mostrado que los modelos a veces usan pistas que luego no mencionan.</p></aside>
+</section>
+
+<section class="slide" data-t="Calcular no es demostrar">
+  <h2>Calcular no es lo mismo que demostrar</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Cálculo</h3>
+      <p class="mono" style="font-size:40px">3.847 × 2.916 = ?</p>
+      <p>Un procedimiento mecánico. Una calculadora de 1 € lo hace sin error, siempre.</p>
+      <p class="tenue peq">Un LLM lo hace token a token, y con números largos puede fallar.</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>Deducción</h3>
+      <p class="mono" style="font-size:40px">√2 no es una fracción</p>
+      <p>Encontrar <b>por qué</b> tiene que ser así, para todos los casos, sin excepción.</p>
+      <p class="tenue peq">Ninguna calculadora puede. Exige ver la necesidad.</p>
+    </div>
+  </div>
+  <p class="f mt">Las habilidades de cálculo no son lo mismo que las habilidades matemáticas.</p>
+  <aside class="notas"><p>3.847 × 2.916 = 11.217.852. Pregunta: ¿qué es más «inteligente»? Paradójicamente, a los LLM se les dan mejor las demostraciones que los cálculos largos, porque las demostraciones abundan en los textos y los cálculos concretos no.</p></aside>
+</section>
+
+<section class="slide" data-t="La solución: delegar">
+  <h2>La solución práctica: que la neurona llame al bit</h2>
+  <div class="cols">
+    <div>
+      <p class="f">¿Cálculo? El modelo escribe un programa y <b>lo ejecuta</b> un ordenador clásico.</p>
+      <p class="f">¿Demostración? El modelo propone y un <span class="c">verificador formal</span> (Lean, Coq…) comprueba cada paso con lógica estricta.</p>
+      <p class="f">2024–2025: sistemas así alcanzan nivel de medalla en la Olimpiada Matemática Internacional.</p>
+    </div>
+    <div class="tarjeta a f">
+      <h3>Fijaos</h3>
+      <p>La <b>necesidad</b> la pone el verificador, no la red neuronal. El éxito viene de <em>combinar</em> dos modelos de computación distintos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>AlphaProof y AlphaGeometry (DeepMind, plata en 2024); en 2025, modelos de Google DeepMind y OpenAI anunciaron nivel de oro. Primera aparición clara de la idea final: cada carga, al modelo de computación donde es más eficiente y fiable. Neuronas que proponen, bits que verifican. Faltan los qubits.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Coherencia no es necesidad">
+  <div class="cols it" style="width:100%">
+    <img class="img" src="img/libros/img_05_03_coherencia_vs_necesidad.jpg" alt="">
+    <p class="cita" style="font-size:52px">La coherencia de un texto no es la necesidad de una demostración.</p>
+  </div>
+  <aside class="notas"><p>Idea del capítulo 5 de <i>Máquinas que aprenden de nosotros</i>: la fe que busca entender, el razonamiento que busca la necesidad. Un texto puede ser perfectamente coherente y falso.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 4: humanos contra la máquina">
+  <div class="sello">🧠 encargo 4 · individual · 5 min</div>
+  <h2 style="margin-bottom:20px">Humanos contra la máquina</h2>
+  <div class="cols" style="align-items:start">
+    <div>
+      <div class="tarjeta a"><h3>Problema A</h3><p>Un granjero quiere cruzar un río con una cabra. Tiene una barca en la que caben él y un animal. ¿Cuántos viajes necesita como mínimo?</p></div>
+      <div class="tarjeta a mt"><h3>Problema B</h3><p>Alicia tiene 3 hermanos y 2 hermanas. ¿Cuántas hermanas tiene un hermano de Alicia?</p></div>
+    </div>
+    <div>
+      <p class="peq">1. Respondedlo <b>vosotros</b> (en el chat, en privado al ponente).</p>
+      <p class="peq">2. Preguntádselo a un chatbot (el que uséis). Copiad su respuesta.</p>
+      <p class="peq">3. ¿Coinciden? ¿Cómo «razonó»?</p>
+      <div class="crono mt" data-min="5"></div>
+    </div>
+  </div>
+  <aside class="notas">
+    <p>Soluciones: A = <b>un viaje</b> (no hay lobo ni col). B = <b>3</b> (sus 2 hermanas más la propia Alicia).</p>
+    <p>Muchos modelos (sobre todo sin razonamiento) responden a A con la solución larga del acertijo clásico del lobo, la cabra y la col. B es del estudio «Alice in Wonderland» (Nezhurina et al., 2024), que mostró fallos sistemáticos en muchos modelos. Los modelos de razonamiento recientes suelen acertar ambos: si aciertan, también es un dato interesante para debatir.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Debrief: reconocer la forma">
+  <h2>¿Qué ha pasado?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Cuando fallan, suele ser porque <b>reconocen la forma</b> de un problema famoso y aplican su solución.</p>
+      <p class="f">Cuando aciertan, ¿lo han entendido o han visto suficientes variaciones?</p>
+      <p class="f">Y nosotros, ¿cómo sabemos que lo hemos entendido?</p>
+    </div>
+    <div class="tarjeta m f"><h3>La siguiente pregunta</h3><p>Supongamos que un sistema <b>entiende perfectamente</b> un problema. ¿Basta eso para resolverlo?</p></div>
+  </div>
+  <aside class="notas"><p>Ronda rápida con 2–3 personas: qué contestó su chatbot. Transición al bloque 6: entender ≠ poder resolver a escala.</p></aside>
+</section>

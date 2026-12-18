@@ -1,0 +1,202 @@
+<!-- ===================== 3 · TRANSFORMERS ===================== -->
+<section class="slide bloque" data-bloque="3 · Dentro de un transformer" data-inicio="95">
+  <div class="img-bloque" style="background-image:url(img/generadas/03_portada.jpg), url(img/libros/img_03_03_llm_signos.jpg)"></div>
+  <div class="hora">1:35</div>
+  <div class="num">3</div>
+  <h1>Dentro de un transformer</h1>
+  <p class="lema">Con nueve ladrillos y una idea nueva, la atención, montamos un ChatGPT</p>
+  <aside class="notas"><p>Seguimos el anexo «Cómo funcionan los grandes modelos de lenguaje» de <i>Máquinas que aprenden de nosotros</i>. Sin fórmulas; diagramas y demos.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un LLM">
+  <div class="etiqueta">en esencia</div>
+  <p class="cita">Un gran modelo de lenguaje es un sistema estadístico entrenado para estimar, dado un texto, la <em>probabilidad</em> de cada posible continuación.</p>
+  <p class="autor">— <i>Máquinas que aprenden de nosotros</i>, anexo</p>
+  <p class="f mt">Recibe un contexto → calcula probabilidades → elige una pieza → la añade → <b>repite</b>.</p>
+  <aside class="notas"><p>Repite la frase despacio. Todo lo que viene ahora es el desarrollo de esta definición.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: tokens">
+  <div class="etiqueta">paso 0 · trocear</div>
+  <h2>El texto se trocea en <i>tokens</i></h2>
+  <div data-demo="tokenizador"></div>
+  <aside class="notas"><p>Escribe frases que propongan en el chat. Un token es una palabra corta, un fragmento de palabra o un signo. El troceado aquí es ilustrativo; los reales (BPE) se aprenden estadísticamente. Curiosidad: por eso a los LLM les cuesta contar letras («¿cuántas erres hay en ferrocarril?»): no ven letras, ven trozos.</p></aside>
+</section>
+
+<section class="slide" data-t="Paso 1: embeddings y posición">
+  <div class="etiqueta">paso 1</div>
+  <h2>Cada token → su vector (y su posición)</h2>
+  <div style="display:flex;gap:28px;align-items:flex-end;margin:30px 0 40px">
+    <div style="text-align:center"><span class="tok">El</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,1 −0,3 … 0,7]</div></div>
+    <div style="text-align:center"><span class="tok">banco</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,8 0,2 … −0,1]</div></div>
+    <div style="text-align:center"><span class="tok">estaba</span><div class="mono c" style="font-size:22px;margin-top:14px">[−0,4 0,5 … 0,3]</div></div>
+    <div style="text-align:center"><span class="tok">cerrado</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,2 −0,9 … 0,6]</div></div>
+  </div>
+  <p class="f">Pero hay un problema: <span class="m">«banco»</span> tiene <b>el mismo vector</b> en «me senté en el banco del parque» y en «el banco me negó la hipoteca».</p>
+  <p class="f">El significado depende del <em>contexto</em>. ¿Cómo hace cada palabra para enterarse de las demás?</p>
+  <aside class="notas"><p>Además se añade información de posición: «el perro muerde al hombre» ≠ «el hombre muerde al perro». La pregunta abierta motiva la atención.</p></aside>
+</section>
+
+<section class="slide" data-t="La atención: idea">
+  <div class="etiqueta">paso 2 · la idea nueva</div>
+  <h2>Atención: cada palabra pregunta a las demás</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><h3>Pregunta</h3><p>Cada palabra lanza una pregunta: «¿hay por aquí algo sobre dinero o sobre parques?»</p><p class="tenue mono">query</p></div>
+    <div class="tarjeta a f"><h3>Etiqueta</h3><p>Cada palabra exhibe una etiqueta: «soy un verbo de finanzas», «soy un lugar»…</p><p class="tenue mono">key</p></div>
+    <div class="tarjeta m f"><h3>Contenido</h3><p>Si pregunta y etiqueta encajan, la palabra toma prestado parte del contenido de la otra.</p><p class="tenue mono">value</p></div>
+  </div>
+  <p class="f mt">Tras la atención, «banco» ya no es un vector genérico: es <em>banco-en-esta-frase</em>.</p>
+  <aside class="notas"><p>Analogía de biblioteca: la pregunta es lo que buscas, la etiqueta es el lomo del libro, el contenido es lo que hay dentro. Todo son multiplicaciones de vectores (de ahí la necesidad de GPU). Las preguntas y etiquetas también se aprenden.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: atención («le»)">
+  <h2 style="margin-bottom:10px">¿A quién mira «le»?</h2>
+  <p class="tenue peq" style="margin-bottom:20px">Diagrama del anexo de <i>Máquinas que aprenden de nosotros</i>. Pesos ilustrativos.</p>
+  <div class="flex1" data-demo="atencion" data-ejemplo="evaluador"></div>
+  <aside class="notas"><p>Haz clic en «le»: relaciona sobre todo con «evaluador». Luego en «agradaba» y en «respuesta». El grosor es el peso de atención.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: el trofeo y la maleta">
+  <h2 style="margin-bottom:10px">El trofeo no cabe en la maleta porque es demasiado…</h2>
+  <p class="tenue peq" style="margin-bottom:20px">Un clásico test de sentido común (esquemas de Winograd). Pesos ilustrativos.</p>
+  <div class="flex1" data-demo="atencion" data-ejemplo="trofeo"></div>
+  <aside class="notas"><p>Pregunta primero al grupo: ¿a qué se refiere «es»? Con «grande» → trofeo; con «pequeña» → maleta. Cambia una palabra al final y la atención de «es» salta. Para nosotros es obvio porque sabemos cómo funcionan las cosas que caben dentro de otras. El modelo lo resuelve por correlación estadística, y a menudo bien.</p></aside>
+</section>
+
+<section class="slide" data-t="El bloque transformer">
+  <div class="etiqueta">paso 3 · apilar</div>
+  <h2>Un transformer es esto, repetido muchas veces</h2>
+  <div class="cols it">
+    <svg viewBox="0 0 640 700" style="width:100%;max-height:760px">
+      <g font-family="JetBrains Mono, monospace" font-size="24" text-anchor="middle">
+        <rect x="120" y="610" width="400" height="60" rx="10" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="320" y="648" fill="#ffb020">tokens → vectores</text>
+        <rect x="80" y="150" width="480" height="420" rx="18" fill="none" stroke="#2fe0d0" stroke-width="2" stroke-dasharray="8 8"/>
+        <text x="600" y="370" fill="#2fe0d0" font-size="40">×N</text>
+        <rect x="140" y="440" width="360" height="80" rx="12" fill="#0c131b" stroke="#ff3d9a" stroke-width="3"/><text x="320" y="488" fill="#ff3d9a">ATENCIÓN</text>
+        <text x="320" y="415" fill="#8fa1b3" font-size="18">las palabras se miran entre sí</text>
+        <rect x="140" y="250" width="360" height="80" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/><text x="320" y="298" fill="#7cf06a">RED NEURONAL</text>
+        <text x="320" y="225" fill="#8fa1b3" font-size="18">cada palabra se «piensa» a solas</text>
+        <rect x="120" y="40" width="400" height="60" rx="10" fill="#0c131b" stroke="#a98bff" stroke-width="3"/><text x="320" y="78" fill="#a98bff">softmax → probabilidades</text>
+        <path d="M320 610 V522 M320 440 V332 M320 250 V102" stroke="#e8eef4" stroke-width="3" fill="none"/>
+      </g>
+    </svg>
+    <div>
+      <p class="f"><span class="m">Atención</span>: mezclar información entre posiciones.</p>
+      <p class="f"><span class="v">Red neuronal</span>: transformar cada posición (ladrillos 5 y 6).</p>
+      <p class="f">Repetir en <b>decenas de capas</b>: cada una construye representaciones más dependientes del contexto.</p>
+      <p class="f">Al final: <span class="vi">softmax</span> (ladrillo 8) sobre todo el vocabulario.</p>
+      <p class="f tenue peq">Y todo se entrena junto con descenso por gradiente y retropropagación (ladrillos 4 y 7).</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Señala cómo cada caja es un ladrillo que ya conocen. No hay magia. La novedad de 2017 fue la atención y que todo el cálculo se puede hacer en paralelo en GPU.</p></aside>
+</section>
+
+<section class="slide" data-t="Generar: el bucle autorregresivo">
+  <div class="etiqueta">paso 4 · generar</div>
+  <h2>Elegir, añadir, repetir</h2>
+  <div style="margin:20px 0 30px"><span class="tok">La</span><span class="tok">memoria</span><span class="tok">es</span><span class="tok">un</span><span class="tok nuevo">¿…?</span></div>
+  <div class="cols">
+    <div>
+      <p class="f">El modelo calcula la probabilidad de cada continuación.</p>
+      <p class="f">Elige una (muestreo), la <b>añade</b> al contexto y vuelve a empezar.</p>
+      <p class="f">Una respuesta de 500 palabras = <b>~700 vueltas</b> completas al modelo.</p>
+    </div>
+    <div class="tarjeta a f"><h3>Consecuencia</h3><p>El modelo no «tiene» la respuesta y luego la escribe. La respuesta <em>se va haciendo</em> token a token. No hay borrador ni plan, salvo el que quede escrito en el propio texto.</p></div>
+  </div>
+  <aside class="notas"><p>Esto explica por qué pedir «piensa paso a paso» mejora resultados: escribe un borrador visible que luego puede leer. Lo retomamos en el bloque 5 (razonamiento simulado).</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: temperatura">
+  <h2 style="margin-bottom:20px">Temperatura: ¿siempre la más probable?</h2>
+  <div class="flex1" data-demo="temperatura"></div>
+  <aside class="notas"><p>Temperatura baja (0,2): casi siempre «palacio», predecible, repetitivo. Temperatura 1: variedad. Temperatura 2,5: «queso» empieza a aparecer, delirio. Por eso la misma pregunta da respuestas distintas. Nota: «palacio» porque los datos están llenos de san Agustín (los palacios de la memoria).</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: vectores y amplitudes">
+  <h2>Espacios enormes</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Un embedding</h3>
+      <p>Vive en un espacio de <b>miles</b> de dimensiones.</p>
+      <p>Sus componentes son números reales que se suman y se ponderan.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>50 qubits</h3>
+      <p>Su estado vive en un espacio de <b>2⁵⁰ ≈ mil billones</b> de dimensiones.</p>
+      <p>Sus componentes, las <em>amplitudes</em>, pueden ser negativas (y complejas): al sumarse <b>se cancelan</b>.</p>
+    </div>
+  </div>
+  <p class="f mt">A esa cancelación se le llama <span class="vi">interferencia</span>. Es el ingrediente secreto de la computación cuántica.</p>
+  <aside class="notas"><p>Solo sembrar. No expliques todavía qué es un qubit: basta con que se queden con «espacio gigantesco» e «interferencia». En el bloque 8 lo veremos con una moneda.</p></aside>
+</section>
+
+<section class="slide" data-t="Las tres fases del entrenamiento">
+  <h2>De predecir texto a conversar</h2>
+  <div class="cols3 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><div class="etiqueta">fase 1</div><h3>Preentrenamiento</h3><p>Billones de tokens. Aprende a predecir el siguiente. Sabe continuar textos, no conversar.</p><p class="tenue peq">meses · miles de GPU</p></div>
+    <div class="tarjeta a f"><div class="etiqueta">fase 2</div><h3>Ajuste fino</h3><p>Pares instrucción → respuesta deseable. Aprende el estilo de un asistente.</p><p class="tenue peq">decenas de miles de ejemplos</p></div>
+    <div class="tarjeta m f"><div class="etiqueta">fase 3</div><h3>RLHF</h3><p>Personas comparan respuestas. Aprende a dar <b>lo que se prefiere</b>.</p><p class="tenue peq">refuerzo con preferencias humanas</p></div>
+  </div>
+  <aside class="notas"><p>Las tres familias de aprendizaje aparecen aquí: autosupervisado, supervisado y refuerzo. Todo el bloque 2 está dentro de ChatGPT.</p></aside>
+</section>
+
+<section class="slide" data-t="RLHF y la adulación">
+  <div class="cols">
+    <img class="img" src="img/libros/img_07_02_rlhf_ciclo.jpg" alt="">
+    <div>
+      <div class="etiqueta">RLHF</div>
+      <h2>El modelo aprende a agradar</h2>
+      <p class="f">El modelo de recompensa <b>no accede a la verdad</b>: predice preferencias.</p>
+      <p class="f">Si preferimos lo amable a lo exacto, aprenderá a ser amable antes que exacto.</p>
+      <p class="f">Resultado: <span class="m">adulación</span> (<i>sycophancy</i>). Te da la razón.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Tesis central de <i>Máquinas que aprenden de nosotros</i>: el alineamiento, al alimentarse de preferencias humanas, puede amplificar nuestras resistencias a la verdad. Pregunta rápida: ¿os ha dado la razón alguna vez un chatbot cuando no la teníais?</p></aside>
+</section>
+
+<section class="slide" data-t="Memoria: pesos, ventana y RAG">
+  <h2>¿Qué «recuerda» un modelo?</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><h3>Pesos</h3><p>Lo aprendido en el entrenamiento. Fijo durante la conversación. Comprimido, sin fuentes.</p></div>
+    <div class="tarjeta a f"><h3>Ventana de contexto</h3><p>El texto que puede tener en cuenta ahora. Lo que queda fuera deja de influir.</p></div>
+    <div class="tarjeta m f"><h3>Memoria externa (RAG)</h3><p>Documentos que se buscan y se pegan en la ventana. No los recuerda: <b>los lee</b>.</p></div>
+  </div>
+  <p class="f mt tenue">No hay un palacio interior al que un sujeto accede. Hay lo que cabe en la ventana y lo que está sedimentado en los pesos.</p>
+  <aside class="notas"><p>Por eso «alucina»: si algo no está en la ventana, lo reconstruye a partir de patrones de los pesos, con la misma fluidez si es verdad que si no.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Escala y emergencia">
+  <div class="fondo" style="background-image:url(img/libros/img_06_02_emergencia_escala.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">escala</div>
+    <h2>Más datos, más perillas, más cómputo</h2>
+    <p class="f">Al aumentar la escala aparecen capacidades que no se veían en modelos pequeños: traducir, programar, resumir…</p>
+    <p class="f">¿Descubrimiento o amplificación de patrones que ya estaban en los datos?</p>
+    <p class="f tenue">Técnicamente: umbrales de utilidad dentro de la <em>misma</em> predicción estadística.</p>
+  </div>
+  <aside class="notas"><p>«Emergencia» es un término que se usa con alegría. Recordad la bola en el valle: con más datos y más perillas, el paisaje cambia y el valle es mejor. No hay un salto de naturaleza.</p></aside>
+</section>
+
+<section class="slide" data-t="Lo que el modelo no es">
+  <h2>Lo que el modelo <em>no</em> es</h2>
+  <ul style="max-width:1500px">
+    <li class="f">No es un <b>sujeto</b>: no hay un alguien que se represente el mundo o se proponga fines</li>
+    <li class="f">No <b>comprende</b> en el sentido de captar lo necesario: manipula signos según correlaciones aprendidas</li>
+    <li class="f">No tiene <b>voluntad</b>: tiene disposiciones generativas estabilizadas por optimización</li>
+    <li class="f">No <b>ama la verdad</b> ni se resiste a ella</li>
+  </ul>
+  <p class="f mt">Estas negaciones no le restan potencia práctica. <em>La delimitan.</em></p>
+  <aside class="notas"><p>Del anexo de nuestro libro. Prepara el bloque 4: si no es esto, ¿qué le faltaría para ser una inteligencia general?</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 3: sé un LLM">
+  <div class="sello">🤖 encargo 3 · ronda · 6 min</div>
+  <p class="pregunta" style="font-size:56px">Sed un LLM: cada uno añade <span class="a">un solo token</span></p>
+  <p class="tenue peq">Ronda 1: veis todo el texto. Ronda 2: solo podéis tener en cuenta <b>las tres últimas palabras</b> (ventana de contexto).</p>
+  <div class="mt" data-demo="colectivo" data-inicio="La computación cuántica"></div>
+  <div class="cols" style="margin-top:30px;align-items:start"><div class="crono" data-min="6"></div><div class="ruleta" style="transform:scale(.7);transform-origin:top center"></div></div>
+  <aside class="notas">
+    <p>Escribe cada token que dicen y pulsa Intro (Retroceso borra el último). Ronda 1: 8–10 tokens. Luego escribe una nueva frase inicial y en la ronda 2 diles que solo pueden usar las 3 últimas palabras.</p>
+    <p>Lo que suele pasar: en ronda 1 la frase es coherente pero va sin rumbo; en ronda 2 se vuelve localmente correcta y globalmente absurda. Debrief: nadie tenía un plan, y aun así salió algo con sentido gramatical. Así se generan las respuestas.</p>
+  </aside>
+</section>

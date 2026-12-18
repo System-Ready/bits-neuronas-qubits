@@ -1,0 +1,199 @@
+<!-- ===================== 4 · IAG Y ÉTICA ===================== -->
+<section class="slide bloque" data-bloque="4 · Por qué no es (todavía) una IAG" data-inicio="120" data-acento="magenta">
+  <div class="img-bloque" style="background-image:url(img/generadas/04_portada.jpg), url(img/libros/img_12_02_hilemorfico.jpg)"></div>
+  <div class="hora">2:00</div>
+  <div class="num">4</div>
+  <h1>¿Por qué no es (todavía) una IAG?</h1>
+  <p class="lema">Lo que les falta a los modelos de lenguaje y lo que eso significa para nosotros</p>
+  <aside class="notas"><p>Basado en el capítulo 12 de <i>Máquinas que aprenden de nosotros</i>. Tono: ni cierre dogmático («jamás») ni metafísica fácil («ya está aquí»).</p></aside>
+</section>
+
+<section class="slide" data-t="Qué se entiende por IAG">
+  <div class="etiqueta">inteligencia artificial general</div>
+  <h2>¿Qué se le pide a una IAG?</h2>
+  <ul>
+    <li class="f">Rendimiento igual o superior al humano en la <b>mayoría</b> de las tareas cognitivas</li>
+    <li class="f"><b>Transferir</b> lo aprendido de un dominio a otro</li>
+    <li class="f">Aprender <b>de forma continua</b>, con poca supervisión</li>
+    <li class="f"><b>Formular</b> problemas nuevos, no solo resolver los que le dan</li>
+  </ul>
+  <p class="f mt">Y bajo el debate, un supuesto poco examinado: <span class="m">que escalar los LLM lleva hasta ahí de forma natural</span>.</p>
+  <aside class="notas"><p>El capítulo 12 interroga ese supuesto. Pregunta al grupo (mano alzada): ¿quién cree que llegaremos a una IAG escalando lo que ya tenemos?</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Falta 1: el mundo">
+  <div class="fondo" style="background-image:url(img/libros/img_03_01_signos_palabras.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">lo que falta · 1</div>
+    <h2>El mundo</h2>
+    <p>Un LLM aprende de <b>lo que se ha escrito</b> sobre el mundo, no del mundo.</p>
+    <p class="f">Sabe que el fuego quema porque lo dicen millones de textos. Nunca se ha quemado.</p>
+    <p class="f tenue">Signos que remiten a signos: le falta el anclaje en la experiencia, el cuerpo, la acción.</p>
+  </div>
+  <aside class="notas"><p>El problema del anclaje (<i>grounding</i>). Los modelos multimodales y los robots lo atenúan, pero no lo resuelven: ver una foto del fuego tampoco es quemarse.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 2: aprender sin olvidar">
+  <div class="cols it">
+    <img class="img" src="img/libros/img_01_03_olvido_catastrofico.jpg" alt="">
+    <div>
+      <div class="etiqueta">lo que falta · 2</div>
+      <h2>Aprender sin olvidar</h2>
+      <p class="f">Los pesos se <b>congelan</b> tras el entrenamiento. Lo que le cuentas hoy, mañana no lo sabe.</p>
+      <p class="f">Si se reentrena con cosas nuevas, tiende a perder las antiguas: <span class="m">olvido catastrófico</span>.</p>
+      <p class="f tenue">Tú aprendes cada día sin borrar tu infancia.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>El aprendizaje continuo es un problema abierto. Las «memorias» de los asistentes actuales son notas que se pegan en la ventana (RAG), no aprendizaje.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 3: salir de la distribución">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">lo que falta · 3</div>
+      <h2>Salir del mapa</h2>
+      <p class="f">Funcionan muy bien <b>dentro</b> de la distribución de sus datos.</p>
+      <p class="f">Fuera de ella fallan, y lo hacen <span class="m">con la misma seguridad</span> con la que aciertan.</p>
+      <p class="f">Un problema conocido con una pequeña variación inédita puede romperlos.</p>
+    </div>
+    <img class="img" src="img/libros/img_04_03_fallos_ood.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Ejemplo clásico: el acertijo del granjero, el lobo, la cabra y la col, con una variación absurda (no hay lobo). Muchos modelos «resuelven» el acertijo original sin leer bien el enunciado. Lo reproduciremos en el encargo 4.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 4: eficiencia">
+  <div class="etiqueta">lo que falta · 4</div>
+  <h2>Aprender con pocos ejemplos</h2>
+  <div class="cols">
+    <div class="tarjeta c"><div class="cifra" style="font-size:90px">~10⁸</div><div class="cifra-pie">palabras que oye un niño hasta los diez años (orden de magnitud)</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:90px;color:var(--magenta)">~10¹³</div><div class="cifra-pie">tokens con los que se entrena un gran modelo actual</div></div>
+  </div>
+  <p class="f mt">Cien mil veces más datos para hablar como un niño… sin que sepa atarse los zapatos.</p>
+  <aside class="notas"><p>Órdenes de magnitud, no cifras exactas. Un niño ve un perro dos veces y lo reconoce para siempre. Esto será clave en el bloque 10: hay problemas (enfermedades raras) donde <b>no hay más datos</b>.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Falta 5: la verdad">
+  <div class="fondo" style="background-image:url(img/libros/img_10_01_alucinacion.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">lo que falta · 5</div>
+    <h2>Lo verdadero frente a lo verosímil</h2>
+    <p>El objetivo de entrenamiento premia la <b>continuación probable</b>, no la adecuada a la realidad.</p>
+    <p class="f">Por eso puede inventarse citas, datos o sentencias judiciales con total fluidez.</p>
+    <p class="f tenue">No hay un saber que se desvíe: hay una predicción que no está anclada a la verdad.</p>
+  </div>
+  <aside class="notas"><p>Caso real: en 2023, unos abogados de Nueva York presentaron un escrito con precedentes inventados por ChatGPT y fueron sancionados (Mata v. Avianca).</p></aside>
+</section>
+
+<section class="slide" data-t="Los requisitos de una IAG">
+  <h2 style="margin-bottom:24px">Cada requisito tiene dos versiones</h2>
+  <table class="t" style="font-size:26px">
+    <tr><th>requisito</th><th>versión funcional (simulable)</th><th>versión fuerte (exige un sujeto)</th></tr>
+    <tr class="f"><td><b>Consciencia de sí</b></td><td>representar su estado, hablar en primera persona</td><td class="m">experiencia de un sujeto que se sabe a sí mismo</td></tr>
+    <tr class="f"><td><b>Empatía</b></td><td>respuestas empáticas muy convincentes</td><td class="m">ser afectado por el otro</td></tr>
+    <tr class="f"><td><b>Conocimiento</b></td><td>ya supera al humano en muchos dominios</td><td class="m">abstraer y poseer el universal</td></tr>
+    <tr class="f"><td><b>Obediencia</b></td><td>restricciones y recompensas</td><td class="m">obedecer pudiendo no obedecer</td></tr>
+    <tr class="f"><td><b>Noción del bien</b></td><td>clasificar acciones según criterios</td><td class="m">reconocer el bien como bien</td></tr>
+    <tr class="f"><td><b>Sabiduría</b></td><td>competencia para resolver problemas</td><td class="m">ordenar la vida a su fin</td></tr>
+  </table>
+  <aside class="notas"><p>Del capítulo 12: «Cada requisito tiene una versión funcional que las arquitecturas actuales pueden aproximar, y una versión fuerte que exige algo que la tradición asocia al alma racional.» Señala que la columna central ya se está consiguiendo; la de la derecha, no sabemos ni cómo empezar a medirla.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Cita: IAG y alma">
+  <p class="cita" style="font-size:50px;text-align:left">Entendida como escalado de capacidades, la IAG no requiere alma. Entendida como posesión real de estas operaciones, sí la requiere, o al menos algo análogo a ella en un orden que todavía no hemos realizado.</p>
+  <p class="autor" style="align-self:flex-start;padding-left:178px">— <i>Máquinas que aprenden de nosotros</i>, cap. 12</p>
+  <aside class="notas"><p>No cerramos la posibilidad de arquitecturas futuras distintas. Afirmamos que no se llega ahí solo con más escala.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: ¿mente cuántica?">
+  <h2>¿Hace falta la cuántica para pensar?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Roger Penrose (Nobel de Física 2020) sostiene que la comprensión humana <b>no es computable</b> y que podría depender de procesos cuánticos en el cerebro.</p>
+      <p class="f">La mayoría de los físicos y neurocientíficos lo ve improbable: el cerebro es caliente y húmedo, y los estados cuánticos se deshacen en fracciones ínfimas de segundo.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Para nuestra discusión</h3>
+      <p>No necesitamos resolverlo. Un ordenador cuántico <b>no</b> es una mente: es otra forma de calcular. Lo que le falta a la IA no es velocidad ni un hardware más exótico.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada para desactivar un mito antes de que surja: «la IA cuántica será consciente». Penrose y Hameroff (Orch-OR) es una hipótesis minoritaria. Tegmark (2000) estimó tiempos de decoherencia en neuronas de entre 10⁻¹³ y 10⁻²⁰ s.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Si no es un sujeto…">
+  <p class="grande">Si la máquina no es un sujeto, la responsabilidad <span class="r">no se evapora</span>.<br>Se queda con nosotros.</p>
+  <p class="f tenue mt" style="font-size:36px">Quien la diseña, quien la alinea, quien la despliega, quien la usa.</p>
+  <aside class="notas"><p>Transición lateral a la ética. Unos 10 minutos.</p></aside>
+</section>
+
+<section class="slide" data-t="Mapa ético">
+  <h2>Las preguntas éticas del <i>machine learning</i></h2>
+  <div class="cols4" style="gap:24px">
+    <div class="tarjeta m f"><h3>Sesgo</h3><p>Aprende lo que hay en los datos, injusticias incluidas.</p></div>
+    <div class="tarjeta m f"><h3>Opacidad</h3><p>La regla está en millones de números ilegibles.</p></div>
+    <div class="tarjeta m f"><h3>Responsabilidad</h3><p>¿Quién responde cuando se equivoca?</p></div>
+    <div class="tarjeta m f"><h3>Datos</h3><p>¿De quién son los textos con los que aprende?</p></div>
+    <div class="tarjeta a f"><h3>Trabajo</h3><p>Qué tareas sustituye, cuáles transforma.</p></div>
+    <div class="tarjeta a f"><h3>Poder</h3><p>Pocos actores con el cómputo y los datos.</p></div>
+    <div class="tarjeta a f"><h3>Dependencia</h3><p>Compañía, adulación, delegar el juicio.</p></div>
+    <div class="tarjeta a f"><h3>Guerra</h3><p>Armas autónomas: el dedo en el botón.</p></div>
+  </div>
+  <aside class="notas"><p>No los desarrolles todos. Elige 2–3 según los intereses que salieron en las presentaciones. Los tres siguientes tienen diapositiva propia.</p></aside>
+</section>
+
+<section class="slide" data-t="Sesgo">
+  <div class="etiqueta" style="color:var(--magenta)">sesgo</div>
+  <h2>La máquina aprende lo que somos, no lo que querríamos ser</h2>
+  <div class="cols3">
+    <div class="tarjeta f"><h3>2016 · COMPAS</h3><p>ProPublica analiza un algoritmo de riesgo de reincidencia en EE. UU.: más falsos positivos con acusados negros.</p></div>
+    <div class="tarjeta f"><h3>2018 · Contratación</h3><p>Amazon abandona un sistema de selección de personal que penalizaba los currículos con la palabra «women's».</p></div>
+    <div class="tarjeta f"><h3>Embeddings</h3><p>En modelos de palabras se encontraron analogías como «hombre : programador :: mujer : ama de casa» (Bolukbasi et al., 2016).</p></div>
+  </div>
+  <p class="f mt">Ni el algoritmo ni el gradiente son racistas o machistas. <em>Los datos históricos</em> lo son. Y la máquina los optimiza.</p>
+  <aside class="notas"><p>Conecta con la demo de embeddings: la misma aritmética que da «reina» da también los estereotipos. El sesgo también puede entrar por la función de pérdida y por quién etiqueta.</p></aside>
+</section>
+
+<section class="slide" data-t="Opacidad">
+  <div class="cols it">
+    <img class="img" src="img/libros/img_09_02_explicacion_generada.jpg" alt="">
+    <div>
+      <div class="etiqueta" style="color:var(--magenta)">opacidad</div>
+      <h2>¿Por qué lo ha decidido?</h2>
+      <p class="f">Los pesos no se leen como intenciones.</p>
+      <p class="f">Si le pides que explique su respuesta, la explicación es… <b>más texto generado</b>. No es un acceso privilegiado a un interior.</p>
+      <p class="f tenue">La interpretabilidad mecanicista intenta abrir la caja: avanza, pero aún estamos lejos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Matiz: los modelos de razonamiento muestran su «cadena de pensamiento», pero se ha documentado que no siempre refleja fielmente el cálculo que lleva a la respuesta. Lo veremos en el bloque 5.</p></aside>
+</section>
+
+<section class="slide" data-t="Responsabilidad y regulación">
+  <div class="etiqueta" style="color:var(--magenta)">responsabilidad</div>
+  <h2>Regular por riesgo</h2>
+  <p>El Reglamento Europeo de IA (2024) clasifica los usos, no la tecnología:</p>
+  <div class="cols4 mt">
+    <div class="tarjeta f" style="border-top-color:var(--rojo)"><h3 style="color:var(--rojo)">Prohibido</h3><p>Puntuación social, manipulación subliminal…</p></div>
+    <div class="tarjeta a f"><h3>Alto riesgo</h3><p>Empleo, crédito, justicia, sanidad: auditoría obligatoria.</p></div>
+    <div class="tarjeta c f"><h3>Transparencia</h3><p>Chatbots y deepfakes: avisar de que es una máquina.</p></div>
+    <div class="tarjeta v f"><h3>Mínimo</h3><p>Filtros de spam, videojuegos.</p></div>
+  </div>
+  <aside class="notas"><p>La idea de fondo: lo peligroso no es el algoritmo, sino dónde y para qué se usa. Igual que con la Declaración de Roma: el problema no es la IA sino delegar en ella ciertas decisiones.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: ¿inteligente?">
+  <div class="sello">💬 debate abierto · 10 min</div>
+  <p class="pregunta">¿Qué tendría que hacer una máquina para que la llamaras <span class="m">inteligente</span>?</p>
+  <p class="pregunta f mt" style="font-size:50px;color:var(--texto)">¿Y para que sintieras que le debes algo, que <span class="m">no puedes apagarla</span>?</p>
+  <div class="cols" style="margin-top:40px;align-items:center"><div class="crono" data-min="10"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas">
+    <p>Primero la ruleta da la palabra a 4–5 personas para la primera pregunta. Luego abre la segunda: es la que genera más debate (estatus moral, desconexión: Francisco de Vitoria y el dominio sobre los animales, cap. 12).</p>
+    <p>Recoge al final: casi siempre se pide algo de la columna «fuerte» de la tabla. Y anuncia el descanso.</p>
+  </aside>
+</section>
+
+<!-- ===================== DESCANSO ===================== -->
+<section class="slide centro" data-bloque="☕ Descanso" data-inicio="145" data-acento="ambar" data-t="Descanso">
+  <div class="etiqueta">☕ descanso · 20 minutos</div>
+  <div data-demo="descanso" data-min="20"></div>
+  <p class="tenue mt" style="font-size:34px;max-width:1300px">Para pensar mientras tanto: <span class="a">¿qué es más difícil para un ordenador, jugar al ajedrez o doblar una camiseta?</span></p>
+  <aside class="notas"><p>Pulsa «empezar descanso»: muestra la hora de vuelta. La pregunta prepara la paradoja de Moravec y el bloque de complejidad. Pide que dejen la cámara apagada si salen y la vuelvan a encender al volver.</p></aside>
+</section>

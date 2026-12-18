@@ -1,0 +1,141 @@
+<!-- ===================== 7 · IA Y SUPERCOMPUTACIÓN ===================== -->
+<section class="slide bloque" data-bloque="7 · IA y supercomputación" data-inicio="210">
+  <div class="img-bloque" style="background-image:url(img/generadas/07_portada.jpg), url(img/libros/bunker.jpg)"></div>
+  <div class="hora">3:30</div>
+  <div class="num">7</div>
+  <h1>IA y supercomputación</h1>
+  <p class="lema">Una estrategia para decidir qué calcular, una máquina para calcularlo… y un callejón sin salida</p>
+  <aside class="notas"><p>Bloque de transición hacia la cuántica. Que lleguen al final con la sensación de que «más de lo mismo» ya no basta.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un supercomputador">
+  <div class="etiqueta">HPC · high performance computing</div>
+  <h2>Miles de ordenadores que piensan como uno</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Decenas de miles de procesadores y GPU conectados por redes ultrarrápidas.</p>
+      <p class="f"><b>Exaescala</b>: 10¹⁸ operaciones por segundo. Un trillón, en la escala española (un millón de billones).</p>
+      <p class="f">Frontier (EE. UU., 2022) fue el primero. JUPITER (Alemania, 2025), el primero europeo. En Barcelona, <span class="c">MareNostrum 5</span>.</p>
+    </div>
+    <div class="tarjeta c f"><div class="cifra">10¹⁸</div><div class="cifra-pie">operaciones por segundo. Si cada persona del planeta hiciera una cuenta por segundo, tardaríamos <b>más de 4 años</b> en hacer lo que él hace en un segundo.</div></div>
+  </div>
+  <aside class="notas"><p>10¹⁸ / 8·10⁹ personas ≈ 1,25·10⁸ s ≈ 4 años. MareNostrum 5 (BSC, 2023) es uno de los mayores de Europa; el BSC alberga además ordenadores cuánticos, lo cual es un buen guiño para el final.</p></aside>
+</section>
+
+<section class="slide" data-t="CPU frente a GPU">
+  <h2>¿Por qué la IA vive en tarjetas gráficas?</h2>
+  <div class="cols">
+    <div class="tarjeta c f"><span class="icono">👨‍🍳</span><h3>CPU</h3><p>Unos pocos cocineros expertos. Cada uno hace cualquier receta, una detrás de otra, muy rápido.</p></div>
+    <div class="tarjeta m f"><span class="icono">🔪🔪🔪🔪</span><h3>GPU</h3><p>Miles de pinches que solo saben cortar cebolla. Pero la cortan <b>todos a la vez</b>.</p></div>
+  </div>
+  <p class="f mt">Un transformer es, sobre todo, multiplicar matrices enormes: cortar muchísima cebolla. La GPU nació para los videojuegos y acabó moviendo la IA.</p>
+  <aside class="notas"><p>Recuerda AlexNet 2012. El negocio de NVIDIA lo resume: el cuello de botella de la IA es hardware.</p></aside>
+</section>
+
+<section class="slide" data-t="Dos papeles complementarios">
+  <h2>Quién piensa la estrategia y quién hace las cuentas</h2>
+  <div class="cols">
+    <div class="tarjeta m f">
+      <h3>La IA diseña la estrategia</h3>
+      <ul class="peq"><li>decide qué simulaciones merece la pena hacer</li><li>sustituye cálculos caros por aproximaciones aprendidas (<i>modelos sustitutos</i>)</li><li>busca en espacios enormes (moléculas, materiales)</li></ul>
+    </div>
+    <div class="tarjeta c f">
+      <h3>El HPC ejecuta los cálculos</h3>
+      <ul class="peq"><li>simula la física con precisión</li><li>genera los datos con los que se entrena la IA</li><li>entrena los propios modelos</li></ul>
+    </div>
+  </div>
+  <p class="f mt">No compiten: <em>se necesitan</em>.</p>
+  <aside class="notas"><p>Esta es la relación «natural» de la que habla el guion: por un lado se diseñan las estrategias de cálculo y por otro se implementan de manera efectiva.</p></aside>
+</section>
+
+<section class="slide" data-t="Ejemplo: predicción meteorológica">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">un ejemplo precioso</div>
+      <h2>El tiempo de los próximos diez días</h2>
+      <p class="f"><b>Clásico</b>: simular la atmósfera con las ecuaciones de la física. Horas de supercomputador.</p>
+      <p class="f"><b>IA</b> (GraphCast, 2023, y sucesores): predicción a 10 días en <span class="c">menos de un minuto</span>, con precisión comparable o mejor en muchas variables.</p>
+      <p class="f">¿Con qué se entrenó? Con <span class="a">décadas de reanálisis</span> producidos… por supercomputadores.</p>
+    </div>
+    <img class="img" src="img/libros/amanecer.jpg" alt="">
+  </div>
+  <aside class="notas"><p>GraphCast (Google DeepMind, publicado en Science en 2023), entrenado con el reanálisis ERA5 del ECMWF. El Centro Europeo ya opera un modelo basado en IA (AIFS). Moraleja: la IA no sustituye a la simulación, la <b>destila</b>. Sin HPC no habría datos; sin IA no habría velocidad.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="AlphaFold">
+  <div class="fondo" style="background-image:url(img/libros/img_06_03_amplificacion.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">otro ejemplo</div>
+    <h2>AlphaFold: un atajo de 50 años</h2>
+    <p>Predecir la forma 3D de una proteína a partir de su secuencia: un problema abierto desde los años 70.</p>
+    <p class="f">AlphaFold (2020) lo hace en minutos con precisión casi experimental. Ha predicho más de <b>200 millones</b> de estructuras.</p>
+    <p class="f tenue">No «resuelve» la física del plegamiento: <em>aprende</em> de las 200.000 estructuras medidas en laboratorio durante décadas.</p>
+  </div>
+  <aside class="notas"><p>Nobel de Química 2024. Conecta con el bloque 6: el plegamiento como problema de búsqueda es intratable; AlphaFold aprende una heurística extraordinaria a partir de datos. Si no hubiera esos datos, no habría AlphaFold.</p></aside>
+</section>
+
+<section class="slide" data-t="El primer muro: la energía">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 1</div>
+  <h2>La energía</h2>
+  <div class="cols3">
+    <div class="tarjeta v f"><div class="cifra" style="font-size:96px;color:var(--verde)">20 W</div><div class="cifra-pie">tu cerebro, pensando ahora mismo</div></div>
+    <div class="tarjeta c f"><div class="cifra" style="font-size:96px">~20 MW</div><div class="cifra-pie">un supercomputador de exaescala: una ciudad pequeña</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:96px;color:var(--magenta)">GW</div><div class="cifra-pie">campus de centros de datos para IA en construcción: centrales eléctricas enteras</div></div>
+  </div>
+  <p class="f mt">Un millón de veces más potencia que un cerebro para hacer cosas que un cerebro hace… y otras que no.</p>
+  <aside class="notas"><p>Frontier consume ~21 MW. Varias empresas han anunciado campus de IA de 1 GW o más y acuerdos con centrales nucleares. El consumo de los centros de datos crece más deprisa que la mejora de eficiencia.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 5: la factura">
+  <div class="sello">⚡ encargo 5 · individual · 4 min</div>
+  <p class="pregunta" style="font-size:56px">¿Cuántas consultas a una IA haces al día? ¿Cuánta energía crees que consumen todas las del mundo?</p>
+  <p class="tenue mt peq">Escribid vuestra estimación en el chat. Luego lo calculamos juntos.</p>
+  <div class="crono mt" data-min="4"></div>
+  <aside class="notas"><p>Que den cifras antes de ver la calculadora (suelen sobreestimar mucho o subestimar mucho). Luego, en la siguiente diapositiva, ajusta los deslizadores con sus números.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: calculadora de energía">
+  <h2 style="margin-bottom:24px">La factura de pensar en máquina</h2>
+  <div class="flex1" data-demo="energia"></div>
+  <aside class="notas"><p>Mil millones de consultas al día a 0,5 Wh → 500 MWh/día ≈ 55.000 hogares. Con razonamiento largo (5 Wh) se multiplica por 10. El cerebro de 20 W es el contrapunto: la eficiencia energética biológica sigue siendo inalcanzable.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="El segundo muro: Moore">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 2</div>
+  <h2>Los transistores tocan fondo</h2>
+  <div class="cols">
+    <div>
+      <p class="f"><b>Ley de Moore</b>: el número de transistores en un chip se duplicaba cada ~2 años. Se está frenando.</p>
+      <p class="f">Desde ~2006 ya no podemos subir la frecuencia: el chip se derretiría.</p>
+      <p class="f">Los transistores miden ya <b>decenas de átomos</b>.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Y a esa escala…</h3>
+      <p>…los electrones empiezan a atravesar barreras que deberían detenerlos: el <span class="vi">efecto túnel</span>.</p>
+      <p>La física cuántica deja de ser un detalle y se convierte en <b>un problema</b>. ¿O en una oportunidad?</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada: la cuántica aparece primero como enemiga de la computación clásica (fugas, ruido). La idea de Feynman es darle la vuelta: usar esas propiedades en lugar de combatirlas.</p></aside>
+</section>
+
+<section class="slide" data-t="El tercer muro: el tiempo">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 3</div>
+  <h2>El tiempo: lo exponencial no se compra</h2>
+  <p class="f">Un supercomputador mil veces más rápido te deja añadir… <b>tres o cuatro ciudades</b> más al viajante.</p>
+  <p class="f">Multiplicar la potencia por un factor fijo no vence a un problema que se multiplica por dos con cada dato nuevo.</p>
+  <p class="f mt grande" style="font-size:60px">Más grande, más rápido y más caro no cambia <span class="r">las reglas del juego</span>.</p>
+  <aside class="notas"><p>Recuerda la demo del viajante: con el supercomputador solo ganábamos unas pocas ciudades. Esto cierra el razonamiento: necesitamos otras reglas.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Demo: simular qubits">
+  <h2 style="margin-bottom:10px">¿Cuánta memoria hace falta para simular qubits?</h2>
+  <p class="tenue peq" style="margin-bottom:10px">La idea de Feynman, con números</p>
+  <div class="flex1" data-demo="memoriaqubits"></div>
+  <aside class="notas"><p>Cada qubit que añades <b>duplica</b> la memoria. 30 qubits caben en un portátil (17 GB). ~37 qubits, en un gran servidor de 2 TB. Alrededor de 50, ni el mayor supercomputador puede guardar el estado completo. Hay trucos (redes de tensores) que van más allá para ciertos circuitos, pero no en general. Pregunta: ¿y si el propio sistema físico fuera el ordenador?</p></aside>
+</section>
+
+<section class="slide centro" data-t="Hace falta otro paradigma">
+  <p class="grande">Si la naturaleza calcula con <span class="r">amplitudes</span>, quizá podamos pedirle que calcule por nosotros.</p>
+  <p class="f tenue mt" style="font-size:36px">Un nuevo paradigma: usar <b>otras propiedades de la física</b>.</p>
+  <aside class="notas"><p>Transición al bloque 8. Pequeña pausa dramática.</p></aside>
+</section>

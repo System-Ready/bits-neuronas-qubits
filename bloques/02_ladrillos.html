@@ -1,0 +1,349 @@
+<!-- ===================== 2 · LOS LADRILLOS ===================== -->
+<section class="slide bloque" data-bloque="2 · Los ladrillos del aprendizaje" data-inicio="60" data-acento="verde">
+  <div class="img-bloque" style="background-image:url(img/generadas/02_portada.jpg), url(img/libros/img_04_02_generalizacion_estadistica.jpg)"></div>
+  <div class="hora">1:00</div>
+  <div class="num">2</div>
+  <h1>Los ladrillos del aprendizaje</h1>
+  <p class="lema">Un transformer no surge por arte de magia: está hecho de piezas sencillas. Vamos a fabricarlas una a una.</p>
+  <aside class="notas"><p>Bloque clave: aquí se gana o se pierde a quien no viene de la técnica. Ritmo pausado, una idea por diapositiva, muchas demos. Al final deben tener 9 «ladrillos» en la mano.</p></aside>
+</section>
+
+<section class="slide" data-t="Programar vs aprender">
+  <h2>Dos maneras de hacer que una máquina haga algo</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Programar</h3>
+      <p class="mono" style="font-size:34px">reglas + datos<br><span class="c">→ respuestas</span></p>
+      <p class="tenue">«Si el correo contiene <i>premio</i> y <i>urgente</i>, es spam.»</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>Aprender</h3>
+      <p class="mono" style="font-size:34px">datos + respuestas<br><span class="m">→ reglas</span></p>
+      <p class="tenue">«Aquí tienes 100.000 correos marcados como spam o no. Averigua tú la regla.»</p>
+    </div>
+  </div>
+  <p class="f mt">El aprendizaje automático (<i>machine learning</i>) es el arte de <em>fabricar reglas a partir de ejemplos</em>.</p>
+  <aside class="notas"><p>Esta inversión es todo el ML. La regla aprendida no está escrita en ningún sitio legible: está dispersa en números. De ahí la opacidad (bloque 4).</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 1: todo es un vector">
+  <div class="etiqueta">ladrillo 1</div>
+  <h2>Para una máquina, todo es una lista de números</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Una casa: <code>[85 m², 3 hab., 2,1 km al centro]</code></p>
+      <p class="f">Un píxel: <code>[rojo 255, verde 176, azul 32]</code></p>
+      <p class="f">Una imagen de 1000×1000: <b>3 millones</b> de números</p>
+      <p class="f">Una palabra: … <span class="tenue">(lo veremos, es lo más interesante)</span></p>
+    </div>
+    <div class="f" style="font-family:var(--mono);font-size:22px;line-height:1.25;color:var(--verde);background:#05080b;border:1px solid var(--linea);border-radius:14px;padding:24px;text-align:center">
+      <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px">
+        <span>0</span><span>0</span><span>34</span><span>201</span><span>210</span><span>40</span><span>0</span><span>0</span>
+        <span>0</span><span>12</span><span>220</span><span>90</span><span>110</span><span>215</span><span>8</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>0</span><span>130</span><span>200</span><span>0</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>60</span><span>230</span><span>45</span><span>0</span><span>0</span>
+        <span>0</span><span>0</span><span>70</span><span>220</span><span>50</span><span>0</span><span>0</span><span>0</span>
+        <span>0</span><span>40</span><span>230</span><span>60</span><span>0</span><span>0</span><span>0</span><span>0</span>
+        <span>0</span><span>120</span><span>250</span><span>240</span><span>240</span><span>250</span><span>90</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+      </div>
+      <p class="tenue" style="font-size:20px;margin-top:14px">¿Qué número ves? (pista: es un dígito escrito a mano)</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Es un «2». Llamamos <b>vector</b> a una lista de números. Una lista de 3 números es un punto en el espacio 3D; una de 3 millones, un punto en un espacio de 3 millones de dimensiones. No hace falta imaginarlo: basta saber que «cerca» y «lejos» siguen teniendo sentido.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 2: función con parámetros">
+  <div class="etiqueta">ladrillo 2</div>
+  <h2>Un modelo es una función con <em>perillas</em></h2>
+  <p class="mono" style="font-size:44px;margin:20px 0 40px">precio = <span class="c">w₁</span>·m² + <span class="c">w₂</span>·habitaciones + <span class="a">b</span></p>
+  <div class="cols">
+    <ul>
+      <li class="f">Los <span class="c">pesos</span> (w) y el <span class="a">sesgo</span> (b) son los <b>parámetros</b>: perillas que podemos girar</li>
+      <li class="f">«Aprender» = encontrar la posición de las perillas que mejor reproduce los ejemplos</li>
+    </ul>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:96px">175.000.000.000</div><div class="cifra-pie">perillas en GPT-3 (2020). Los modelos actuales tienen más, en muchos casos sin cifra pública.</div></div>
+  </div>
+  <aside class="notas"><p>La misma idea, a una escala absurda. Un LLM es literalmente esto: una función (muy grande) con parámetros ajustables.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 3: el error">
+  <div class="etiqueta">ladrillo 3</div>
+  <h2>Para mejorar, hay que medir cuánto te equivocas</h2>
+  <table class="t" style="max-width:1300px">
+    <tr><th>casa</th><th>precio real</th><th>predicción</th><th>error²</th></tr>
+    <tr><td>A</td><td>200.000 €</td><td>230.000 €</td><td class="m">900</td></tr>
+    <tr><td>B</td><td>150.000 €</td><td>140.000 €</td><td class="m">100</td></tr>
+    <tr><td>C</td><td>310.000 €</td><td>290.000 €</td><td class="m">400</td></tr>
+  </table>
+  <p class="f mt">La <b>función de pérdida</b> resume en un solo número lo mal que lo hace el modelo. <span class="tenue">(Errores en miles de €, al cuadrado.)</span></p>
+  <p class="f">Aprender = <em>bajar</em> ese número.</p>
+  <aside class="notas"><p>Elegir qué error minimizar es una decisión humana con consecuencias éticas: ¿pesa igual equivocarse con un falso positivo que con un falso negativo en un diagnóstico?</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Ladrillo 4: descenso por gradiente">
+  <div class="fondo" style="background-image:url(img/libros/img_04_03_fallos_ood.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">ladrillo 4</div>
+    <h2>Bajar la montaña con niebla</h2>
+    <p>Estás en una montaña, de noche, con niebla. Quieres llegar al valle.</p>
+    <p class="f">No ves el valle. Pero <b>sí notas la pendiente</b> bajo tus pies.</p>
+    <p class="f">Das un paso cuesta abajo. Y otro. Y otro.</p>
+    <p class="f">Eso es el <span class="c">descenso por gradiente</span>: el algoritmo con el que aprende casi toda la IA moderna.</p>
+  </div>
+  <aside class="notas"><p>El gradiente es la pendiente en cada dirección (en cada perilla). Con 175.000 millones de perillas, la «montaña» tiene 175.000 millones de dimensiones; el principio es el mismo.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: descenso por gradiente">
+  <h2 style="margin-bottom:20px">Probadlo: una bola que busca el valle <span class="sub" style="display:inline;margin-left:16px">clic en la curva para soltarla en otro sitio</span></h2>
+  <div class="flex1" data-demo="gradiente"></div>
+  <aside class="notas">
+    <p>1) Paso 0,3, automático: la bola cae en el mínimo <b>local</b> de la derecha. No sabe que hay uno mejor.</p>
+    <p>2) Reinicia con paso 1,5–2: oscila, salta, puede caer al global por casualidad.</p>
+    <p>3) Paso 0,05: llega, pero lentísimo. Elegir el paso es un arte (hiperparámetro).</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Lo que nos enseña la bola">
+  <h2>Lo que nos enseña la bola</h2>
+  <div class="cols3">
+    <div class="tarjeta a f"><h3>Paso grande</h3><p>Rápido pero inestable: rebota y puede no converger nunca.</p></div>
+    <div class="tarjeta c f"><h3>Paso pequeño</h3><p>Seguro pero lento: el entrenamiento cuesta tiempo y energía.</p></div>
+    <div class="tarjeta m f"><h3>Mínimo local</h3><p>Encontrar <em>un</em> valle no garantiza encontrar <em>el mejor</em>.</p></div>
+  </div>
+  <p class="f mt">Entrenar no es «descubrir la verdad»: es <b>bajar hasta donde se pueda</b> en un paisaje que no vemos.</p>
+  <aside class="notas"><p>Esta frase la recuperaremos al final, cuando hablemos de si un modelo perfectamente entrenado llega «a la verdad».</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 5: la neurona">
+  <div class="etiqueta">ladrillo 5</div>
+  <h2>La neurona artificial</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 900 460" style="width:100%">
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2fe0d0"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="30" fill="#e8eef4">
+        <circle cx="80" cy="90" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="100" text-anchor="middle">x₁</text>
+        <circle cx="80" cy="230" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="240" text-anchor="middle">x₂</text>
+        <circle cx="80" cy="370" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="380" text-anchor="middle">x₃</text>
+        <line x1="122" y1="95" x2="380" y2="215" stroke="#2fe0d0" stroke-width="3" marker-end="url(#fl)"/>
+        <line x1="122" y1="230" x2="378" y2="230" stroke="#2fe0d0" stroke-width="5" marker-end="url(#fl)"/>
+        <line x1="122" y1="365" x2="380" y2="245" stroke="#2fe0d0" stroke-width="1.5" marker-end="url(#fl)"/>
+        <text x="240" y="130" fill="#2fe0d0">w₁</text><text x="240" y="215" fill="#2fe0d0">w₂</text><text x="240" y="340" fill="#2fe0d0">w₃</text>
+        <circle cx="460" cy="230" r="75" fill="#0c131b" stroke="#ff3d9a" stroke-width="4"/><text x="460" y="242" text-anchor="middle" font-size="48" fill="#ff3d9a">Σ</text>
+        <rect x="590" y="185" width="140" height="90" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/>
+        <path d="M605 255 C650 255 650 205 715 205" stroke="#7cf06a" stroke-width="4" fill="none"/>
+        <line x1="535" y1="230" x2="588" y2="230" stroke="#e8eef4" stroke-width="3" marker-end="url(#fl)"/>
+        <line x1="732" y1="230" x2="870" y2="230" stroke="#e8eef4" stroke-width="3" marker-end="url(#fl)"/>
+        <text x="460" y="350" text-anchor="middle" font-size="22" fill="#8fa1b3">suma ponderada + b</text>
+        <text x="660" y="320" text-anchor="middle" font-size="22" fill="#8fa1b3">activación</text>
+        <text x="830" y="210" text-anchor="middle" fill="#7cf06a">y</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">1. Multiplica cada entrada por su <span class="c">peso</span></p>
+      <p class="f">2. Suma todo (más el sesgo)</p>
+      <p class="f">3. Pasa el resultado por una <span class="v">curva</span> que decide cuánto «se dispara»</p>
+      <p class="f tenue peq">Es la neurona de McCulloch y Pitts (1943), con pesos que se pueden aprender (Rosenblatt, 1958).</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Inspirada muy libremente en la neurona biológica. Importante: una neurona artificial es mucho más simple que una biológica. La analogía ayuda a recordar, no a entender el cerebro.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 2: entrena tú a la neurona">
+  <div class="sello">🎛 encargo 2 · todos dictan · 6 min</div>
+  <p class="pregunta">Entrenad vosotros a la neurona</p>
+  <ul class="mt" style="max-width:1400px">
+    <li>En la diapositiva siguiente hay puntos <span class="c">cian</span> y <span class="m">magenta</span> y una línea: la frontera de decisión de una neurona</li>
+    <li>Por turnos, cada uno me dice <b>qué perilla</b> mover y <b>hacia dónde</b>. Objetivo: 100 % de acierto</li>
+    <li>Después, el reto: los datos <span class="a">XOR</span>. ¿Lo conseguís?</li>
+  </ul>
+  <div class="crono mt" data-min="6"></div>
+  <aside class="notas"><p>Usa la ruleta mental o ve en orden de la tabla. Que cada persona diga una sola instrucción («sube w₂», «baja el sesgo»). En XOR es imposible: deja que se frustren 1–2 minutos. Luego pulsa «entrenar perceptrón» (tampoco puede) y finalmente «añadir capa oculta».</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: neurona y XOR">
+  <h2 style="margin-bottom:20px">Una neurona, tres perillas</h2>
+  <div class="flex1" data-demo="neurona"></div>
+  <aside class="notas">
+    <p>Secuencia: «separables» a mano → «entrenar perceptrón» (lo resuelve solo) → «XOR» (no hay recta que lo separe: es lo que demostraron Minsky y Papert en 1969) → «añadir capa oculta y entrenar» (la frontera se curva y lo resuelve) → «círculo» con capa oculta.</p>
+    <p>Mensaje: el invierno de 1969 se acabó con una idea: <b>apilar neuronas</b> y entrenarlas con retropropagación.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 6: capas">
+  <div class="etiqueta">ladrillo 6</div>
+  <h2>Apilar neuronas: capas y curvas</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Una neurona sola solo traza <b>rectas</b>.</p>
+      <p class="f">Muchas neuronas en <span class="c">capas</span>, con una pequeña <span class="v">curva</span> (no linealidad) entre ellas, pueden trazar <b>cualquier frontera</b>.</p>
+      <p class="f tenue peq">Teorema de aproximación universal (1989): una red con una capa oculta suficientemente ancha puede aproximar cualquier función continua tanto como queramos.</p>
+    </div>
+    <svg viewBox="0 0 700 460" style="width:100%" class="f">
+      <g stroke="#243243" stroke-width="1.5">
+        <!-- conexiones generadas a mano: 3 → 5 → 5 → 2 -->
+        <path d="M80 130L260 60M80 130L260 160M80 130L260 260M80 130L260 360M80 130L260 420M80 230L260 60M80 230L260 160M80 230L260 260M80 230L260 360M80 230L260 420M80 330L260 60M80 330L260 160M80 330L260 260M80 330L260 360M80 330L260 420"/>
+        <path d="M260 60L440 60M260 60L440 160M260 60L440 260M260 160L440 60M260 160L440 260M260 160L440 360M260 260L440 160M260 260L440 260M260 260L440 420M260 360L440 260M260 360L440 360M260 360L440 420M260 420L440 60M260 420L440 360M260 420L440 420"/>
+        <path d="M440 60L620 180M440 160L620 180M440 260L620 180M440 360L620 280M440 420L620 280M440 60L620 280M440 260L620 280"/>
+      </g>
+      <g fill="#0c131b" stroke-width="3">
+        <circle cx="80" cy="130" r="22" stroke="#ffb020"/><circle cx="80" cy="230" r="22" stroke="#ffb020"/><circle cx="80" cy="330" r="22" stroke="#ffb020"/>
+        <circle cx="260" cy="60" r="22" stroke="#2fe0d0"/><circle cx="260" cy="160" r="22" stroke="#2fe0d0"/><circle cx="260" cy="260" r="22" stroke="#2fe0d0"/><circle cx="260" cy="360" r="22" stroke="#2fe0d0"/><circle cx="260" cy="420" r="22" stroke="#2fe0d0"/>
+        <circle cx="440" cy="60" r="22" stroke="#2fe0d0"/><circle cx="440" cy="160" r="22" stroke="#2fe0d0"/><circle cx="440" cy="260" r="22" stroke="#2fe0d0"/><circle cx="440" cy="360" r="22" stroke="#2fe0d0"/><circle cx="440" cy="420" r="22" stroke="#2fe0d0"/>
+        <circle cx="620" cy="180" r="22" stroke="#ff3d9a"/><circle cx="620" cy="280" r="22" stroke="#ff3d9a"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="20" fill="#8fa1b3" text-anchor="middle"><text x="80" y="450">entrada</text><text x="350" y="452">capas ocultas</text><text x="620" y="340">salida</text></g>
+    </svg>
+  </div>
+  <aside class="notas"><p>«Profundo» en aprendizaje profundo significa simplemente: muchas capas. Cada capa reelabora la representación de la anterior: bordes → formas → objetos.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 7: retropropagación">
+  <div class="etiqueta">ladrillo 7</div>
+  <h2>Retropropagación: repartir la culpa</h2>
+  <div class="cols">
+    <div>
+      <p class="f">La red se equivoca en la salida. ¿Qué perilla tiene la culpa?</p>
+      <p class="f">La retropropagación recorre la red <b>hacia atrás</b> calculando cuánto contribuyó cada peso al error.</p>
+      <p class="f">Cada peso se mueve un poquito en la dirección que <em>reduce</em> el error. Repetir millones de veces.</p>
+    </div>
+    <div class="tarjeta a f">
+      <h3>Una analogía</h3>
+      <p>Una orquesta desafina. El director no grita «¡todos mal!»: identifica qué sección, qué atril, qué músico, y cuánto se ha desviado cada uno.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Técnicamente es la regla de la cadena del cálculo aplicada de forma eficiente. Hinton (1986) y el Nobel de 2024 vienen de aquí.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Resumen: qué es una red">
+  <p class="grande">Una red neuronal es una <span class="r">función enorme</span> con millones de perillas, ajustadas <span class="r">poco a poco</span> para equivocarse menos con los ejemplos.</p>
+  <p class="f tenue mt" style="font-size:38px">Nada más. Y nada menos.</p>
+  <aside class="notas"><p>Pausa. Pregunta en el chat si alguien quiere que repitamos algo antes de seguir.</p></aside>
+</section>
+
+<section class="slide" data-t="Los tipos de aprendizaje">
+  <h2>¿De dónde salen los ejemplos?<span class="sub">La gran clasificación del <i>machine learning</i></span></h2>
+  <div class="cols4 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><span class="icono">🏷</span><h3>Supervisado</h3><p>Ejemplos <b>con la respuesta</b>. «Esto es un gato.»</p></div>
+    <div class="tarjeta a f"><span class="icono">🧩</span><h3>No supervisado</h3><p>Ejemplos <b>sin respuesta</b>. «Encuentra estructura.»</p></div>
+    <div class="tarjeta m f"><span class="icono">🎮</span><h3>Por refuerzo</h3><p>Sin ejemplos: <b>acciones y recompensas</b>. «Prueba y aprende.»</p></div>
+    <div class="tarjeta v f"><span class="icono">🔁</span><h3>Autosupervisado</h3><p>La respuesta <b>está en los propios datos</b>. «Adivina lo que falta.»</p></div>
+  </div>
+  <aside class="notas"><p>Las tres clásicas más la cuarta, que es la que hizo posibles los LLM. Vamos una por una.</p></aside>
+</section>
+
+<section class="slide" data-t="Supervisado">
+  <div class="etiqueta">aprendizaje supervisado</div>
+  <h2>Aprender con profesor</h2>
+  <div class="cols">
+    <div class="tarjeta c"><h3>Clasificación</h3><p>¿A qué categoría pertenece?</p><ul class="peq"><li>¿spam o no spam?</li><li>¿tumor benigno o maligno?</li><li>¿qué dígito es?</li></ul></div>
+    <div class="tarjeta c"><h3>Regresión</h3><p>¿Qué número le corresponde?</p><ul class="peq"><li>precio de una casa</li><li>demanda eléctrica mañana</li><li>dosis de un fármaco</li></ul></div>
+  </div>
+  <p class="f mt">El cuello de botella: <span class="m">alguien tiene que etiquetar</span> miles o millones de ejemplos.</p>
+  <aside class="notas"><p>Lo que acabamos de hacer con la neurona era supervisado: cada punto tenía su color. Las etiquetas cuestan dinero y llevan los sesgos de quien etiqueta (bloque 4). Y en enfermedades raras, simplemente no hay suficientes (bloque 10).</p></aside>
+</section>
+
+<section class="slide" data-t="No supervisado">
+  <div class="etiqueta" style="color:var(--ambar)">aprendizaje no supervisado</div>
+  <h2>Encontrar estructura sin que nadie te diga qué buscar</h2>
+  <div class="cols3">
+    <div class="tarjeta a f"><h3>Agrupar</h3><p>Segmentos de clientes, tipos de células, familias de textos.</p></div>
+    <div class="tarjeta a f"><h3>Comprimir</h3><p>Reducir mil variables a las tres que de verdad importan.</p></div>
+    <div class="tarjeta a f"><h3>Detectar lo raro</h3><p>Fraude, averías, la transacción que no encaja.</p></div>
+  </div>
+  <aside class="notas"><p>Sin etiquetas, la máquina solo puede buscar regularidades en la distribución de los datos. Lo vemos con k-medias, el algoritmo más clásico.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: k-medias">
+  <h2 style="margin-bottom:20px">k-medias: puntos grises, sin etiquetas</h2>
+  <div class="flex1" data-demo="kmedias"></div>
+  <aside class="notas"><p>Haz unos pasos a mano narrando: asignar al centro más cercano / mover el centro al promedio. Luego prueba k=2 y k=6: el algoritmo siempre encuentra k grupos, existan o no. <b>Cuidado</b>: la máquina encuentra lo que le pides que encuentre. Hay 5 grupos «reales».</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Refuerzo">
+  <div class="fondo" style="background-image:url(img/libros/tresenraya.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta" style="color:var(--magenta)">aprendizaje por refuerzo</div>
+    <h2>Aprender jugando</h2>
+    <p>Un <b>agente</b> actúa en un entorno y recibe <span class="m">recompensas</span> o castigos.</p>
+    <p class="f">Nadie le dice qué jugada es buena: lo descubre jugando millones de partidas.</p>
+    <p class="f">AlphaGo, robots que aprenden a andar… y, como veremos, el ajuste final de ChatGPT (<b>RLHF</b>).</p>
+  </div>
+  <aside class="notas"><p>La imagen es de <i>Juegos de guerra</i> (1983): WOPR aprende jugando al tres en raya que hay juegos en los que la única jugada ganadora es no jugar. Peligro del refuerzo: el agente optimiza <b>la recompensa</b>, no lo que queríamos decir con ella.</p></aside>
+</section>
+
+<section class="slide" data-t="Autosupervisado">
+  <div class="etiqueta" style="color:var(--verde)">aprendizaje autosupervisado</div>
+  <h2>El truco que lo cambió todo</h2>
+  <p>Toma cualquier texto. Tapa la última palabra. Pide adivinarla.</p>
+  <div class="terminal mt" style="font-size:40px">En un lugar de la Mancha, de cuyo nombre no quiero <span class="f" style="color:var(--magenta)">▢▢▢▢▢▢▢▢</span></div>
+  <p class="f mt">Las etiquetas salen <b>gratis</b> del propio texto. Internet entero se convierte en un billón de ejercicios de rellenar huecos.</p>
+  <p class="f tenue">Técnicamente es supervisado, pero nadie ha tenido que etiquetar nada.</p>
+  <aside class="notas"><p>«acordarme». Este es el entrenamiento previo (preentrenamiento) de un LLM. Explica por qué la escala explotó: no hay cuello de botella humano de etiquetado.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 8: de puntuaciones a probabilidades">
+  <div class="etiqueta">ladrillo 8</div>
+  <h2>De puntuaciones a probabilidades</h2>
+  <div class="cols">
+    <div>
+      <p>La red no responde «acordarme». Da una <b>puntuación</b> a cada palabra posible.</p>
+      <p class="f">Una función llamada <span class="mono c">softmax</span> convierte esas puntuaciones en <b>probabilidades</b> que suman 100 %.</p>
+      <p class="f">Luego se elige una al azar, según esas probabilidades.</p>
+    </div>
+    <div class="f">
+      <table class="t">
+        <tr><th>palabra</th><th>puntuación</th><th>probabilidad</th></tr>
+        <tr><td>acordarme</td><td class="mono">8,1</td><td><span style="display:inline-block;width:280px;height:20px;background:var(--cian)"></span> 91 %</td></tr>
+        <tr><td>recordar</td><td class="mono">5,6</td><td><span style="display:inline-block;width:22px;height:20px;background:var(--cian)"></span> 7 %</td></tr>
+        <tr><td>decir</td><td class="mono">4,0</td><td><span style="display:inline-block;width:5px;height:20px;background:var(--cian)"></span> 2 %</td></tr>
+        <tr><td>queso</td><td class="mono">−3,0</td><td class="tenue">≈ 0 %</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="notas"><p>Cifras ilustrativas. Lo esencial: la salida de un LLM no es una palabra; es una <b>distribución de probabilidad</b> sobre todo el vocabulario (decenas de miles de piezas).</p></aside>
+</section>
+
+<section class="slide pincelada centro" data-t="Un modelo generativo es una distribución">
+  <p class="grande" style="--acento:var(--violeta)">Un modelo generativo es, en el fondo, una <span class="r">distribución de probabilidad</span> aprendida.<br>Generar es <span class="r">muestrear</span> de ella.</p>
+  <p class="f tenue mt" style="font-size:36px">Guardad esta idea. Existe una máquina que produce distribuciones de probabilidad <b>por su propia naturaleza física</b>.</p>
+  <aside class="notas"><p>Pincelada cuántica central. Al medir un qubit obtienes 0 o 1 con cierta probabilidad: un ordenador cuántico es, físicamente, un generador de distribuciones. En el bloque 10 entrenaremos uno para que imite una distribución.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 9: embeddings">
+  <div class="etiqueta">ladrillo 9</div>
+  <h2>Las palabras también son vectores</h2>
+  <div class="cols t">
+    <div>
+      <p>Cada palabra (cada <i>token</i>) se convierte en una lista de cientos o miles de números: su <span class="c">embedding</span>.</p>
+      <p class="f">Esos números no se programan: se <b>aprenden</b> rellenando huecos.</p>
+      <p class="f">Resultado: palabras que aparecen en contextos parecidos acaban <em>cerca</em> en el espacio.</p>
+      <p class="f tenue peq">«Conocerás una palabra por las compañías que frecuenta» (J. R. Firth, 1957)</p>
+    </div>
+    <img class="img" src="img/libros/img_01_02_contexto_embeddings.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Esta es la idea más bonita del bloque. El significado no está almacenado como una definición: está disperso en patrones numéricos que dependen del contexto (anexo de <i>Máquinas que aprenden de nosotros</i>).</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: el mapa de las palabras">
+  <h2 style="margin-bottom:20px">El mapa de las palabras <span class="sub" style="display:inline;margin-left:16px">proyección ilustrativa a 2D</span></h2>
+  <div class="flex1" data-demo="embeddings"></div>
+  <aside class="notas"><p>Pulsa «rey − hombre + mujer»: la «dirección» de género es casi la misma. Y «capital de» es otra dirección. Los modelos reales lo hacen en cientos de dimensiones y con muchas imperfecciones (y sesgos: «médico − hombre + mujer» ha dado «enfermera» en modelos reales). Gancho a ética.</p></aside>
+</section>
+
+<section class="slide" data-t="La caja de ladrillos">
+  <h2>Nuestra caja de ladrillos</h2>
+  <div class="cols3" style="gap:26px">
+    <div class="tarjeta v"><p><b>1</b> · Todo es un vector</p></div>
+    <div class="tarjeta v"><p><b>2</b> · Modelo = función con perillas</p></div>
+    <div class="tarjeta v"><p><b>3</b> · Pérdida: medir el error</p></div>
+    <div class="tarjeta v"><p><b>4</b> · Descenso por gradiente</p></div>
+    <div class="tarjeta v"><p><b>5</b> · La neurona</p></div>
+    <div class="tarjeta v"><p><b>6</b> · Capas y no linealidad</p></div>
+    <div class="tarjeta v"><p><b>7</b> · Retropropagación</p></div>
+    <div class="tarjeta v"><p><b>8</b> · Softmax: probabilidades</p></div>
+    <div class="tarjeta v"><p><b>9</b> · Embeddings</p></div>
+  </div>
+  <p class="f mt">+ <b>autosupervisión</b> sobre internet entero. Solo nos falta una pieza: la <span class="m">atención</span>.</p>
+  <aside class="notas"><p>Con esto ya se puede montar un transformer. Transición al bloque 3.</p></aside>
+</section>

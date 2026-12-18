@@ -1,0 +1,111 @@
+<!-- ===================== 9 · MODELOS DE COMPUTACIÓN ===================== -->
+<section class="slide bloque" data-bloque="9 · Tres maneras de calcular" data-inicio="255">
+  <div class="img-bloque" style="background-image:url(img/generadas/09_portada.jpg), url(img/libros/cinta.jpg)"></div>
+  <div class="hora">4:15</div>
+  <div class="num">9</div>
+  <h1>Tres maneras de calcular</h1>
+  <p class="lema">Bits, neuronas y qubits: equivalentes en lo que pueden calcular, muy distintos en lo que les cuesta</p>
+  <aside class="notas"><p>Bloque corto y conceptual. Vuelve la máquina de Turing del bloque 1.</p></aside>
+</section>
+
+<section class="slide" data-t="Tesis de Church-Turing">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">1936, otra vez</div>
+      <h2>¿Qué significa «calcular»?</h2>
+      <p class="f">Turing (con su cinta) y Church (con su cálculo lambda) llegan a la vez a la misma respuesta por caminos distintos.</p>
+      <p class="f cita" style="font-size:38px">Todo lo que puede calcularse siguiendo un procedimiento mecánico lo puede calcular una máquina de Turing.</p>
+      <p class="f tenue peq">Es una tesis, no un teorema: nadie ha encontrado un contraejemplo en noventa años.</p>
+    </div>
+    <img class="img" src="img/libros/cinta.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Turing demostró también que hay problemas que <b>ninguna</b> máquina puede resolver: el problema de la parada (saber si un programa cualquiera terminará). Un límite absoluto, que vale para cualquier tipo de ordenador.</p></aside>
+</section>
+
+<section class="slide" data-t="Turing completo">
+  <h2>Ser «Turing completo»</h2>
+  <p>Un sistema es <b>Turing completo</b> si puede imitar a una máquina de Turing universal (con memoria suficiente). Algunos lo son sin querer:</p>
+  <div class="cols4 mt">
+    <div class="tarjeta c f"><h3>Tu portátil</h3><p>Obviamente.</p></div>
+    <div class="tarjeta a f"><h3>El Juego de la Vida</h3><p>Cuatro reglas sobre una cuadrícula (Conway, 1970).</p></div>
+    <div class="tarjeta m f"><h3>Minecraft</h3><p>Con circuitos de <i>redstone</i>.</p></div>
+    <div class="tarjeta v f"><h3>PowerPoint</h3><p>Solo con animaciones y clics (sí, en serio).</p></div>
+  </div>
+  <p class="f mt">Ser universal es <em>fácil</em>. Lo difícil es ser <em>eficiente</em>.</p>
+  <aside class="notas"><p>PowerPoint: Tom Wildenhain, 2017, construyó una máquina de Turing con animaciones. Momento de risa. La lección: la universalidad es barata; la eficiencia, no.</p></aside>
+</section>
+
+<section class="slide" data-t="¿Y las redes neuronales?">
+  <h2>¿Son Turing completas las redes neuronales?</h2>
+  <div class="cols">
+    <div class="tarjeta m f"><h3>Sí… en teoría</h3><p>Las redes recurrentes con precisión infinita lo son (Siegelmann y Sontag, 1995). Los transformers que pueden escribir pasos intermedios, también, bajo ciertos supuestos.</p></div>
+    <div class="tarjeta a f"><h3>En la práctica…</h3><p>Una red concreta, con pesos fijos y precisión finita, es una función finita: un aproximador universal, no una máquina universal.</p><p>Por eso, cuando un LLM ejecuta código <b>de verdad</b>, se lo pasa a un intérprete clásico.</p></div>
+  </div>
+  <aside class="notas"><p>El matiz importa: las neuronas son extraordinarias para aproximar funciones a partir de ejemplos, pero no son la forma natural de ejecutar procedimientos exactos (bloque 5: cálculo ≠ deducción).</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="¿Y los ordenadores cuánticos?">
+  <h2>¿Y los ordenadores cuánticos?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Un ordenador cuántico es Turing completo (puede hacer todo lo clásico).</p>
+      <p class="f">Pero un ordenador clásico también puede <b>simular</b> uno cuántico: basta guardar las 2ⁿ amplitudes.</p>
+      <p class="f">Conclusión: calculan <span class="vi">exactamente las mismas cosas</span>. Ni una más.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>La diferencia</h3><p>Simularlo cuesta un tiempo y una memoria <b>exponenciales</b>. Lo que es computable es igual; lo que es <em>factible</em>, no.</p></div>
+  </div>
+  <aside class="notas"><p>Deutsch (1985) lo formuló así. La cuántica no viola la tesis de Church-Turing; pone en cuestión su versión «extendida» (que todo modelo físico razonable se simula eficientemente con una máquina de Turing probabilista).</p></aside>
+</section>
+
+<section class="slide centro" data-t="Equivalentes pero no iguales">
+  <p class="grande">Los tres modelos calculan <span class="r">lo mismo</span>.<br>Lo que cambia es <span class="r">cuánto les cuesta</span>.</p>
+  <aside class="notas"><p>Computabilidad (qué) frente a complejidad (cuánto). La frase central del bloque.</p></aside>
+</section>
+
+<section class="slide" data-t="La analogía del viaje">
+  <h2>Andando, en bicicleta o en avión</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><span class="icono">🚶</span><h3>Andando</h3><p>Puedes llegar a cualquier ciudad del continente. En teoría.</p></div>
+    <div class="tarjeta m f"><span class="icono">🚲</span><h3>En bici</h3><p>A las mismas ciudades. Mucho más rápido en distancias medias.</p></div>
+    <div class="tarjeta vi f"><span class="icono">✈</span><h3>En avión</h3><p>A las mismas ciudades. Imbatible para ir lejos; absurdo para ir a la panadería.</p></div>
+  </div>
+  <p class="f mt">Los destinos alcanzables son los mismos. Pero algunos <b>solo son alcanzables en la práctica</b> con un medio concreto.</p>
+  <aside class="notas"><p>Y nadie va al aeropuerto andando: se combinan. Esto anticipa el quantum-centric supercomputing.</p></aside>
+</section>
+
+<section class="slide" data-t="Comparativa">
+  <h2 style="margin-bottom:24px">Bits, neuronas y qubits, cara a cara</h2>
+  <table class="t" style="font-size:25px">
+    <tr><th></th><th class="c">bits</th><th class="m">neuronas</th><th class="vi">qubits</th></tr>
+    <tr class="f"><td><b>unidad</b></td><td>0 o 1</td><td>un número real (peso)</td><td>dos amplitudes</td></tr>
+    <tr class="f"><td><b>se programa</b></td><td>escribiendo reglas</td><td>con ejemplos</td><td>diseñando interferencias</td></tr>
+    <tr class="f"><td><b>brilla en</b></td><td>lógica exacta, control, contabilidad</td><td>patrones, percepción, lenguaje</td><td>simular la naturaleza, muestrear, problemas con estructura</td></tr>
+    <tr class="f"><td><b>sufre con</b></td><td>problemas exponenciales, percepción</td><td>exactitud, pocos datos, fuera de distribución</td><td>ruido, cargar datos, lo cotidiano</td></tr>
+    <tr class="f"><td><b>se equivoca</b></td><td>casi nunca</td><td>con seguridad</td><td>constantemente (sin corrección)</td></tr>
+  </table>
+  <aside class="notas"><p>Tabla para fotografiar. Señala que las columnas son complementarias: donde uno sufre, otro brilla.</p></aside>
+</section>
+
+<section class="slide" data-t="Sesgo inductivo">
+  <h2>Cada máquina tiene sus preferencias</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Con datos finitos, muchas funciones explican igual de bien los ejemplos. Cada tipo de modelo <b>prefiere</b> unas sobre otras: su <span class="a">sesgo inductivo</span>.</p>
+      <p class="f">Las redes neuronales prefieren funciones suaves. Las de convolución, patrones que se repiten en el espacio. Los transformers, relaciones entre posiciones.</p>
+      <p class="f">Los modelos cuánticos prefieren distribuciones con <span class="vi">estructura de interferencia y entrelazamiento</span>.</p>
+    </div>
+    <div class="tarjeta a f"><h3>Por eso</h3><p>Con los mismos datos, modelos distintos <b>generalizan distinto</b>. No es un defecto: es la clave de la diversidad (bloque 10).</p></div>
+  </div>
+  <aside class="notas"><p>Teorema del «no hay almuerzo gratis» (Wolpert y Macready, 1997): ningún algoritmo de aprendizaje es mejor que otro promediando sobre todos los problemas posibles. Ser bueno en algo es ser peor en otra cosa.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: ¿importa la máquina?">
+  <div class="sello">💬 debate · 8 min</div>
+  <p class="pregunta">Si la verdad es única, un modelo perfectamente entrenado debería llegar a ella. Entonces, <span class="m">¿importa la máquina?</span></p>
+  <div class="pistas"><span>¿qué es «perfectamente entrenado»?</span><span>¿con qué datos?</span><span>¿en cuánto tiempo?</span><span>¿y si no hay datos?</span></div>
+  <div class="cols" style="margin-top:36px;align-items:center"><div class="crono" data-min="8"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas">
+    <p>Deja que se posicionen. Argumentos que suelen salir: «sí, al final todos convergen» / «no, depende de los datos y del coste».</p>
+    <p>Síntesis que preparas: en el <b>límite</b> (datos infinitos, tiempo infinito) todos los modelos universales convergen a la misma función: da igual la máquina. Pero nunca estamos en el límite. Con datos finitos importa el sesgo inductivo; con tiempo finito importa la complejidad. En el mundo real, la máquina importa muchísimo. Puente al bloque 10.</p>
+  </aside>
+</section>

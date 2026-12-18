@@ -1,0 +1,203 @@
+<!-- ===================== 8 · COMPUTACIÓN CUÁNTICA ===================== -->
+<section class="slide bloque" data-bloque="8 · Computación cuántica" data-inicio="230" data-acento="violeta">
+  <div class="img-bloque" style="background-image:url(img/generadas/08_portada.jpg), url(img/libros/cristal.jpg)"></div>
+  <div class="hora">3:50</div>
+  <div class="num">8</div>
+  <h1>Computación cuántica</h1>
+  <p class="lema">Calcular con amplitudes: qué es un qubit, qué puede hacer y qué no</p>
+  <aside class="notas"><p>Muchos llegan con ideas de divulgación («está en 0 y 1 a la vez», «prueba todas las soluciones»). El objetivo es sustituirlas por una sola idea correcta: <b>interferencia de amplitudes</b>. Todas las pinceladas violetas confluyen aquí.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Bit y qubit">
+  <h2>Del bit al qubit</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Bit</h3>
+      <p class="mono" style="font-size:60px">0 <span class="tenue">o</span> 1</p>
+      <p>Una moneda sobre la mesa: cara o cruz. Siempre sabes cuál.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Qubit</h3>
+      <p class="mono" style="font-size:46px">α|0⟩ + β|1⟩</p>
+      <p>Dos <b>amplitudes</b>, α y β. Al medirlo obtienes <b>0</b> con probabilidad |α|² y <b>1</b> con probabilidad |β|².</p>
+    </div>
+  </div>
+  <p class="f mt">Las amplitudes no son probabilidades: pueden ser <span class="vi">negativas</span> (y complejas). Ahí está todo.</p>
+  <aside class="notas"><p>Evita «está en 0 y en 1 a la vez»: no es falso del todo, pero lleva a pensar en paralelismo mágico. Mejor: «tiene dos amplitudes, y las amplitudes pueden cancelarse».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: esfera de Bloch">
+  <h2 style="margin-bottom:20px">Un qubit, en una esfera</h2>
+  <div class="flex1" data-demo="bloch"></div>
+  <aside class="notas">
+    <p>1) Estado |0⟩ (polo norte). Aplica <b>H</b>: va al ecuador, 50/50. «Preparar y medir ×100»: ~50/50.</p>
+    <p>2) Aplica <b>Z</b>: gira en el ecuador. Las probabilidades no cambian… pero el estado sí (fase). Aplica <b>H</b> otra vez: ahora va a |1⟩, no a |0⟩. ¡La fase invisible importaba!</p>
+    <p>3) «Medir una vez»: colapsa a un polo. La superposición se pierde.</p>
+  </aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Tres reglas del qubit">
+  <h2>Tres reglas que acabamos de ver</h2>
+  <div class="cols3">
+    <div class="tarjeta vi f"><span class="icono">🎛</span><h3>Las puertas giran</h3><p>Se calcula girando el estado de forma reversible y precisa.</p></div>
+    <div class="tarjeta m f"><span class="icono">🎲</span><h3>Medir es azar</h3><p>Solo obtienes 0 o 1. La superposición se ve en la <b>estadística</b> de muchas repeticiones.</p></div>
+    <div class="tarjeta a f"><span class="icono">💥</span><h3>Medir destruye</h3><p>Al mirar, el estado colapsa. No puedes «echar un vistazo» sin estropearlo.</p></div>
+  </div>
+  <aside class="notas"><p>De aquí sale la principal dificultad de la algoritmia cuántica: tienes un estado riquísimo, pero al leerlo obtienes muy poco.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: moneda frente a qubit">
+  <h2 style="margin-bottom:20px">Interferencia: la moneda y el qubit</h2>
+  <div class="flex1" data-demo="interferencia"></div>
+  <aside class="notas">
+    <p>Modo moneda: lanzas dos veces. Paso a paso: ½, ½ → ¼ ×4 → 50 % y 50 %. Aleatoriedad al cuadrado sigue siendo aleatoriedad.</p>
+    <p>Modo qubit (dos H seguidas): las amplitudes del camino hacia «1» son +½ y −½: <b>se cancelan</b>. Resultado: 100 % «0». Dos operaciones «aleatorias» dan algo determinista. Ninguna moneda puede hacer eso.</p>
+  </aside>
+</section>
+
+<section class="slide centro" data-acento="violeta" data-t="Qué es computar cuánticamente">
+  <p class="grande">Un algoritmo cuántico no prueba todas las soluciones a la vez.<br>Organiza la <span class="r">interferencia</span> para que las respuestas incorrectas <span class="r">se cancelen</span> y la correcta <span class="r">se refuerce</span>.</p>
+  <aside class="notas"><p>La frase más importante del bloque. Si se llevan solo esto, la sesión ha valido la pena. Es la idea que defiende, por ejemplo, Scott Aaronson frente a la divulgación del «paralelismo cuántico».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Entrelazamiento">
+  <h2 style="margin-bottom:10px">Entrelazamiento: dos qubits, un solo estado</h2>
+  <p class="tenue peq" style="margin-bottom:16px">H en q0 y luego CNOT: el estado de Bell</p>
+  <div class="flex1" data-demo="circuito" data-preset="bell"></div>
+  <aside class="notas"><p>Pulsa «medir ×1000»: solo salen 00 y 11, mitad y mitad. Nunca 01 ni 10. Cada qubit por separado es una moneda perfecta, pero siempre coinciden. No se puede describir cada qubit por su cuenta: el estado es del par. Prueba también: vaciar → H q0, H q0 (interferencia otra vez).</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Bell y el Nobel 2022">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">«acción fantasmal a distancia»</div>
+      <h2>¿Simplemente estaban de acuerdo desde el principio?</h2>
+      <p class="f">Einstein pensaba que sí: «variables ocultas».</p>
+      <p class="f">John Bell (1964) demostró que eso dejaría una huella medible… y los experimentos dicen que <span class="vi">no</span>: las correlaciones cuánticas son más fuertes que cualquier acuerdo previo.</p>
+      <p class="f tenue">Nobel de Física 2022: Aspect, Clauser y Zeilinger.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>Importante</h3><p>El entrelazamiento <b>no</b> permite enviar mensajes más rápido que la luz. Lo que permite es <em>correlaciones</em> que ningún sistema clásico puede reproducir.</p><p>Y esas correlaciones son difíciles de <b>aprender</b> para un modelo clásico (bloque 10).</p></div>
+  </div>
+  <aside class="notas"><p>Señala la última frase: es la conexión con QML.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Muchos qubits">
+  <h2>n qubits: un océano y una cucharilla</h2>
+  <div class="cols">
+    <div class="tarjeta vi"><h3>El océano</h3><p>El estado de <b>n</b> qubits tiene <b>2ⁿ</b> amplitudes. Con 300 qubits, más que átomos en el universo.</p></div>
+    <div class="tarjeta a f"><h3>La cucharilla</h3><p>Al medir obtienes solo <b>n</b> bits. Una muestra. Si quieres saber más, repite todo desde el principio.</p></div>
+  </div>
+  <p class="f mt">El arte de la algoritmia cuántica: conseguir que la cucharilla saque <em>justo</em> lo que te interesa.</p>
+  <aside class="notas"><p>2³⁰⁰ ≈ 2·10⁹⁰ &gt; 10⁸⁰. Teorema de Holevo: n qubits no pueden transmitir más de n bits clásicos de información. Por eso no sirve «cargar todos los datos y leer la respuesta».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Lo que sí puede hacer">
+  <h2>Lo que sí puede hacer (que sepamos)</h2>
+  <table class="t">
+    <tr><th>problema</th><th>ventaja</th><th>idea</th></tr>
+    <tr class="f"><td><b>Simular la naturaleza</b>: moléculas, materiales, física</td><td class="vi">exponencial (en muchos casos)</td><td>la idea original de Feynman</td></tr>
+    <tr class="f"><td><b>Factorizar</b> (Shor)</td><td class="vi">exponencial</td><td>encontrar periodos por interferencia</td></tr>
+    <tr class="f"><td><b>Buscar</b> sin estructura (Grover)</td><td class="a">cuadrática: √N en vez de N</td><td>amplificar la amplitud buscada</td></tr>
+    <tr class="f"><td><b>Muestrear</b> ciertas distribuciones</td><td class="vi">probablemente exponencial</td><td>la propia medición es la muestra</td></tr>
+  </table>
+  <aside class="notas"><p>Las ventajas exponenciales requieren <b>estructura</b> en el problema. Grover es universal pero modesta. Veámoslo.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: Grover">
+  <h2 style="margin-bottom:10px">Grover: una aguja entre 16 <span class="sub" style="display:inline;margin-left:16px">clic en una barra para esconder la aguja</span></h2>
+  <div class="flex1" data-demo="grover"></div>
+  <aside class="notas"><p>Alterna 1 (oráculo: invierte el signo del buscado, invisible para las probabilidades) y 2 (difusión: refleja todo respecto a la media; el negativo sale disparado). Tras 3 iteraciones: ~96 %. Si sigues, ¡baja! Es una rotación, no una acumulación. Clásicamente: 8 intentos de media; cuántico: 3. Con un millón de elementos: 500.000 frente a ~800.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Lo que no puede hacer">
+  <h2>Lo que <em>no</em> puede hacer</h2>
+  <ul style="max-width:1500px">
+    <li class="f">Resolver eficientemente los problemas NP-completos (según todo lo que sabemos)</li>
+    <li class="f">Ser más rápido en todo: una hoja de cálculo, un vídeo o un LLM irían <b>peor</b></li>
+    <li class="f">Tragarse grandes volúmenes de datos: cargarlos ya cuesta tanto como procesarlos clásicamente</li>
+    <li class="f">Funcionar sin un ordenador clásico al lado que lo controle, lo calibre y corrija sus errores</li>
+  </ul>
+  <aside class="notas"><p>El último punto es clave para el bloque 10: el ordenador cuántico es un <b>acelerador</b>, como una GPU, no un sustituto.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Mitos y realidades">
+  <h2>Mitos frente a realidades</h2>
+  <table class="t">
+    <tr><th>mito</th><th>realidad</th></tr>
+    <tr class="f"><td>«Prueba todas las soluciones a la vez»</td><td>Organiza interferencias; al final solo lees una muestra</td></tr>
+    <tr class="f"><td>«Sustituirá a los ordenadores normales»</td><td>Será un acelerador para tareas concretas</td></tr>
+    <tr class="f"><td>«Ya rompe la criptografía»</td><td>Hacen falta millones de qubits físicos corregidos; se migra ya a criptografía poscuántica por precaución</td></tr>
+    <tr class="f"><td>«La IA cuántica será consciente»</td><td>Ver bloque 4: no es un problema de hardware</td></tr>
+  </table>
+  <aside class="notas"><p>Sobre criptografía: el NIST publicó en 2024 los primeros estándares poscuánticos. «Cosechar ahora, descifrar después» es la razón para migrar ya.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="El hardware">
+  <h2>¿Cómo se fabrica un qubit?</h2>
+  <div class="cols3" style="gap:30px">
+    <div class="tarjeta vi f"><h3>Superconductores</h3><p>Circuitos a −273 °C, más fríos que el espacio. IBM, Google.</p></div>
+    <div class="tarjeta vi f"><h3>Iones atrapados</h3><p>Átomos cargados suspendidos con campos eléctricos y manejados con láser. Quantinuum, IonQ.</p></div>
+    <div class="tarjeta vi f"><h3>Átomos neutros</h3><p>Cientos de átomos colocados con «pinzas» de luz. QuEra, Pasqal.</p></div>
+    <div class="tarjeta vi f"><h3>Fotones</h3><p>Partículas de luz en chips ópticos. PsiQuantum, Xanadu.</p></div>
+    <div class="tarjeta vi f"><h3>Espín en silicio</h3><p>Electrones en chips casi convencionales. Intel y otros.</p></div>
+    <div class="tarjeta a f"><h3>¿Cuál ganará?</h3><p>Nadie lo sabe. Quizá ninguno solo: cada uno tiene ventajas distintas.</p></div>
+  </div>
+  <aside class="notas"><p>Los superconductores operan a ~10–15 milikelvin; el espacio profundo está a 2,7 K. Los «candelabros» dorados de las fotos son los refrigeradores de dilución. Buen momento para enseñar una foto real (ver prompts de imágenes).</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Ruido y corrección de errores">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">el gran enemigo</div>
+      <h2>El ruido</h2>
+      <p class="f">Cualquier vibración, calor o campo perdido «mide» el qubit sin querer: <span class="m">decoherencia</span>.</p>
+      <p class="f">Hoy: cientos o miles de qubits <b>ruidosos</b> (era NISQ).</p>
+      <p class="f">Solución: <span class="vi">corrección de errores</span>. Muchos qubits físicos forman un qubit lógico fiable.</p>
+      <p class="f">2024: Google (Willow) muestra que añadir qubits de corrección <b>reduce</b> el error. Las hojas de ruta apuntan a máquinas tolerantes a fallos hacia el final de la década.</p>
+    </div>
+    <div class="tarjeta c f"><h3>Fijaos</h3><p>Decodificar los errores en tiempo real (millones de veces por segundo) lo hace un <b>ordenador clásico</b>… y cada vez más, una <b>red neuronal</b> (AlphaQubit, 2024).</p><p class="tenue">Los tres círculos ya se tocan.</p></div>
+  </div>
+  <aside class="notas"><p>IBM anunció en 2025 el objetivo de un sistema tolerante a fallos (Starling, ~200 qubits lógicos) para 2029. AlphaQubit: Google DeepMind, decodificador neuronal publicado en Nature (2024). Esto adelanta el bloque 10.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Distribuciones de probabilidad">
+  <h2>Un ordenador cuántico es una máquina de muestrear</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Prepara un circuito, mide: obtienes una cadena de bits. Repite: obtienes <b>otra</b>.</p>
+      <p class="f">Lo que produce es una <span class="vi">distribución de probabilidad</span>, definida por las amplitudes.</p>
+      <p class="f">¿Os acordáis? <em>Un modelo generativo es una distribución de probabilidad. Generar es muestrear.</em></p>
+    </div>
+    <div class="terminal f" style="font-size:28px">
+      <span class="tt">5 mediciones de un circuito de 8 qubits</span>
+      01101001<br>01101001<br>11010010<br>01101001<br>10010110<br>
+      <span class="tenue">…cada una, una muestra</span>
+    </div>
+  </div>
+  <aside class="notas"><p>Esta es la pincelada del bloque 2 que vuelve. Un ordenador cuántico es, físicamente, un modelo generativo.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Por qué es difícil clásicamente">
+  <h2>¿Por qué es tan difícil imitarlo con un ordenador clásico?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Para calcular la probabilidad de un resultado hay que sumar las amplitudes de <b>todos los caminos</b> que llevan a él: exponencialmente muchos.</p>
+      <p class="f">Con probabilidades (todo positivo) podríamos muestrear unos cuantos caminos y estimar: Monte Carlo.</p>
+      <p class="f">Con amplitudes, positivos y negativos <span class="m">se cancelan</span>: una muestra parcial no dice nada. Es el <b>problema del signo</b>.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>La consecuencia</h3><p>Hay distribuciones que un circuito cuántico de unas decenas de qubits produce sin esfuerzo y que ningún ordenador clásico puede muestrear de forma eficiente (si se cumplen conjeturas de complejidad muy razonables).</p><p class="tenue">Es lo que mostró Sycamore en 2019.</p></div>
+  </div>
+  <aside class="notas"><p>Feynman otra vez: suma sobre caminos. El problema del signo es el mismo que atasca la simulación clásica de muchos materiales. Y aquí está la conexión con el ML: si un modelo cuántico puede representar distribuciones con estas correlaciones, puede aprender cosas que un modelo clásico de tamaño comparable no puede representar.</p></aside>
+</section>
+
+<section class="slide debate" data-acento="violeta" data-t="Verdadero o falso">
+  <div class="sello" style="background:var(--violeta)">⚡ comprobación rápida · en el chat · 2 min</div>
+  <h2>¿Verdadero o falso?</h2>
+  <ol>
+    <li class="f">Un ordenador cuántico prueba todas las soluciones a la vez</li>
+    <li class="f">Dos puertas H seguidas devuelven el qubit al estado inicial</li>
+    <li class="f">El entrelazamiento permite comunicarse más rápido que la luz</li>
+    <li class="f">Simular 60 qubits exactamente es imposible para cualquier supercomputador actual</li>
+  </ol>
+  <aside class="notas"><p>1 F · 2 V · 3 F · 4 V (sin trucos especiales, guardar 2⁶⁰ amplitudes son ~18 exabytes). Que respondan con «V/F V/F…» en el chat. Lee los resultados y corrige.</p></aside>
+</section>

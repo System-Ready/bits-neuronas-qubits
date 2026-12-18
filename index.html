@@ -1,0 +1,2250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits, neuronas y qubits — sesión inspiracional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="escenario">
+<!-- ===================== 0 · APERTURA ===================== -->
+<section class="slide centro" data-bloque="0 · Apertura" data-inicio="0" data-t="Portada">
+  <div class="etiqueta">sesión inspiracional · 5 horas</div>
+  <h1 style="font-size:150px"><span class="c">Bits</span>, <span class="m">neuronas</span><br>y <span class="vi">qubits</span></h1>
+  <p class="tenue mt" style="font-size:40px">Inteligencia artificial, computación cuántica<br>y lo que pasa cuando se encuentran</p>
+  <aside class="notas">
+    <p>Antes de empezar: pulsa <b>T</b> para arrancar el reloj de sesión y <b>N</b> para abrir esta ventana de notas. Comparte solo la pestaña de las diapositivas.</p>
+    <p>No te presentes todavía. Empieza directamente con la historia: el impacto funciona mejor sin preámbulo.</p>
+  </aside>
+</section>
+
+<section class="slide fondo-img" data-t="MIT, 1966">
+  <div class="fondo" style="background-image:url(img/libros/eliza.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">MIT · 1966</div>
+    <h2>Un profesor escribe un programa para demostrar que las máquinas <em>no</em> pueden conversar</h2>
+    <p class="f">Se llama Joseph Weizenbaum. El programa, <b>ELIZA</b>.</p>
+    <p class="f">Imita a un psicoterapeuta: devuelve como pregunta lo que le escribes.</p>
+  </div>
+  <aside class="notas">
+    <p>Cuéntalo despacio, como un cuento. Weizenbaum lo concibió casi como una <b>parodia</b>: quería enseñar lo superficial que era la comunicación persona-máquina.</p>
+    <p>Lo contamos en <i>De Metrópolis a ChatGPT</i>, cap. de los años 60.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Diálogo con ELIZA">
+  <div class="etiqueta">una conversación real (traducida)</div>
+  <div class="terminal" style="font-size:38px;max-width:1500px">
+    <span class="tt">ELIZA · 1966</span>
+    <div class="f"><span class="u">&gt; Los hombres son todos iguales.</span></div>
+    <div class="f">¿EN QUÉ SENTIDO?</div>
+    <div class="f"><span class="u">&gt; Siempre nos están molestando por una cosa u otra.</span></div>
+    <div class="f">¿PUEDES PENSAR EN UN EJEMPLO CONCRETO?</div>
+    <div class="f"><span class="u">&gt; Bueno, mi novio me hizo venir aquí.</span></div>
+    <div class="f">TU NOVIO TE HIZO VENIR AQUÍ.</div>
+    <div class="f"><span class="u">&gt; Dice que estoy deprimida casi siempre.</span></div>
+    <div class="f">SIENTO OÍR QUE ESTÁS DEPRIMIDA.<span class="cursor"></span></div>
+  </div>
+  <aside class="notas">
+    <p>Es el ejemplo del artículo original de Weizenbaum (1966). Ve revelando línea a línea. Pregunta retórica: «¿parece que entiende?».</p>
+  </aside>
+</section>
+
+<section class="slide centro" data-t="La secretaria">
+  <p class="grande">Su secretaria, que lo había visto programarlo, le pidió que <span class="r">saliera de la sala</span>.</p>
+  <p class="f tenue mt" style="font-size:40px">Quería hablar con ELIZA <b>en privado</b>.</p>
+  <aside class="notas">
+    <p>Pausa. Deja que se rían o que se inquieten. Luego: Weizenbaum quedó tan perturbado que dedicó el resto de su carrera a advertir contra los usos deshumanizadores de la informática.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Cómo funcionaba ELIZA">
+  <h2>¿Qué había dentro?<span class="sub">Ninguna comprensión. Solo reglas de reformulación.</span></h2>
+  <div class="cols">
+    <div>
+      <div class="terminal" style="font-size:30px">
+        <span class="tt">REGLA</span>
+        si aparece <span class="u">«mi X me Y»</span><br>→ responde <span class="u">«¿Quién más en tu familia te Y?»</span>
+      </div>
+      <div class="terminal f mt" style="font-size:30px">
+        <span class="u">&gt; Mi madre me odia.</span><br>¿QUIÉN MÁS EN TU FAMILIA TE ODIA?
+      </div>
+    </div>
+    <div>
+      <ul>
+        <li class="f">Buscar una palabra clave</li>
+        <li class="f">Cambiar «yo» por «tú»</li>
+        <li class="f">Devolverlo como pregunta</li>
+        <li class="f">Si no encuentra nada: <b>«Háblame más de eso»</b></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notas"><p>El punto: con un mecanismo trivial, los humanos <b>proyectamos</b> comprensión. Guarda esta idea: volverá con los LLM, que son infinitamente más sofisticados, pero el riesgo de proyección es el mismo.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="30 de noviembre de 2022">
+  <div class="fondo" style="background-image:url(img/libros/caja.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">30 de noviembre de 2022</div>
+    <h2>Una página web con una caja de texto</h2>
+    <p class="f"><span class="cifra" style="font-size:90px">1 millón</span><br>de usuarios en cinco días</p>
+    <p class="f"><span class="cifra" style="font-size:90px;color:var(--magenta)">100 millones</span><br>en dos meses</p>
+  </div>
+  <aside class="notas"><p>La adopción más rápida de una tecnología de consumo de la historia. Cien años de ficción esperando a la máquina que habla… y llega como servicio web con versión gratuita.</p></aside>
+</section>
+
+<section class="slide centro" data-t="El eslabón débil">
+  <p class="cita" style="text-align:left">El eslabón débil de la conversación con las máquinas no es la máquina. Somos nosotros, y nuestras inagotables ganas de que alguien nos escuche.</p>
+  <p class="autor" style="align-self:flex-start;padding-left:178px">— <i>De Metrópolis a ChatGPT</i></p>
+  <aside class="notas"><p>Cita de nuestro libro. Hemos respondido exactamente como Weizenbaum temió en 1966, multiplicado por cien millones.</p></aside>
+</section>
+
+<section class="slide" data-t="La promesa de hoy">
+  <h2>Hoy vamos a abrir la caja</h2>
+  <div class="cols3 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><span class="icono">⌁</span><h3>Bits</h3><p>Qué es calcular, qué es fácil y qué es imposible a escala.</p></div>
+    <div class="tarjeta m f"><span class="icono">◉</span><h3>Neuronas</h3><p>Cómo aprende una máquina, qué hay dentro de un ChatGPT y qué le falta.</p></div>
+    <div class="tarjeta vi f"><span class="icono">◐</span><h3>Qubits</h3><p>Un modo de calcular que usa otras leyes de la física, y lo que puede aportar a la IA.</p></div>
+  </div>
+  <p class="f mt tenue">Y al final: qué ocurre cuando los tres círculos se cruzan.</p>
+  <aside class="notas"><p>Promesa de viaje: entender, no memorizar jerga. Seremos técnicos y rigurosos, pero sin usar el vocabulario para confundir.</p></aside>
+</section>
+
+<section class="slide" data-t="Mapa del día">
+  <h2>Mapa del día</h2>
+  <table class="t peq">
+    <tr><th>hora</th><th>bloque</th><th>hora</th><th>bloque</th></tr>
+    <tr><td class="mono c">0:00</td><td>Apertura y presentaciones</td><td class="mono c">2:45</td><td>5 · Agentes y razonamiento simulado</td></tr>
+    <tr><td class="mono c">0:30</td><td>1 · Cien años de máquinas pensantes</td><td class="mono c">3:05</td><td>6 · Entender ≠ resolver: complejidad</td></tr>
+    <tr><td class="mono c">1:00</td><td>2 · Los ladrillos del aprendizaje</td><td class="mono c">3:30</td><td>7 · IA y supercomputación</td></tr>
+    <tr><td class="mono c">1:35</td><td>3 · Dentro de un transformer</td><td class="mono c">3:50</td><td>8 · Computación cuántica</td></tr>
+    <tr><td class="mono c">2:00</td><td>4 · Por qué no es (todavía) una IAG</td><td class="mono c">4:15</td><td>9 · Modelos de computación</td></tr>
+    <tr><td class="mono a">2:25</td><td class="a">☕ Descanso (20 min)</td><td class="mono c">4:30</td><td>10 · Bits, neuronas y qubits juntos</td></tr>
+  </table>
+  <aside class="notas"><p>Cada ~30 min hay un encargo o un debate. No hace falta leer la tabla; basta con decir que habrá descanso a mitad.</p></aside>
+</section>
+
+<section class="slide" data-t="Reglas del juego">
+  <h2>Reglas del juego</h2>
+  <div class="cols">
+    <ul>
+      <li class="f">📷 Cámara encendida: hablamos con caras, no con iconos</li>
+      <li class="f">💬 El chat está siempre abierto: preguntas, objeciones, ocurrencias</li>
+      <li class="f">🎲 Habrá rondas: os daré la palabra por turno</li>
+      <li class="f">🙋 No hay preguntas tontas. Hay preguntas que nadie se atrevió a hacer</li>
+    </ul>
+    <div class="tarjeta vi f">
+      <h3>Atención a este símbolo</h3>
+      <div style="display:flex;align-items:center;gap:30px">
+        <div style="width:90px;height:90px;flex:none;border-radius:50%;border:3px solid var(--violeta);box-shadow:0 0 30px rgba(169,139,255,.55);background:radial-gradient(circle at 50% 30%, var(--violeta) 0 8px, transparent 9px), linear-gradient(var(--violeta),var(--violeta)) center/3px 100% no-repeat"></div>
+        <p style="margin:0">Cuando aparezca, os estaré dejando una <b>pincelada cuántica</b>. Guardadlas: al final las juntaremos.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notas"><p>Explica el distintivo violeta: hilo conductor de la sesión. La cuántica se siembra desde el principio para que el final no llegue de golpe.</p></aside>
+</section>
+
+<!-- ===================== PRESENTACIONES ===================== -->
+<section class="slide actividad" data-bloque="Presentaciones" data-inicio="8" data-t="Ronda de presentaciones">
+  <div class="sello">🎤 ronda de presentaciones</div>
+  <p class="pregunta">¿Quién eres y qué te trae aquí?</p>
+  <div class="cols4 mt2">
+    <div class="tarjeta a"><h3>1</h3><p>Nombre</p></div>
+    <div class="tarjeta a"><h3>2</h3><p>Formación de base</p></div>
+    <div class="tarjeta a"><h3>3</h3><p>Qué te interesa o te inquieta de la IA</p></div>
+    <div class="tarjeta a"><h3>4</h3><p>Tu nivel de 0 a 5 en <span class="c">IA</span>, <span class="a">ML clásico</span> y <span class="vi">cuántica</span></p></div>
+  </div>
+  <p class="tenue mt peq">0 = «nunca he oído hablar de ello» · 3 = «lo entiendo y lo uso» · 5 = «trabajo en ello»</p>
+  <aside class="notas">
+    <p>Unos 60–90 segundos por persona. Empieza tú para marcar el tono y la duración.</p>
+    <p>Mientras hablan, rellena la tabla de la diapositiva siguiente; los gráficos del grupo se actualizan solos. Los nombres alimentan la ruleta de turnos de toda la sesión.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Tabla de participantes">
+  <h2 style="margin-bottom:24px">Quiénes somos</h2>
+  <div class="flex1" data-demo="participantes"></div>
+  <aside class="notas"><p>Escribe aquí mientras cada persona se presenta. Se guarda en este navegador (localStorage). Al acabar, comenta el perfil del grupo: dónde está el nivel medio y cómo vas a adaptar el ritmo.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Ruleta de turnos">
+  <div class="etiqueta">turno de palabra</div>
+  <div class="ruleta"></div>
+  <aside class="notas"><p>Ruleta genérica: úsala aquí para ordenar las presentaciones o vuelve a esta diapositiva cuando la necesites (O → índice). Cada actividad tiene su propia ruleta.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Calentamiento: una palabra">
+  <div class="sello">💬 calentamiento · en el chat</div>
+  <p class="pregunta">Escribe <span class="m">una sola palabra</span>: ¿qué sientes cuando oyes «inteligencia artificial»?</p>
+  <p class="pregunta f mt" style="font-size:54px;color:var(--violeta)">¿Y cuando oyes «computación cuántica»?</p>
+  <div class="pistas"><span>curiosidad</span><span>miedo</span><span>hype</span><span>trabajo</span><span>magia</span><span>…</span></div>
+  <aside class="notas"><p>Lee algunas en voz alta. Suele salir más miedo con la IA y más misterio o magia con la cuántica. Anótalo: al cierre volveremos a preguntar.</p></aside>
+</section>
+
+<!-- ===================== 1 · HISTORIA ===================== -->
+<section class="slide bloque" data-bloque="1 · Cien años de máquinas pensantes" data-inicio="30">
+  <div class="img-bloque" style="background-image:url(img/generadas/01_portada.jpg), url(img/libros/impostora.jpg)"></div>
+  <div class="hora">0:30</div>
+  <div class="num">1</div>
+  <h1>Cien años de máquinas pensantes</h1>
+  <p class="lema">De Metrópolis a ChatGPT: la ficción, los laboratorios y una pregunta que no se deja cerrar</p>
+  <aside class="notas"><p>Bloque narrativo: muchas imágenes y anécdotas, poco texto. Objetivo: que vean que la IA tiene una historia de ciclos (euforia → invierno) y que la ficción pensó las preguntas antes que los ingenieros.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="1920: R.U.R.">
+  <div class="fondo" style="background-image:url(img/libros/golem.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Praga · 1920</div>
+    <h2>La palabra «robot» nace en un teatro</h2>
+    <p>Karel Čapek estrena <b>R.U.R.</b> En checo, <i>robota</i> significa trabajo forzado.</p>
+    <p class="f">La primera máquina «inteligente» de la historia es un <span class="m">siervo que se rebela</span>.</p>
+  </div>
+  <aside class="notas"><p>Antes que el ordenador, el miedo. Los antepasados de barro (el Gólem) y de tornillos ya estaban en el imaginario.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="1927: Metrópolis">
+  <div class="fondo" style="background-image:url(img/libros/impostora.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Berlín · 1927</div>
+    <h2>Metrópolis: la máquina que aprendió a mentir</h2>
+    <p>La primera máquina del cine es una <b>impostora</b>: copia el rostro de María para manipular a las masas.</p>
+    <p class="f">El miedo fundacional no es la fuerza. Es la <span class="c">imitación</span>.</p>
+  </div>
+  <aside class="notas"><p>Enlaza con ELIZA: lo que inquieta no es que la máquina sea fuerte, sino que se parezca demasiado a nosotros. Es el hilo de todo nuestro libro.</p></aside>
+</section>
+
+<section class="slide" data-t="1936: Turing">
+  <div class="cols it">
+    <img class="img" src="img/libros/cinta.jpg" alt="">
+    <div>
+      <div class="etiqueta">Cambridge · 1936</div>
+      <h2>Un artículo que nadie fue a ver al cine</h2>
+      <p>Alan Turing, 24 años, imagina una máquina de papel:</p>
+      <ul class="peq">
+        <li class="f">una <b>cinta</b> infinita con símbolos</li>
+        <li class="f">un <b>cabezal</b> que lee, escribe y se mueve</li>
+        <li class="f">una <b>tabla de reglas</b></li>
+      </ul>
+      <p class="f">Y demuestra que una sola de ellas, la <span class="c">máquina universal</span>, puede imitar a cualquier otra.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Esta es la idea de «programa»: el hardware fijo, el software intercambiable. Avísales: esta máquina volverá en el bloque 9, cuando comparemos ordenadores clásicos, redes neuronales y cuánticos.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Bletchley Park">
+  <div class="fondo" style="background-image:url(img/libros/bletchley.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Bletchley Park · 1943</div>
+    <h2>Cuando calcular se volvió cuestión de vida o muerte</h2>
+    <p>Las máquinas de Turing (las «bombas») y <b>Colossus</b> descifran mensajes alemanes.</p>
+    <p class="f">Se estima que acortaron la guerra en <span class="a">dos años</span>. Fue secreto durante tres décadas.</p>
+  </div>
+  <aside class="notas"><p>Colossus fue uno de los primeros ordenadores electrónicos programables. Se desmontó por orden de Churchill y su existencia no se desclasificó hasta los 70.</p></aside>
+</section>
+
+<section class="slide" data-t="Dos historias paralelas">
+  <h2>1943: nacen dos ideas rivales</h2>
+  <div class="cols">
+    <div class="tarjeta c f"><h3>Símbolos y reglas</h3><p>Pensar es manipular símbolos con lógica. Si sabemos las reglas, las programamos.</p><p class="tenue">→ Turing, la IA «clásica», los sistemas expertos</p></div>
+    <div class="tarjeta m f"><h3>Neuronas y aprendizaje</h3><p>McCulloch y Pitts: una neurona artificial suma señales y «se dispara» si superan un umbral. No se programa: se ajusta.</p><p class="tenue">→ el perceptrón, las redes neuronales, ChatGPT</p></div>
+  </div>
+  <p class="f mt">Llevan 80 años turnándose el protagonismo.</p>
+  <aside class="notas"><p>Simbólico vs. conexionista. Hoy domina el conexionismo, pero los agentes y el razonamiento (bloque 5) son en parte la vuelta de los símbolos.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="1950: el juego de la imitación">
+  <div class="fondo" style="background-image:url(img/libros/espejo.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Mind · 1950</div>
+    <h2>«¿Pueden pensar las máquinas?»</h2>
+    <p>Turing la considera una pregunta demasiado vaga y la cambia por otra que se puede poner a prueba:</p>
+    <p class="f cita" style="font-size:44px">¿Puede una máquina hacerse pasar por una persona en una conversación por escrito?</p>
+  </div>
+  <aside class="notas"><p>Ojo al cambio: de «ser» a «parecer». Todo el debate actual sobre si los LLM «entienden» arrastra esta sustitución.</p></aside>
+</section>
+
+<section class="slide" data-t="Dartmouth 1956">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">Dartmouth College · verano de 1956</div>
+      <h2>Nace el nombre</h2>
+      <p class="cita" style="font-size:36px">«Todo aspecto del aprendizaje o de la inteligencia puede, en principio, describirse con tanta precisión que se pueda construir una máquina que lo simule.»</p>
+      <p class="f mt">McCarthy, Minsky, Shannon… prometen resolverlo <span class="a">en una generación</span>.</p>
+    </div>
+    <img class="img" src="img/libros/mainframe.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Propuesta del taller de Dartmouth (1955). El dinero militar fluía; la Guerra Fría siempre presente. Pregunta: ¿cuántas veces hemos oído «en una generación» desde entonces?</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="1968: HAL 9000">
+  <div class="fondo" style="background-image:url(img/libros/voz.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">1968 · 2001: una odisea del espacio</div>
+    <h2>HAL: la máquina que hablaba demasiado bien</h2>
+    <p>Desplaza cada letra una posición: <span class="mono c">H→I, A→B, L→M</span>.</p>
+    <p class="f">¿Un guiño a <b>IBM</b>? Clarke lo desmintió durante décadas: era una casualidad. IBM incluso colaboró en la película.</p>
+    <p class="f tenue">La leyenda importa porque revela el miedo: ya no al científico loco, sino al <em>producto</em> que compraremos todos.</p>
+  </div>
+  <aside class="notas"><p>Anécdota de «las letras», demasiado buena para ser verdad. HAL = Heuristically programmed ALgorithmic computer.</p></aside>
+</section>
+
+<section class="slide" data-t="1969: el primer invierno">
+  <div class="cols">
+    <div>
+      <div class="etiqueta">1966–1974</div>
+      <h2>El primer invierno</h2>
+      <ul>
+        <li class="f"><b>1966</b>: el informe ALPAC concluye que la traducción automática es un fiasco</li>
+        <li class="f"><b>1969</b>: Minsky y Papert publican <i>Perceptrons</i>: las redes de una capa no pueden aprender cosas tan simples como el <span class="m">XOR</span></li>
+        <li class="f">Se corta la financiación. Las neuronas quedan congeladas durante una década</li>
+      </ul>
+    </div>
+    <img class="img" src="img/libros/contradiccion.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Apunta el XOR: lo vamos a ver con nuestros propios ojos en el bloque 2, con una neurona que no puede aprenderlo… hasta que le ponemos una capa oculta.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Burbujas">
+  <p class="grande">La distancia entre la demo prometedora y el producto que funciona <span class="r">puede medirse en décadas</span>.</p>
+  <aside class="notas"><p>Moraleja de los 60, muy actual. Vale tanto para la IA como para la cuántica: hoy las dos viven ciclos de expectativas.</p></aside>
+</section>
+
+<section class="slide" data-t="1986: retropropagación">
+  <div class="cols it">
+    <img class="img" src="img/libros/deshielo.jpg" alt="">
+    <div>
+      <div class="etiqueta">los años 80</div>
+      <h2>La primavera de las neuronas</h2>
+      <p class="f"><b>1982</b>: Hopfield demuestra que ciertas redes funcionan como memorias asociativas.</p>
+      <p class="f"><b>1986</b>: Rumelhart, Hinton y Williams popularizan la <span class="c">retropropagación</span>: por fin se pueden entrenar redes de varias capas.</p>
+      <p class="f tenue">Mientras, en la tele, un coche que habla: KITT.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Justo la limitación que señalaron Minsky y Papert. Retened estos dos nombres: Hopfield y Hinton, Nobel de Física 2024.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="1981: Feynman">
+  <div class="etiqueta" style="color:var(--violeta)">MIT · 1981 · mientras tanto, en la física</div>
+  <p class="cita" style="--acento:var(--violeta)">«La naturaleza no es clásica, maldita sea, y si quieres simularla, más te vale hacerlo con mecánica cuántica.»</p>
+  <p class="autor">— Richard Feynman, conferencia «Simulating Physics with Computers»</p>
+  <p class="f mt">En 1985, David Deutsch define la <span class="vi">máquina de Turing cuántica</span>. La historia de Turing y la de la física se tocan por primera vez.</p>
+  <aside class="notas"><p>Primera pincelada cuántica. Feynman no buscaba ordenadores más rápidos: observaba que simular sistemas cuánticos con ordenadores clásicos se vuelve imposible muy deprisa. Lo veremos con números en el bloque 7.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="1997: Deep Blue">
+  <div class="fondo" style="background-image:url(img/libros/ajedrez.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Nueva York · mayo de 1997</div>
+    <h2>Deep Blue gana a Kasparov</h2>
+    <p><span class="cifra" style="font-size:90px">200 millones</span><br>de posiciones por segundo</p>
+    <p class="f">Fuerza bruta + heurísticas expertas. Ni una sola neurona.</p>
+    <p class="f tenue">La excepción que confundió el diagnóstico: ganar al ajedrez resultó <em>no</em> ser pensar.</p>
+  </div>
+  <aside class="notas"><p>Fíjate en el patrón: cada vez que una máquina consigue algo «inteligente», redefinimos la inteligencia. Bloque 6: el ajedrez es un problema de búsqueda enorme pero finito.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="1994: Shor">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta" style="color:var(--violeta)">Bell Labs · 1994</div>
+      <h2>Mientras tanto, un matemático asusta a los bancos</h2>
+      <p>Peter Shor demuestra que un ordenador cuántico podría <span class="vi">factorizar números enormes</span> de forma eficiente.</p>
+      <p class="f">Casi toda la criptografía de internet se basa en que eso es <b>muy difícil</b>.</p>
+      <p class="f tenue">1996: Lov Grover propone un algoritmo cuántico de búsqueda.</p>
+    </div>
+    <div class="terminal" style="font-size:30px">
+      <span class="tt">factorizar</span>
+      15 = 3 × 5 <span class="tenue">(fácil)</span><br><br><span class="tenue" style="font-size:22px">un número del tamaño de una clave RSA-2048 (≈ 617 cifras) = ¿? × ¿?</span><br>
+      <span class="u" style="font-size:14px;word-break:break-all;line-height:1.3">2519590847565789349402718324004839857142928212620403202777713783604366202070759555626401852588078440691829064124951508218929855914917618450280848912007284499268739280728777673597141834727026189637501497182469116507761337985909570009733045974880842840179742910064245869181719511874612151517265463228221686998754918242243363725908514186546204357679842338718477444792073993423658482382428119816381501067481045166037730605620161967625613384414360383390441495263443219011465754445417842402092461651572335077870774981712577246796292638635637328991215483143816789988504044536402352738195137863656439121201039712282120720357</span>
+    </div>
+  </div>
+  <aside class="notas"><p>El número largo es ilustrativo, del tamaño de una clave RSA-2048. Ningún ordenador clásico conocido lo factoriza en un tiempo razonable. Las dos historias (IA y cuántica) siguen en paralelo sin saber la una de la otra.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="2012: AlexNet">
+  <div class="fondo" style="background-image:url(img/libros/malla.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">2012</div>
+    <h2>La receta del aprendizaje profundo</h2>
+    <p class="f"><span class="c">Datos</span>: millones de imágenes etiquetadas (ImageNet)</p>
+    <p class="f"><span class="m">Cómputo</span>: tarjetas gráficas de videojuegos (GPU)</p>
+    <p class="f"><span class="a">Redes</span>: profundas, con muchas capas</p>
+    <p class="f tenue">AlexNet reduce el error de reconocimiento de imágenes de golpe. Empieza otra era.</p>
+  </div>
+  <aside class="notas"><p>Los tres ingredientes. Ojo: el cómputo viene de los videojuegos. Primera aparición de la relación IA–hardware que exploraremos en el bloque 7.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="2016: movimiento 37">
+  <div class="fondo" style="background-image:url(img/libros/movimiento37.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Seúl · marzo de 2016</div>
+    <h2>AlphaGo, movimiento 37</h2>
+    <p>Una jugada que ningún profesional habría hecho. Los comentaristas pensaron que era un error.</p>
+    <p class="f">Era <span class="c">una idea nueva</span>. Lee Sedol se levantó de la mesa durante quince minutos.</p>
+  </div>
+  <aside class="notas"><p>El Go tiene más posiciones posibles que átomos en el universo: no se puede ganar por fuerza bruta como Deep Blue. AlphaGo combina redes neuronales (intuición) con búsqueda (cálculo). Combinar paradigmas: tema del final.</p></aside>
+</section>
+
+<section class="slide" data-t="2017–2022: transformer y ChatGPT">
+  <div class="cols">
+    <div class="tarjeta c f"><div class="etiqueta">2017</div><h3>«Attention is all you need»</h3><p>Ocho investigadores de Google proponen el <b>transformer</b>. Ese diagrama está dentro de todos los modelos de lenguaje actuales.</p></div>
+    <div class="tarjeta m f"><div class="etiqueta">2022</div><h3>ChatGPT</h3><p>Un transformer enorme, entrenado con internet y ajustado con preferencias humanas. Lo abriremos en el bloque 3.</p></div>
+  </div>
+  <aside class="notas"><p>Puente al bloque 3. No expliques nada todavía.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Los Nobel 2024 y 2025">
+  <h2>Los Nobel cruzan los círculos</h2>
+  <div class="cols3">
+    <div class="tarjeta m f"><div class="etiqueta">Física 2024</div><h3>Hopfield y Hinton</h3><p>Por las redes neuronales artificiales. La física premia a la IA.</p></div>
+    <div class="tarjeta c f"><div class="etiqueta">Química 2024</div><h3>Hassabis, Jumper y Baker</h3><p>AlphaFold: predecir la forma de las proteínas. La IA hace ciencia.</p></div>
+    <div class="tarjeta vi f"><div class="etiqueta">Física 2025</div><h3>Clarke, Devoret y Martinis</h3><p>Efectos cuánticos en circuitos eléctricos: la base de los qubits superconductores.</p></div>
+  </div>
+  <aside class="notas"><p>En dos años, los Nobel premian a las neuronas y a los qubits. Las dos historias paralelas empiezan a mirarse.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Roma 2026">
+  <div class="fondo" style="background-image:url(img/libros/roma.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">Roma · 16 de julio de 2026</div>
+    <h2>Los Nobel firman el guion</h2>
+    <p class="cita" style="font-size:40px">«La decisión final de emplear un arma nuclear nunca debe confiarse a un sistema automatizado.»</p>
+    <p class="f tenue">Es la moraleja de <i>Colossus</i> (1970) y de <i>Juegos de guerra</i> (1983). La ficción destiló la lección medio siglo antes.</p>
+  </div>
+  <aside class="notas"><p>Declaración de Roma: más de doscientos participantes, una treintena de premios Nobel. Mantener el dedo humano en el botón. Puente con el bloque 4 (ética).</p></aside>
+</section>
+
+<section class="slide" data-t="Línea temporal interactiva">
+  <h2 style="margin-bottom:20px">Dos historias que no se conocían <span class="sub" style="display:inline;margin-left:20px">haz clic en cada hito</span></h2>
+  <div class="flex1" data-demo="lineatemporal"></div>
+  <aside class="notas"><p>Repaso visual. Haz clic en algunos hitos (sobre todo los violetas) y señala el «¿?» del final: las dos líneas empiezan a converger. Ese es el destino de la sesión.</p></aside>
+</section>
+
+<section class="slide" data-t="Tres lecciones de la historia">
+  <h2>Tres lecciones de cien años</h2>
+  <div class="cols3 flex1" style="align-items:stretch">
+    <div class="tarjeta a f"><span class="icono">❄</span><h3>Ciclos</h3><p>Euforia, promesas, invierno. Cada generación cree que la suya es la definitiva.</p></div>
+    <div class="tarjeta m f"><span class="icono">🪞</span><h3>Proyección</h3><p>Desde ELIZA, atribuimos mente a lo que imita bien. El eslabón débil somos nosotros.</p></div>
+    <div class="tarjeta c f"><span class="icono">🎬</span><h3>Ficción</h3><p>No predice el futuro, pero destila las lecciones antes de que sean urgentes.</p></div>
+  </div>
+  <aside class="notas"><p>Cierra el bloque y lanza el encargo.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 1: tu ficción">
+  <div class="sello">✍ encargo 1 · individual · 4 min</div>
+  <div class="cols t">
+    <div>
+      <p class="pregunta" style="font-size:58px">¿Qué película, serie o novela ha moldeado tu idea de la inteligencia artificial?</p>
+      <p class="tenue mt peq">¿Acertaba o se equivocaba? ¿Qué miedo o qué esperanza te dejó?</p>
+      <div class="crono mt" data-min="4"></div>
+    </div>
+    <div class="ruleta"></div>
+  </div>
+  <aside class="notas"><p>4 min para pensar (pueden escribirlo en el chat). Después ruleta: 4–5 voces, 1 min cada una. Salen mucho Her, Ex Machina, Terminator, Black Mirror, Westworld. Conecta cada respuesta con una de las tres lecciones.</p></aside>
+</section>
+
+<!-- ===================== 2 · LOS LADRILLOS ===================== -->
+<section class="slide bloque" data-bloque="2 · Los ladrillos del aprendizaje" data-inicio="60" data-acento="verde">
+  <div class="img-bloque" style="background-image:url(img/generadas/02_portada.jpg), url(img/libros/img_04_02_generalizacion_estadistica.jpg)"></div>
+  <div class="hora">1:00</div>
+  <div class="num">2</div>
+  <h1>Los ladrillos del aprendizaje</h1>
+  <p class="lema">Un transformer no surge por arte de magia: está hecho de piezas sencillas. Vamos a fabricarlas una a una.</p>
+  <aside class="notas"><p>Bloque clave: aquí se gana o se pierde a quien no viene de la técnica. Ritmo pausado, una idea por diapositiva, muchas demos. Al final deben tener 9 «ladrillos» en la mano.</p></aside>
+</section>
+
+<section class="slide" data-t="Programar vs aprender">
+  <h2>Dos maneras de hacer que una máquina haga algo</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Programar</h3>
+      <p class="mono" style="font-size:34px">reglas + datos<br><span class="c">→ respuestas</span></p>
+      <p class="tenue">«Si el correo contiene <i>premio</i> y <i>urgente</i>, es spam.»</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>Aprender</h3>
+      <p class="mono" style="font-size:34px">datos + respuestas<br><span class="m">→ reglas</span></p>
+      <p class="tenue">«Aquí tienes 100.000 correos marcados como spam o no. Averigua tú la regla.»</p>
+    </div>
+  </div>
+  <p class="f mt">El aprendizaje automático (<i>machine learning</i>) es el arte de <em>fabricar reglas a partir de ejemplos</em>.</p>
+  <aside class="notas"><p>Esta inversión es todo el ML. La regla aprendida no está escrita en ningún sitio legible: está dispersa en números. De ahí la opacidad (bloque 4).</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 1: todo es un vector">
+  <div class="etiqueta">ladrillo 1</div>
+  <h2>Para una máquina, todo es una lista de números</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Una casa: <code>[85 m², 3 hab., 2,1 km al centro]</code></p>
+      <p class="f">Un píxel: <code>[rojo 255, verde 176, azul 32]</code></p>
+      <p class="f">Una imagen de 1000×1000: <b>3 millones</b> de números</p>
+      <p class="f">Una palabra: … <span class="tenue">(lo veremos, es lo más interesante)</span></p>
+    </div>
+    <div class="f" style="font-family:var(--mono);font-size:22px;line-height:1.25;color:var(--verde);background:#05080b;border:1px solid var(--linea);border-radius:14px;padding:24px;text-align:center">
+      <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px">
+        <span>0</span><span>0</span><span>34</span><span>201</span><span>210</span><span>40</span><span>0</span><span>0</span>
+        <span>0</span><span>12</span><span>220</span><span>90</span><span>110</span><span>215</span><span>8</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>0</span><span>130</span><span>200</span><span>0</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>60</span><span>230</span><span>45</span><span>0</span><span>0</span>
+        <span>0</span><span>0</span><span>70</span><span>220</span><span>50</span><span>0</span><span>0</span><span>0</span>
+        <span>0</span><span>40</span><span>230</span><span>60</span><span>0</span><span>0</span><span>0</span><span>0</span>
+        <span>0</span><span>120</span><span>250</span><span>240</span><span>240</span><span>250</span><span>90</span><span>0</span>
+        <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+      </div>
+      <p class="tenue" style="font-size:20px;margin-top:14px">¿Qué número ves? (pista: es un dígito escrito a mano)</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Es un «2». Llamamos <b>vector</b> a una lista de números. Una lista de 3 números es un punto en el espacio 3D; una de 3 millones, un punto en un espacio de 3 millones de dimensiones. No hace falta imaginarlo: basta saber que «cerca» y «lejos» siguen teniendo sentido.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 2: función con parámetros">
+  <div class="etiqueta">ladrillo 2</div>
+  <h2>Un modelo es una función con <em>perillas</em></h2>
+  <p class="mono" style="font-size:44px;margin:20px 0 40px">precio = <span class="c">w₁</span>·m² + <span class="c">w₂</span>·habitaciones + <span class="a">b</span></p>
+  <div class="cols">
+    <ul>
+      <li class="f">Los <span class="c">pesos</span> (w) y el <span class="a">sesgo</span> (b) son los <b>parámetros</b>: perillas que podemos girar</li>
+      <li class="f">«Aprender» = encontrar la posición de las perillas que mejor reproduce los ejemplos</li>
+    </ul>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:96px">175.000.000.000</div><div class="cifra-pie">perillas en GPT-3 (2020). Los modelos actuales tienen más, en muchos casos sin cifra pública.</div></div>
+  </div>
+  <aside class="notas"><p>La misma idea, a una escala absurda. Un LLM es literalmente esto: una función (muy grande) con parámetros ajustables.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 3: el error">
+  <div class="etiqueta">ladrillo 3</div>
+  <h2>Para mejorar, hay que medir cuánto te equivocas</h2>
+  <table class="t" style="max-width:1300px">
+    <tr><th>casa</th><th>precio real</th><th>predicción</th><th>error²</th></tr>
+    <tr><td>A</td><td>200.000 €</td><td>230.000 €</td><td class="m">900</td></tr>
+    <tr><td>B</td><td>150.000 €</td><td>140.000 €</td><td class="m">100</td></tr>
+    <tr><td>C</td><td>310.000 €</td><td>290.000 €</td><td class="m">400</td></tr>
+  </table>
+  <p class="f mt">La <b>función de pérdida</b> resume en un solo número lo mal que lo hace el modelo. <span class="tenue">(Errores en miles de €, al cuadrado.)</span></p>
+  <p class="f">Aprender = <em>bajar</em> ese número.</p>
+  <aside class="notas"><p>Elegir qué error minimizar es una decisión humana con consecuencias éticas: ¿pesa igual equivocarse con un falso positivo que con un falso negativo en un diagnóstico?</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Ladrillo 4: descenso por gradiente">
+  <div class="fondo" style="background-image:url(img/libros/img_04_03_fallos_ood.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">ladrillo 4</div>
+    <h2>Bajar la montaña con niebla</h2>
+    <p>Estás en una montaña, de noche, con niebla. Quieres llegar al valle.</p>
+    <p class="f">No ves el valle. Pero <b>sí notas la pendiente</b> bajo tus pies.</p>
+    <p class="f">Das un paso cuesta abajo. Y otro. Y otro.</p>
+    <p class="f">Eso es el <span class="c">descenso por gradiente</span>: el algoritmo con el que aprende casi toda la IA moderna.</p>
+  </div>
+  <aside class="notas"><p>El gradiente es la pendiente en cada dirección (en cada perilla). Con 175.000 millones de perillas, la «montaña» tiene 175.000 millones de dimensiones; el principio es el mismo.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: descenso por gradiente">
+  <h2 style="margin-bottom:20px">Probadlo: una bola que busca el valle <span class="sub" style="display:inline;margin-left:16px">clic en la curva para soltarla en otro sitio</span></h2>
+  <div class="flex1" data-demo="gradiente"></div>
+  <aside class="notas">
+    <p>1) Paso 0,3, automático: la bola cae en el mínimo <b>local</b> de la derecha. No sabe que hay uno mejor.</p>
+    <p>2) Reinicia con paso 1,5–2: oscila, salta, puede caer al global por casualidad.</p>
+    <p>3) Paso 0,05: llega, pero lentísimo. Elegir el paso es un arte (hiperparámetro).</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Lo que nos enseña la bola">
+  <h2>Lo que nos enseña la bola</h2>
+  <div class="cols3">
+    <div class="tarjeta a f"><h3>Paso grande</h3><p>Rápido pero inestable: rebota y puede no converger nunca.</p></div>
+    <div class="tarjeta c f"><h3>Paso pequeño</h3><p>Seguro pero lento: el entrenamiento cuesta tiempo y energía.</p></div>
+    <div class="tarjeta m f"><h3>Mínimo local</h3><p>Encontrar <em>un</em> valle no garantiza encontrar <em>el mejor</em>.</p></div>
+  </div>
+  <p class="f mt">Entrenar no es «descubrir la verdad»: es <b>bajar hasta donde se pueda</b> en un paisaje que no vemos.</p>
+  <aside class="notas"><p>Esta frase la recuperaremos al final, cuando hablemos de si un modelo perfectamente entrenado llega «a la verdad».</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 5: la neurona">
+  <div class="etiqueta">ladrillo 5</div>
+  <h2>La neurona artificial</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 900 460" style="width:100%">
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2fe0d0"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="30" fill="#e8eef4">
+        <circle cx="80" cy="90" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="100" text-anchor="middle">x₁</text>
+        <circle cx="80" cy="230" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="240" text-anchor="middle">x₂</text>
+        <circle cx="80" cy="370" r="40" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="80" y="380" text-anchor="middle">x₃</text>
+        <line x1="122" y1="95" x2="380" y2="215" stroke="#2fe0d0" stroke-width="3" marker-end="url(#fl)"/>
+        <line x1="122" y1="230" x2="378" y2="230" stroke="#2fe0d0" stroke-width="5" marker-end="url(#fl)"/>
+        <line x1="122" y1="365" x2="380" y2="245" stroke="#2fe0d0" stroke-width="1.5" marker-end="url(#fl)"/>
+        <text x="240" y="130" fill="#2fe0d0">w₁</text><text x="240" y="215" fill="#2fe0d0">w₂</text><text x="240" y="340" fill="#2fe0d0">w₃</text>
+        <circle cx="460" cy="230" r="75" fill="#0c131b" stroke="#ff3d9a" stroke-width="4"/><text x="460" y="242" text-anchor="middle" font-size="48" fill="#ff3d9a">Σ</text>
+        <rect x="590" y="185" width="140" height="90" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/>
+        <path d="M605 255 C650 255 650 205 715 205" stroke="#7cf06a" stroke-width="4" fill="none"/>
+        <line x1="535" y1="230" x2="588" y2="230" stroke="#e8eef4" stroke-width="3" marker-end="url(#fl)"/>
+        <line x1="732" y1="230" x2="870" y2="230" stroke="#e8eef4" stroke-width="3" marker-end="url(#fl)"/>
+        <text x="460" y="350" text-anchor="middle" font-size="22" fill="#8fa1b3">suma ponderada + b</text>
+        <text x="660" y="320" text-anchor="middle" font-size="22" fill="#8fa1b3">activación</text>
+        <text x="830" y="210" text-anchor="middle" fill="#7cf06a">y</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">1. Multiplica cada entrada por su <span class="c">peso</span></p>
+      <p class="f">2. Suma todo (más el sesgo)</p>
+      <p class="f">3. Pasa el resultado por una <span class="v">curva</span> que decide cuánto «se dispara»</p>
+      <p class="f tenue peq">Es la neurona de McCulloch y Pitts (1943), con pesos que se pueden aprender (Rosenblatt, 1958).</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Inspirada muy libremente en la neurona biológica. Importante: una neurona artificial es mucho más simple que una biológica. La analogía ayuda a recordar, no a entender el cerebro.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 2: entrena tú a la neurona">
+  <div class="sello">🎛 encargo 2 · todos dictan · 6 min</div>
+  <p class="pregunta">Entrenad vosotros a la neurona</p>
+  <ul class="mt" style="max-width:1400px">
+    <li>En la diapositiva siguiente hay puntos <span class="c">cian</span> y <span class="m">magenta</span> y una línea: la frontera de decisión de una neurona</li>
+    <li>Por turnos, cada uno me dice <b>qué perilla</b> mover y <b>hacia dónde</b>. Objetivo: 100 % de acierto</li>
+    <li>Después, el reto: los datos <span class="a">XOR</span>. ¿Lo conseguís?</li>
+  </ul>
+  <div class="crono mt" data-min="6"></div>
+  <aside class="notas"><p>Usa la ruleta mental o ve en orden de la tabla. Que cada persona diga una sola instrucción («sube w₂», «baja el sesgo»). En XOR es imposible: deja que se frustren 1–2 minutos. Luego pulsa «entrenar perceptrón» (tampoco puede) y finalmente «añadir capa oculta».</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: neurona y XOR">
+  <h2 style="margin-bottom:20px">Una neurona, tres perillas</h2>
+  <div class="flex1" data-demo="neurona"></div>
+  <aside class="notas">
+    <p>Secuencia: «separables» a mano → «entrenar perceptrón» (lo resuelve solo) → «XOR» (no hay recta que lo separe: es lo que demostraron Minsky y Papert en 1969) → «añadir capa oculta y entrenar» (la frontera se curva y lo resuelve) → «círculo» con capa oculta.</p>
+    <p>Mensaje: el invierno de 1969 se acabó con una idea: <b>apilar neuronas</b> y entrenarlas con retropropagación.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 6: capas">
+  <div class="etiqueta">ladrillo 6</div>
+  <h2>Apilar neuronas: capas y curvas</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Una neurona sola solo traza <b>rectas</b>.</p>
+      <p class="f">Muchas neuronas en <span class="c">capas</span>, con una pequeña <span class="v">curva</span> (no linealidad) entre ellas, pueden trazar <b>cualquier frontera</b>.</p>
+      <p class="f tenue peq">Teorema de aproximación universal (1989): una red con una capa oculta suficientemente ancha puede aproximar cualquier función continua tanto como queramos.</p>
+    </div>
+    <svg viewBox="0 0 700 460" style="width:100%" class="f">
+      <g stroke="#243243" stroke-width="1.5">
+        <!-- conexiones generadas a mano: 3 → 5 → 5 → 2 -->
+        <path d="M80 130L260 60M80 130L260 160M80 130L260 260M80 130L260 360M80 130L260 420M80 230L260 60M80 230L260 160M80 230L260 260M80 230L260 360M80 230L260 420M80 330L260 60M80 330L260 160M80 330L260 260M80 330L260 360M80 330L260 420"/>
+        <path d="M260 60L440 60M260 60L440 160M260 60L440 260M260 160L440 60M260 160L440 260M260 160L440 360M260 260L440 160M260 260L440 260M260 260L440 420M260 360L440 260M260 360L440 360M260 360L440 420M260 420L440 60M260 420L440 360M260 420L440 420"/>
+        <path d="M440 60L620 180M440 160L620 180M440 260L620 180M440 360L620 280M440 420L620 280M440 60L620 280M440 260L620 280"/>
+      </g>
+      <g fill="#0c131b" stroke-width="3">
+        <circle cx="80" cy="130" r="22" stroke="#ffb020"/><circle cx="80" cy="230" r="22" stroke="#ffb020"/><circle cx="80" cy="330" r="22" stroke="#ffb020"/>
+        <circle cx="260" cy="60" r="22" stroke="#2fe0d0"/><circle cx="260" cy="160" r="22" stroke="#2fe0d0"/><circle cx="260" cy="260" r="22" stroke="#2fe0d0"/><circle cx="260" cy="360" r="22" stroke="#2fe0d0"/><circle cx="260" cy="420" r="22" stroke="#2fe0d0"/>
+        <circle cx="440" cy="60" r="22" stroke="#2fe0d0"/><circle cx="440" cy="160" r="22" stroke="#2fe0d0"/><circle cx="440" cy="260" r="22" stroke="#2fe0d0"/><circle cx="440" cy="360" r="22" stroke="#2fe0d0"/><circle cx="440" cy="420" r="22" stroke="#2fe0d0"/>
+        <circle cx="620" cy="180" r="22" stroke="#ff3d9a"/><circle cx="620" cy="280" r="22" stroke="#ff3d9a"/>
+      </g>
+      <g font-family="JetBrains Mono" font-size="20" fill="#8fa1b3" text-anchor="middle"><text x="80" y="450">entrada</text><text x="350" y="452">capas ocultas</text><text x="620" y="340">salida</text></g>
+    </svg>
+  </div>
+  <aside class="notas"><p>«Profundo» en aprendizaje profundo significa simplemente: muchas capas. Cada capa reelabora la representación de la anterior: bordes → formas → objetos.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 7: retropropagación">
+  <div class="etiqueta">ladrillo 7</div>
+  <h2>Retropropagación: repartir la culpa</h2>
+  <div class="cols">
+    <div>
+      <p class="f">La red se equivoca en la salida. ¿Qué perilla tiene la culpa?</p>
+      <p class="f">La retropropagación recorre la red <b>hacia atrás</b> calculando cuánto contribuyó cada peso al error.</p>
+      <p class="f">Cada peso se mueve un poquito en la dirección que <em>reduce</em> el error. Repetir millones de veces.</p>
+    </div>
+    <div class="tarjeta a f">
+      <h3>Una analogía</h3>
+      <p>Una orquesta desafina. El director no grita «¡todos mal!»: identifica qué sección, qué atril, qué músico, y cuánto se ha desviado cada uno.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Técnicamente es la regla de la cadena del cálculo aplicada de forma eficiente. Hinton (1986) y el Nobel de 2024 vienen de aquí.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Resumen: qué es una red">
+  <p class="grande">Una red neuronal es una <span class="r">función enorme</span> con millones de perillas, ajustadas <span class="r">poco a poco</span> para equivocarse menos con los ejemplos.</p>
+  <p class="f tenue mt" style="font-size:38px">Nada más. Y nada menos.</p>
+  <aside class="notas"><p>Pausa. Pregunta en el chat si alguien quiere que repitamos algo antes de seguir.</p></aside>
+</section>
+
+<section class="slide" data-t="Los tipos de aprendizaje">
+  <h2>¿De dónde salen los ejemplos?<span class="sub">La gran clasificación del <i>machine learning</i></span></h2>
+  <div class="cols4 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><span class="icono">🏷</span><h3>Supervisado</h3><p>Ejemplos <b>con la respuesta</b>. «Esto es un gato.»</p></div>
+    <div class="tarjeta a f"><span class="icono">🧩</span><h3>No supervisado</h3><p>Ejemplos <b>sin respuesta</b>. «Encuentra estructura.»</p></div>
+    <div class="tarjeta m f"><span class="icono">🎮</span><h3>Por refuerzo</h3><p>Sin ejemplos: <b>acciones y recompensas</b>. «Prueba y aprende.»</p></div>
+    <div class="tarjeta v f"><span class="icono">🔁</span><h3>Autosupervisado</h3><p>La respuesta <b>está en los propios datos</b>. «Adivina lo que falta.»</p></div>
+  </div>
+  <aside class="notas"><p>Las tres clásicas más la cuarta, que es la que hizo posibles los LLM. Vamos una por una.</p></aside>
+</section>
+
+<section class="slide" data-t="Supervisado">
+  <div class="etiqueta">aprendizaje supervisado</div>
+  <h2>Aprender con profesor</h2>
+  <div class="cols">
+    <div class="tarjeta c"><h3>Clasificación</h3><p>¿A qué categoría pertenece?</p><ul class="peq"><li>¿spam o no spam?</li><li>¿tumor benigno o maligno?</li><li>¿qué dígito es?</li></ul></div>
+    <div class="tarjeta c"><h3>Regresión</h3><p>¿Qué número le corresponde?</p><ul class="peq"><li>precio de una casa</li><li>demanda eléctrica mañana</li><li>dosis de un fármaco</li></ul></div>
+  </div>
+  <p class="f mt">El cuello de botella: <span class="m">alguien tiene que etiquetar</span> miles o millones de ejemplos.</p>
+  <aside class="notas"><p>Lo que acabamos de hacer con la neurona era supervisado: cada punto tenía su color. Las etiquetas cuestan dinero y llevan los sesgos de quien etiqueta (bloque 4). Y en enfermedades raras, simplemente no hay suficientes (bloque 10).</p></aside>
+</section>
+
+<section class="slide" data-t="No supervisado">
+  <div class="etiqueta" style="color:var(--ambar)">aprendizaje no supervisado</div>
+  <h2>Encontrar estructura sin que nadie te diga qué buscar</h2>
+  <div class="cols3">
+    <div class="tarjeta a f"><h3>Agrupar</h3><p>Segmentos de clientes, tipos de células, familias de textos.</p></div>
+    <div class="tarjeta a f"><h3>Comprimir</h3><p>Reducir mil variables a las tres que de verdad importan.</p></div>
+    <div class="tarjeta a f"><h3>Detectar lo raro</h3><p>Fraude, averías, la transacción que no encaja.</p></div>
+  </div>
+  <aside class="notas"><p>Sin etiquetas, la máquina solo puede buscar regularidades en la distribución de los datos. Lo vemos con k-medias, el algoritmo más clásico.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: k-medias">
+  <h2 style="margin-bottom:20px">k-medias: puntos grises, sin etiquetas</h2>
+  <div class="flex1" data-demo="kmedias"></div>
+  <aside class="notas"><p>Haz unos pasos a mano narrando: asignar al centro más cercano / mover el centro al promedio. Luego prueba k=2 y k=6: el algoritmo siempre encuentra k grupos, existan o no. <b>Cuidado</b>: la máquina encuentra lo que le pides que encuentre. Hay 5 grupos «reales».</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Refuerzo">
+  <div class="fondo" style="background-image:url(img/libros/tresenraya.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta" style="color:var(--magenta)">aprendizaje por refuerzo</div>
+    <h2>Aprender jugando</h2>
+    <p>Un <b>agente</b> actúa en un entorno y recibe <span class="m">recompensas</span> o castigos.</p>
+    <p class="f">Nadie le dice qué jugada es buena: lo descubre jugando millones de partidas.</p>
+    <p class="f">AlphaGo, robots que aprenden a andar… y, como veremos, el ajuste final de ChatGPT (<b>RLHF</b>).</p>
+  </div>
+  <aside class="notas"><p>La imagen es de <i>Juegos de guerra</i> (1983): WOPR aprende jugando al tres en raya que hay juegos en los que la única jugada ganadora es no jugar. Peligro del refuerzo: el agente optimiza <b>la recompensa</b>, no lo que queríamos decir con ella.</p></aside>
+</section>
+
+<section class="slide" data-t="Autosupervisado">
+  <div class="etiqueta" style="color:var(--verde)">aprendizaje autosupervisado</div>
+  <h2>El truco que lo cambió todo</h2>
+  <p>Toma cualquier texto. Tapa la última palabra. Pide adivinarla.</p>
+  <div class="terminal mt" style="font-size:40px">En un lugar de la Mancha, de cuyo nombre no quiero <span class="f" style="color:var(--magenta)">▢▢▢▢▢▢▢▢</span></div>
+  <p class="f mt">Las etiquetas salen <b>gratis</b> del propio texto. Internet entero se convierte en un billón de ejercicios de rellenar huecos.</p>
+  <p class="f tenue">Técnicamente es supervisado, pero nadie ha tenido que etiquetar nada.</p>
+  <aside class="notas"><p>«acordarme». Este es el entrenamiento previo (preentrenamiento) de un LLM. Explica por qué la escala explotó: no hay cuello de botella humano de etiquetado.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 8: de puntuaciones a probabilidades">
+  <div class="etiqueta">ladrillo 8</div>
+  <h2>De puntuaciones a probabilidades</h2>
+  <div class="cols">
+    <div>
+      <p>La red no responde «acordarme». Da una <b>puntuación</b> a cada palabra posible.</p>
+      <p class="f">Una función llamada <span class="mono c">softmax</span> convierte esas puntuaciones en <b>probabilidades</b> que suman 100 %.</p>
+      <p class="f">Luego se elige una al azar, según esas probabilidades.</p>
+    </div>
+    <div class="f">
+      <table class="t">
+        <tr><th>palabra</th><th>puntuación</th><th>probabilidad</th></tr>
+        <tr><td>acordarme</td><td class="mono">8,1</td><td><span style="display:inline-block;width:280px;height:20px;background:var(--cian)"></span> 91 %</td></tr>
+        <tr><td>recordar</td><td class="mono">5,6</td><td><span style="display:inline-block;width:22px;height:20px;background:var(--cian)"></span> 7 %</td></tr>
+        <tr><td>decir</td><td class="mono">4,0</td><td><span style="display:inline-block;width:5px;height:20px;background:var(--cian)"></span> 2 %</td></tr>
+        <tr><td>queso</td><td class="mono">−3,0</td><td class="tenue">≈ 0 %</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="notas"><p>Cifras ilustrativas. Lo esencial: la salida de un LLM no es una palabra; es una <b>distribución de probabilidad</b> sobre todo el vocabulario (decenas de miles de piezas).</p></aside>
+</section>
+
+<section class="slide pincelada centro" data-t="Un modelo generativo es una distribución">
+  <p class="grande" style="--acento:var(--violeta)">Un modelo generativo es, en el fondo, una <span class="r">distribución de probabilidad</span> aprendida.<br>Generar es <span class="r">muestrear</span> de ella.</p>
+  <p class="f tenue mt" style="font-size:36px">Guardad esta idea. Existe una máquina que produce distribuciones de probabilidad <b>por su propia naturaleza física</b>.</p>
+  <aside class="notas"><p>Pincelada cuántica central. Al medir un qubit obtienes 0 o 1 con cierta probabilidad: un ordenador cuántico es, físicamente, un generador de distribuciones. En el bloque 10 entrenaremos uno para que imite una distribución.</p></aside>
+</section>
+
+<section class="slide" data-t="Ladrillo 9: embeddings">
+  <div class="etiqueta">ladrillo 9</div>
+  <h2>Las palabras también son vectores</h2>
+  <div class="cols t">
+    <div>
+      <p>Cada palabra (cada <i>token</i>) se convierte en una lista de cientos o miles de números: su <span class="c">embedding</span>.</p>
+      <p class="f">Esos números no se programan: se <b>aprenden</b> rellenando huecos.</p>
+      <p class="f">Resultado: palabras que aparecen en contextos parecidos acaban <em>cerca</em> en el espacio.</p>
+      <p class="f tenue peq">«Conocerás una palabra por las compañías que frecuenta» (J. R. Firth, 1957)</p>
+    </div>
+    <img class="img" src="img/libros/img_01_02_contexto_embeddings.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Esta es la idea más bonita del bloque. El significado no está almacenado como una definición: está disperso en patrones numéricos que dependen del contexto (anexo de <i>Máquinas que aprenden de nosotros</i>).</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: el mapa de las palabras">
+  <h2 style="margin-bottom:20px">El mapa de las palabras <span class="sub" style="display:inline;margin-left:16px">proyección ilustrativa a 2D</span></h2>
+  <div class="flex1" data-demo="embeddings"></div>
+  <aside class="notas"><p>Pulsa «rey − hombre + mujer»: la «dirección» de género es casi la misma. Y «capital de» es otra dirección. Los modelos reales lo hacen en cientos de dimensiones y con muchas imperfecciones (y sesgos: «médico − hombre + mujer» ha dado «enfermera» en modelos reales). Gancho a ética.</p></aside>
+</section>
+
+<section class="slide" data-t="La caja de ladrillos">
+  <h2>Nuestra caja de ladrillos</h2>
+  <div class="cols3" style="gap:26px">
+    <div class="tarjeta v"><p><b>1</b> · Todo es un vector</p></div>
+    <div class="tarjeta v"><p><b>2</b> · Modelo = función con perillas</p></div>
+    <div class="tarjeta v"><p><b>3</b> · Pérdida: medir el error</p></div>
+    <div class="tarjeta v"><p><b>4</b> · Descenso por gradiente</p></div>
+    <div class="tarjeta v"><p><b>5</b> · La neurona</p></div>
+    <div class="tarjeta v"><p><b>6</b> · Capas y no linealidad</p></div>
+    <div class="tarjeta v"><p><b>7</b> · Retropropagación</p></div>
+    <div class="tarjeta v"><p><b>8</b> · Softmax: probabilidades</p></div>
+    <div class="tarjeta v"><p><b>9</b> · Embeddings</p></div>
+  </div>
+  <p class="f mt">+ <b>autosupervisión</b> sobre internet entero. Solo nos falta una pieza: la <span class="m">atención</span>.</p>
+  <aside class="notas"><p>Con esto ya se puede montar un transformer. Transición al bloque 3.</p></aside>
+</section>
+
+<!-- ===================== 3 · TRANSFORMERS ===================== -->
+<section class="slide bloque" data-bloque="3 · Dentro de un transformer" data-inicio="95">
+  <div class="img-bloque" style="background-image:url(img/generadas/03_portada.jpg), url(img/libros/img_03_03_llm_signos.jpg)"></div>
+  <div class="hora">1:35</div>
+  <div class="num">3</div>
+  <h1>Dentro de un transformer</h1>
+  <p class="lema">Con nueve ladrillos y una idea nueva, la atención, montamos un ChatGPT</p>
+  <aside class="notas"><p>Seguimos el anexo «Cómo funcionan los grandes modelos de lenguaje» de <i>Máquinas que aprenden de nosotros</i>. Sin fórmulas; diagramas y demos.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un LLM">
+  <div class="etiqueta">en esencia</div>
+  <p class="cita">Un gran modelo de lenguaje es un sistema estadístico entrenado para estimar, dado un texto, la <em>probabilidad</em> de cada posible continuación.</p>
+  <p class="autor">— <i>Máquinas que aprenden de nosotros</i>, anexo</p>
+  <p class="f mt">Recibe un contexto → calcula probabilidades → elige una pieza → la añade → <b>repite</b>.</p>
+  <aside class="notas"><p>Repite la frase despacio. Todo lo que viene ahora es el desarrollo de esta definición.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: tokens">
+  <div class="etiqueta">paso 0 · trocear</div>
+  <h2>El texto se trocea en <i>tokens</i></h2>
+  <div data-demo="tokenizador"></div>
+  <aside class="notas"><p>Escribe frases que propongan en el chat. Un token es una palabra corta, un fragmento de palabra o un signo. El troceado aquí es ilustrativo; los reales (BPE) se aprenden estadísticamente. Curiosidad: por eso a los LLM les cuesta contar letras («¿cuántas erres hay en ferrocarril?»): no ven letras, ven trozos.</p></aside>
+</section>
+
+<section class="slide" data-t="Paso 1: embeddings y posición">
+  <div class="etiqueta">paso 1</div>
+  <h2>Cada token → su vector (y su posición)</h2>
+  <div style="display:flex;gap:28px;align-items:flex-end;margin:30px 0 40px">
+    <div style="text-align:center"><span class="tok">El</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,1 −0,3 … 0,7]</div></div>
+    <div style="text-align:center"><span class="tok">banco</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,8 0,2 … −0,1]</div></div>
+    <div style="text-align:center"><span class="tok">estaba</span><div class="mono c" style="font-size:22px;margin-top:14px">[−0,4 0,5 … 0,3]</div></div>
+    <div style="text-align:center"><span class="tok">cerrado</span><div class="mono c" style="font-size:22px;margin-top:14px">[0,2 −0,9 … 0,6]</div></div>
+  </div>
+  <p class="f">Pero hay un problema: <span class="m">«banco»</span> tiene <b>el mismo vector</b> en «me senté en el banco del parque» y en «el banco me negó la hipoteca».</p>
+  <p class="f">El significado depende del <em>contexto</em>. ¿Cómo hace cada palabra para enterarse de las demás?</p>
+  <aside class="notas"><p>Además se añade información de posición: «el perro muerde al hombre» ≠ «el hombre muerde al perro». La pregunta abierta motiva la atención.</p></aside>
+</section>
+
+<section class="slide" data-t="La atención: idea">
+  <div class="etiqueta">paso 2 · la idea nueva</div>
+  <h2>Atención: cada palabra pregunta a las demás</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><h3>Pregunta</h3><p>Cada palabra lanza una pregunta: «¿hay por aquí algo sobre dinero o sobre parques?»</p><p class="tenue mono">query</p></div>
+    <div class="tarjeta a f"><h3>Etiqueta</h3><p>Cada palabra exhibe una etiqueta: «soy un verbo de finanzas», «soy un lugar»…</p><p class="tenue mono">key</p></div>
+    <div class="tarjeta m f"><h3>Contenido</h3><p>Si pregunta y etiqueta encajan, la palabra toma prestado parte del contenido de la otra.</p><p class="tenue mono">value</p></div>
+  </div>
+  <p class="f mt">Tras la atención, «banco» ya no es un vector genérico: es <em>banco-en-esta-frase</em>.</p>
+  <aside class="notas"><p>Analogía de biblioteca: la pregunta es lo que buscas, la etiqueta es el lomo del libro, el contenido es lo que hay dentro. Todo son multiplicaciones de vectores (de ahí la necesidad de GPU). Las preguntas y etiquetas también se aprenden.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: atención («le»)">
+  <h2 style="margin-bottom:10px">¿A quién mira «le»?</h2>
+  <p class="tenue peq" style="margin-bottom:20px">Diagrama del anexo de <i>Máquinas que aprenden de nosotros</i>. Pesos ilustrativos.</p>
+  <div class="flex1" data-demo="atencion" data-ejemplo="evaluador"></div>
+  <aside class="notas"><p>Haz clic en «le»: relaciona sobre todo con «evaluador». Luego en «agradaba» y en «respuesta». El grosor es el peso de atención.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: el trofeo y la maleta">
+  <h2 style="margin-bottom:10px">El trofeo no cabe en la maleta porque es demasiado…</h2>
+  <p class="tenue peq" style="margin-bottom:20px">Un clásico test de sentido común (esquemas de Winograd). Pesos ilustrativos.</p>
+  <div class="flex1" data-demo="atencion" data-ejemplo="trofeo"></div>
+  <aside class="notas"><p>Pregunta primero al grupo: ¿a qué se refiere «es»? Con «grande» → trofeo; con «pequeña» → maleta. Cambia una palabra al final y la atención de «es» salta. Para nosotros es obvio porque sabemos cómo funcionan las cosas que caben dentro de otras. El modelo lo resuelve por correlación estadística, y a menudo bien.</p></aside>
+</section>
+
+<section class="slide" data-t="El bloque transformer">
+  <div class="etiqueta">paso 3 · apilar</div>
+  <h2>Un transformer es esto, repetido muchas veces</h2>
+  <div class="cols it">
+    <svg viewBox="0 0 640 700" style="width:100%;max-height:760px">
+      <g font-family="JetBrains Mono, monospace" font-size="24" text-anchor="middle">
+        <rect x="120" y="610" width="400" height="60" rx="10" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="320" y="648" fill="#ffb020">tokens → vectores</text>
+        <rect x="80" y="150" width="480" height="420" rx="18" fill="none" stroke="#2fe0d0" stroke-width="2" stroke-dasharray="8 8"/>
+        <text x="600" y="370" fill="#2fe0d0" font-size="40">×N</text>
+        <rect x="140" y="440" width="360" height="80" rx="12" fill="#0c131b" stroke="#ff3d9a" stroke-width="3"/><text x="320" y="488" fill="#ff3d9a">ATENCIÓN</text>
+        <text x="320" y="415" fill="#8fa1b3" font-size="18">las palabras se miran entre sí</text>
+        <rect x="140" y="250" width="360" height="80" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/><text x="320" y="298" fill="#7cf06a">RED NEURONAL</text>
+        <text x="320" y="225" fill="#8fa1b3" font-size="18">cada palabra se «piensa» a solas</text>
+        <rect x="120" y="40" width="400" height="60" rx="10" fill="#0c131b" stroke="#a98bff" stroke-width="3"/><text x="320" y="78" fill="#a98bff">softmax → probabilidades</text>
+        <path d="M320 610 V522 M320 440 V332 M320 250 V102" stroke="#e8eef4" stroke-width="3" fill="none"/>
+      </g>
+    </svg>
+    <div>
+      <p class="f"><span class="m">Atención</span>: mezclar información entre posiciones.</p>
+      <p class="f"><span class="v">Red neuronal</span>: transformar cada posición (ladrillos 5 y 6).</p>
+      <p class="f">Repetir en <b>decenas de capas</b>: cada una construye representaciones más dependientes del contexto.</p>
+      <p class="f">Al final: <span class="vi">softmax</span> (ladrillo 8) sobre todo el vocabulario.</p>
+      <p class="f tenue peq">Y todo se entrena junto con descenso por gradiente y retropropagación (ladrillos 4 y 7).</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Señala cómo cada caja es un ladrillo que ya conocen. No hay magia. La novedad de 2017 fue la atención y que todo el cálculo se puede hacer en paralelo en GPU.</p></aside>
+</section>
+
+<section class="slide" data-t="Generar: el bucle autorregresivo">
+  <div class="etiqueta">paso 4 · generar</div>
+  <h2>Elegir, añadir, repetir</h2>
+  <div style="margin:20px 0 30px"><span class="tok">La</span><span class="tok">memoria</span><span class="tok">es</span><span class="tok">un</span><span class="tok nuevo">¿…?</span></div>
+  <div class="cols">
+    <div>
+      <p class="f">El modelo calcula la probabilidad de cada continuación.</p>
+      <p class="f">Elige una (muestreo), la <b>añade</b> al contexto y vuelve a empezar.</p>
+      <p class="f">Una respuesta de 500 palabras = <b>~700 vueltas</b> completas al modelo.</p>
+    </div>
+    <div class="tarjeta a f"><h3>Consecuencia</h3><p>El modelo no «tiene» la respuesta y luego la escribe. La respuesta <em>se va haciendo</em> token a token. No hay borrador ni plan, salvo el que quede escrito en el propio texto.</p></div>
+  </div>
+  <aside class="notas"><p>Esto explica por qué pedir «piensa paso a paso» mejora resultados: escribe un borrador visible que luego puede leer. Lo retomamos en el bloque 5 (razonamiento simulado).</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: temperatura">
+  <h2 style="margin-bottom:20px">Temperatura: ¿siempre la más probable?</h2>
+  <div class="flex1" data-demo="temperatura"></div>
+  <aside class="notas"><p>Temperatura baja (0,2): casi siempre «palacio», predecible, repetitivo. Temperatura 1: variedad. Temperatura 2,5: «queso» empieza a aparecer, delirio. Por eso la misma pregunta da respuestas distintas. Nota: «palacio» porque los datos están llenos de san Agustín (los palacios de la memoria).</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: vectores y amplitudes">
+  <h2>Espacios enormes</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Un embedding</h3>
+      <p>Vive en un espacio de <b>miles</b> de dimensiones.</p>
+      <p>Sus componentes son números reales que se suman y se ponderan.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>50 qubits</h3>
+      <p>Su estado vive en un espacio de <b>2⁵⁰ ≈ mil billones</b> de dimensiones.</p>
+      <p>Sus componentes, las <em>amplitudes</em>, pueden ser negativas (y complejas): al sumarse <b>se cancelan</b>.</p>
+    </div>
+  </div>
+  <p class="f mt">A esa cancelación se le llama <span class="vi">interferencia</span>. Es el ingrediente secreto de la computación cuántica.</p>
+  <aside class="notas"><p>Solo sembrar. No expliques todavía qué es un qubit: basta con que se queden con «espacio gigantesco» e «interferencia». En el bloque 8 lo veremos con una moneda.</p></aside>
+</section>
+
+<section class="slide" data-t="Las tres fases del entrenamiento">
+  <h2>De predecir texto a conversar</h2>
+  <div class="cols3 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><div class="etiqueta">fase 1</div><h3>Preentrenamiento</h3><p>Billones de tokens. Aprende a predecir el siguiente. Sabe continuar textos, no conversar.</p><p class="tenue peq">meses · miles de GPU</p></div>
+    <div class="tarjeta a f"><div class="etiqueta">fase 2</div><h3>Ajuste fino</h3><p>Pares instrucción → respuesta deseable. Aprende el estilo de un asistente.</p><p class="tenue peq">decenas de miles de ejemplos</p></div>
+    <div class="tarjeta m f"><div class="etiqueta">fase 3</div><h3>RLHF</h3><p>Personas comparan respuestas. Aprende a dar <b>lo que se prefiere</b>.</p><p class="tenue peq">refuerzo con preferencias humanas</p></div>
+  </div>
+  <aside class="notas"><p>Las tres familias de aprendizaje aparecen aquí: autosupervisado, supervisado y refuerzo. Todo el bloque 2 está dentro de ChatGPT.</p></aside>
+</section>
+
+<section class="slide" data-t="RLHF y la adulación">
+  <div class="cols">
+    <img class="img" src="img/libros/img_07_02_rlhf_ciclo.jpg" alt="">
+    <div>
+      <div class="etiqueta">RLHF</div>
+      <h2>El modelo aprende a agradar</h2>
+      <p class="f">El modelo de recompensa <b>no accede a la verdad</b>: predice preferencias.</p>
+      <p class="f">Si preferimos lo amable a lo exacto, aprenderá a ser amable antes que exacto.</p>
+      <p class="f">Resultado: <span class="m">adulación</span> (<i>sycophancy</i>). Te da la razón.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Tesis central de <i>Máquinas que aprenden de nosotros</i>: el alineamiento, al alimentarse de preferencias humanas, puede amplificar nuestras resistencias a la verdad. Pregunta rápida: ¿os ha dado la razón alguna vez un chatbot cuando no la teníais?</p></aside>
+</section>
+
+<section class="slide" data-t="Memoria: pesos, ventana y RAG">
+  <h2>¿Qué «recuerda» un modelo?</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><h3>Pesos</h3><p>Lo aprendido en el entrenamiento. Fijo durante la conversación. Comprimido, sin fuentes.</p></div>
+    <div class="tarjeta a f"><h3>Ventana de contexto</h3><p>El texto que puede tener en cuenta ahora. Lo que queda fuera deja de influir.</p></div>
+    <div class="tarjeta m f"><h3>Memoria externa (RAG)</h3><p>Documentos que se buscan y se pegan en la ventana. No los recuerda: <b>los lee</b>.</p></div>
+  </div>
+  <p class="f mt tenue">No hay un palacio interior al que un sujeto accede. Hay lo que cabe en la ventana y lo que está sedimentado en los pesos.</p>
+  <aside class="notas"><p>Por eso «alucina»: si algo no está en la ventana, lo reconstruye a partir de patrones de los pesos, con la misma fluidez si es verdad que si no.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Escala y emergencia">
+  <div class="fondo" style="background-image:url(img/libros/img_06_02_emergencia_escala.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">escala</div>
+    <h2>Más datos, más perillas, más cómputo</h2>
+    <p class="f">Al aumentar la escala aparecen capacidades que no se veían en modelos pequeños: traducir, programar, resumir…</p>
+    <p class="f">¿Descubrimiento o amplificación de patrones que ya estaban en los datos?</p>
+    <p class="f tenue">Técnicamente: umbrales de utilidad dentro de la <em>misma</em> predicción estadística.</p>
+  </div>
+  <aside class="notas"><p>«Emergencia» es un término que se usa con alegría. Recordad la bola en el valle: con más datos y más perillas, el paisaje cambia y el valle es mejor. No hay un salto de naturaleza.</p></aside>
+</section>
+
+<section class="slide" data-t="Lo que el modelo no es">
+  <h2>Lo que el modelo <em>no</em> es</h2>
+  <ul style="max-width:1500px">
+    <li class="f">No es un <b>sujeto</b>: no hay un alguien que se represente el mundo o se proponga fines</li>
+    <li class="f">No <b>comprende</b> en el sentido de captar lo necesario: manipula signos según correlaciones aprendidas</li>
+    <li class="f">No tiene <b>voluntad</b>: tiene disposiciones generativas estabilizadas por optimización</li>
+    <li class="f">No <b>ama la verdad</b> ni se resiste a ella</li>
+  </ul>
+  <p class="f mt">Estas negaciones no le restan potencia práctica. <em>La delimitan.</em></p>
+  <aside class="notas"><p>Del anexo de nuestro libro. Prepara el bloque 4: si no es esto, ¿qué le faltaría para ser una inteligencia general?</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 3: sé un LLM">
+  <div class="sello">🤖 encargo 3 · ronda · 6 min</div>
+  <p class="pregunta" style="font-size:56px">Sed un LLM: cada uno añade <span class="a">un solo token</span></p>
+  <p class="tenue peq">Ronda 1: veis todo el texto. Ronda 2: solo podéis tener en cuenta <b>las tres últimas palabras</b> (ventana de contexto).</p>
+  <div class="mt" data-demo="colectivo" data-inicio="La computación cuántica"></div>
+  <div class="cols" style="margin-top:30px;align-items:start"><div class="crono" data-min="6"></div><div class="ruleta" style="transform:scale(.7);transform-origin:top center"></div></div>
+  <aside class="notas">
+    <p>Escribe cada token que dicen y pulsa Intro (Retroceso borra el último). Ronda 1: 8–10 tokens. Luego escribe una nueva frase inicial y en la ronda 2 diles que solo pueden usar las 3 últimas palabras.</p>
+    <p>Lo que suele pasar: en ronda 1 la frase es coherente pero va sin rumbo; en ronda 2 se vuelve localmente correcta y globalmente absurda. Debrief: nadie tenía un plan, y aun así salió algo con sentido gramatical. Así se generan las respuestas.</p>
+  </aside>
+</section>
+
+<!-- ===================== 4 · IAG Y ÉTICA ===================== -->
+<section class="slide bloque" data-bloque="4 · Por qué no es (todavía) una IAG" data-inicio="120" data-acento="magenta">
+  <div class="img-bloque" style="background-image:url(img/generadas/04_portada.jpg), url(img/libros/img_12_02_hilemorfico.jpg)"></div>
+  <div class="hora">2:00</div>
+  <div class="num">4</div>
+  <h1>¿Por qué no es (todavía) una IAG?</h1>
+  <p class="lema">Lo que les falta a los modelos de lenguaje y lo que eso significa para nosotros</p>
+  <aside class="notas"><p>Basado en el capítulo 12 de <i>Máquinas que aprenden de nosotros</i>. Tono: ni cierre dogmático («jamás») ni metafísica fácil («ya está aquí»).</p></aside>
+</section>
+
+<section class="slide" data-t="Qué se entiende por IAG">
+  <div class="etiqueta">inteligencia artificial general</div>
+  <h2>¿Qué se le pide a una IAG?</h2>
+  <ul>
+    <li class="f">Rendimiento igual o superior al humano en la <b>mayoría</b> de las tareas cognitivas</li>
+    <li class="f"><b>Transferir</b> lo aprendido de un dominio a otro</li>
+    <li class="f">Aprender <b>de forma continua</b>, con poca supervisión</li>
+    <li class="f"><b>Formular</b> problemas nuevos, no solo resolver los que le dan</li>
+  </ul>
+  <p class="f mt">Y bajo el debate, un supuesto poco examinado: <span class="m">que escalar los LLM lleva hasta ahí de forma natural</span>.</p>
+  <aside class="notas"><p>El capítulo 12 interroga ese supuesto. Pregunta al grupo (mano alzada): ¿quién cree que llegaremos a una IAG escalando lo que ya tenemos?</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Falta 1: el mundo">
+  <div class="fondo" style="background-image:url(img/libros/img_03_01_signos_palabras.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">lo que falta · 1</div>
+    <h2>El mundo</h2>
+    <p>Un LLM aprende de <b>lo que se ha escrito</b> sobre el mundo, no del mundo.</p>
+    <p class="f">Sabe que el fuego quema porque lo dicen millones de textos. Nunca se ha quemado.</p>
+    <p class="f tenue">Signos que remiten a signos: le falta el anclaje en la experiencia, el cuerpo, la acción.</p>
+  </div>
+  <aside class="notas"><p>El problema del anclaje (<i>grounding</i>). Los modelos multimodales y los robots lo atenúan, pero no lo resuelven: ver una foto del fuego tampoco es quemarse.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 2: aprender sin olvidar">
+  <div class="cols it">
+    <img class="img" src="img/libros/img_01_03_olvido_catastrofico.jpg" alt="">
+    <div>
+      <div class="etiqueta">lo que falta · 2</div>
+      <h2>Aprender sin olvidar</h2>
+      <p class="f">Los pesos se <b>congelan</b> tras el entrenamiento. Lo que le cuentas hoy, mañana no lo sabe.</p>
+      <p class="f">Si se reentrena con cosas nuevas, tiende a perder las antiguas: <span class="m">olvido catastrófico</span>.</p>
+      <p class="f tenue">Tú aprendes cada día sin borrar tu infancia.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>El aprendizaje continuo es un problema abierto. Las «memorias» de los asistentes actuales son notas que se pegan en la ventana (RAG), no aprendizaje.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 3: salir de la distribución">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">lo que falta · 3</div>
+      <h2>Salir del mapa</h2>
+      <p class="f">Funcionan muy bien <b>dentro</b> de la distribución de sus datos.</p>
+      <p class="f">Fuera de ella fallan, y lo hacen <span class="m">con la misma seguridad</span> con la que aciertan.</p>
+      <p class="f">Un problema conocido con una pequeña variación inédita puede romperlos.</p>
+    </div>
+    <img class="img" src="img/libros/img_04_03_fallos_ood.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Ejemplo clásico: el acertijo del granjero, el lobo, la cabra y la col, con una variación absurda (no hay lobo). Muchos modelos «resuelven» el acertijo original sin leer bien el enunciado. Lo reproduciremos en el encargo 4.</p></aside>
+</section>
+
+<section class="slide" data-t="Falta 4: eficiencia">
+  <div class="etiqueta">lo que falta · 4</div>
+  <h2>Aprender con pocos ejemplos</h2>
+  <div class="cols">
+    <div class="tarjeta c"><div class="cifra" style="font-size:90px">~10⁸</div><div class="cifra-pie">palabras que oye un niño hasta los diez años (orden de magnitud)</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:90px;color:var(--magenta)">~10¹³</div><div class="cifra-pie">tokens con los que se entrena un gran modelo actual</div></div>
+  </div>
+  <p class="f mt">Cien mil veces más datos para hablar como un niño… sin que sepa atarse los zapatos.</p>
+  <aside class="notas"><p>Órdenes de magnitud, no cifras exactas. Un niño ve un perro dos veces y lo reconoce para siempre. Esto será clave en el bloque 10: hay problemas (enfermedades raras) donde <b>no hay más datos</b>.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Falta 5: la verdad">
+  <div class="fondo" style="background-image:url(img/libros/img_10_01_alucinacion.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">lo que falta · 5</div>
+    <h2>Lo verdadero frente a lo verosímil</h2>
+    <p>El objetivo de entrenamiento premia la <b>continuación probable</b>, no la adecuada a la realidad.</p>
+    <p class="f">Por eso puede inventarse citas, datos o sentencias judiciales con total fluidez.</p>
+    <p class="f tenue">No hay un saber que se desvíe: hay una predicción que no está anclada a la verdad.</p>
+  </div>
+  <aside class="notas"><p>Caso real: en 2023, unos abogados de Nueva York presentaron un escrito con precedentes inventados por ChatGPT y fueron sancionados (Mata v. Avianca).</p></aside>
+</section>
+
+<section class="slide" data-t="Los requisitos de una IAG">
+  <h2 style="margin-bottom:24px">Cada requisito tiene dos versiones</h2>
+  <table class="t" style="font-size:26px">
+    <tr><th>requisito</th><th>versión funcional (simulable)</th><th>versión fuerte (exige un sujeto)</th></tr>
+    <tr class="f"><td><b>Consciencia de sí</b></td><td>representar su estado, hablar en primera persona</td><td class="m">experiencia de un sujeto que se sabe a sí mismo</td></tr>
+    <tr class="f"><td><b>Empatía</b></td><td>respuestas empáticas muy convincentes</td><td class="m">ser afectado por el otro</td></tr>
+    <tr class="f"><td><b>Conocimiento</b></td><td>ya supera al humano en muchos dominios</td><td class="m">abstraer y poseer el universal</td></tr>
+    <tr class="f"><td><b>Obediencia</b></td><td>restricciones y recompensas</td><td class="m">obedecer pudiendo no obedecer</td></tr>
+    <tr class="f"><td><b>Noción del bien</b></td><td>clasificar acciones según criterios</td><td class="m">reconocer el bien como bien</td></tr>
+    <tr class="f"><td><b>Sabiduría</b></td><td>competencia para resolver problemas</td><td class="m">ordenar la vida a su fin</td></tr>
+  </table>
+  <aside class="notas"><p>Del capítulo 12: «Cada requisito tiene una versión funcional que las arquitecturas actuales pueden aproximar, y una versión fuerte que exige algo que la tradición asocia al alma racional.» Señala que la columna central ya se está consiguiendo; la de la derecha, no sabemos ni cómo empezar a medirla.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Cita: IAG y alma">
+  <p class="cita" style="font-size:50px;text-align:left">Entendida como escalado de capacidades, la IAG no requiere alma. Entendida como posesión real de estas operaciones, sí la requiere, o al menos algo análogo a ella en un orden que todavía no hemos realizado.</p>
+  <p class="autor" style="align-self:flex-start;padding-left:178px">— <i>Máquinas que aprenden de nosotros</i>, cap. 12</p>
+  <aside class="notas"><p>No cerramos la posibilidad de arquitecturas futuras distintas. Afirmamos que no se llega ahí solo con más escala.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: ¿mente cuántica?">
+  <h2>¿Hace falta la cuántica para pensar?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Roger Penrose (Nobel de Física 2020) sostiene que la comprensión humana <b>no es computable</b> y que podría depender de procesos cuánticos en el cerebro.</p>
+      <p class="f">La mayoría de los físicos y neurocientíficos lo ve improbable: el cerebro es caliente y húmedo, y los estados cuánticos se deshacen en fracciones ínfimas de segundo.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Para nuestra discusión</h3>
+      <p>No necesitamos resolverlo. Un ordenador cuántico <b>no</b> es una mente: es otra forma de calcular. Lo que le falta a la IA no es velocidad ni un hardware más exótico.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada para desactivar un mito antes de que surja: «la IA cuántica será consciente». Penrose y Hameroff (Orch-OR) es una hipótesis minoritaria. Tegmark (2000) estimó tiempos de decoherencia en neuronas de entre 10⁻¹³ y 10⁻²⁰ s.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Si no es un sujeto…">
+  <p class="grande">Si la máquina no es un sujeto, la responsabilidad <span class="r">no se evapora</span>.<br>Se queda con nosotros.</p>
+  <p class="f tenue mt" style="font-size:36px">Quien la diseña, quien la alinea, quien la despliega, quien la usa.</p>
+  <aside class="notas"><p>Transición lateral a la ética. Unos 10 minutos.</p></aside>
+</section>
+
+<section class="slide" data-t="Mapa ético">
+  <h2>Las preguntas éticas del <i>machine learning</i></h2>
+  <div class="cols4" style="gap:24px">
+    <div class="tarjeta m f"><h3>Sesgo</h3><p>Aprende lo que hay en los datos, injusticias incluidas.</p></div>
+    <div class="tarjeta m f"><h3>Opacidad</h3><p>La regla está en millones de números ilegibles.</p></div>
+    <div class="tarjeta m f"><h3>Responsabilidad</h3><p>¿Quién responde cuando se equivoca?</p></div>
+    <div class="tarjeta m f"><h3>Datos</h3><p>¿De quién son los textos con los que aprende?</p></div>
+    <div class="tarjeta a f"><h3>Trabajo</h3><p>Qué tareas sustituye, cuáles transforma.</p></div>
+    <div class="tarjeta a f"><h3>Poder</h3><p>Pocos actores con el cómputo y los datos.</p></div>
+    <div class="tarjeta a f"><h3>Dependencia</h3><p>Compañía, adulación, delegar el juicio.</p></div>
+    <div class="tarjeta a f"><h3>Guerra</h3><p>Armas autónomas: el dedo en el botón.</p></div>
+  </div>
+  <aside class="notas"><p>No los desarrolles todos. Elige 2–3 según los intereses que salieron en las presentaciones. Los tres siguientes tienen diapositiva propia.</p></aside>
+</section>
+
+<section class="slide" data-t="Sesgo">
+  <div class="etiqueta" style="color:var(--magenta)">sesgo</div>
+  <h2>La máquina aprende lo que somos, no lo que querríamos ser</h2>
+  <div class="cols3">
+    <div class="tarjeta f"><h3>2016 · COMPAS</h3><p>ProPublica analiza un algoritmo de riesgo de reincidencia en EE. UU.: más falsos positivos con acusados negros.</p></div>
+    <div class="tarjeta f"><h3>2018 · Contratación</h3><p>Amazon abandona un sistema de selección de personal que penalizaba los currículos con la palabra «women's».</p></div>
+    <div class="tarjeta f"><h3>Embeddings</h3><p>En modelos de palabras se encontraron analogías como «hombre : programador :: mujer : ama de casa» (Bolukbasi et al., 2016).</p></div>
+  </div>
+  <p class="f mt">Ni el algoritmo ni el gradiente son racistas o machistas. <em>Los datos históricos</em> lo son. Y la máquina los optimiza.</p>
+  <aside class="notas"><p>Conecta con la demo de embeddings: la misma aritmética que da «reina» da también los estereotipos. El sesgo también puede entrar por la función de pérdida y por quién etiqueta.</p></aside>
+</section>
+
+<section class="slide" data-t="Opacidad">
+  <div class="cols it">
+    <img class="img" src="img/libros/img_09_02_explicacion_generada.jpg" alt="">
+    <div>
+      <div class="etiqueta" style="color:var(--magenta)">opacidad</div>
+      <h2>¿Por qué lo ha decidido?</h2>
+      <p class="f">Los pesos no se leen como intenciones.</p>
+      <p class="f">Si le pides que explique su respuesta, la explicación es… <b>más texto generado</b>. No es un acceso privilegiado a un interior.</p>
+      <p class="f tenue">La interpretabilidad mecanicista intenta abrir la caja: avanza, pero aún estamos lejos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Matiz: los modelos de razonamiento muestran su «cadena de pensamiento», pero se ha documentado que no siempre refleja fielmente el cálculo que lleva a la respuesta. Lo veremos en el bloque 5.</p></aside>
+</section>
+
+<section class="slide" data-t="Responsabilidad y regulación">
+  <div class="etiqueta" style="color:var(--magenta)">responsabilidad</div>
+  <h2>Regular por riesgo</h2>
+  <p>El Reglamento Europeo de IA (2024) clasifica los usos, no la tecnología:</p>
+  <div class="cols4 mt">
+    <div class="tarjeta f" style="border-top-color:var(--rojo)"><h3 style="color:var(--rojo)">Prohibido</h3><p>Puntuación social, manipulación subliminal…</p></div>
+    <div class="tarjeta a f"><h3>Alto riesgo</h3><p>Empleo, crédito, justicia, sanidad: auditoría obligatoria.</p></div>
+    <div class="tarjeta c f"><h3>Transparencia</h3><p>Chatbots y deepfakes: avisar de que es una máquina.</p></div>
+    <div class="tarjeta v f"><h3>Mínimo</h3><p>Filtros de spam, videojuegos.</p></div>
+  </div>
+  <aside class="notas"><p>La idea de fondo: lo peligroso no es el algoritmo, sino dónde y para qué se usa. Igual que con la Declaración de Roma: el problema no es la IA sino delegar en ella ciertas decisiones.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: ¿inteligente?">
+  <div class="sello">💬 debate abierto · 10 min</div>
+  <p class="pregunta">¿Qué tendría que hacer una máquina para que la llamaras <span class="m">inteligente</span>?</p>
+  <p class="pregunta f mt" style="font-size:50px;color:var(--texto)">¿Y para que sintieras que le debes algo, que <span class="m">no puedes apagarla</span>?</p>
+  <div class="cols" style="margin-top:40px;align-items:center"><div class="crono" data-min="10"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas">
+    <p>Primero la ruleta da la palabra a 4–5 personas para la primera pregunta. Luego abre la segunda: es la que genera más debate (estatus moral, desconexión: Francisco de Vitoria y el dominio sobre los animales, cap. 12).</p>
+    <p>Recoge al final: casi siempre se pide algo de la columna «fuerte» de la tabla. Y anuncia el descanso.</p>
+  </aside>
+</section>
+
+<!-- ===================== DESCANSO ===================== -->
+<section class="slide centro" data-bloque="☕ Descanso" data-inicio="145" data-acento="ambar" data-t="Descanso">
+  <div class="etiqueta">☕ descanso · 20 minutos</div>
+  <div data-demo="descanso" data-min="20"></div>
+  <p class="tenue mt" style="font-size:34px;max-width:1300px">Para pensar mientras tanto: <span class="a">¿qué es más difícil para un ordenador, jugar al ajedrez o doblar una camiseta?</span></p>
+  <aside class="notas"><p>Pulsa «empezar descanso»: muestra la hora de vuelta. La pregunta prepara la paradoja de Moravec y el bloque de complejidad. Pide que dejen la cámara apagada si salen y la vuelvan a encender al volver.</p></aside>
+</section>
+
+<!-- ===================== 5 · AGENTES Y RAZONAMIENTO ===================== -->
+<section class="slide bloque" data-bloque="5 · Agentes y razonamiento simulado" data-inicio="165">
+  <div class="img-bloque" style="background-image:url(img/generadas/05_portada.jpg), url(img/libros/img_05_02_chain_of_thought.jpg)"></div>
+  <div class="hora">2:45</div>
+  <div class="num">5</div>
+  <h1>Agentes y razonamiento simulado</h1>
+  <p class="lema">Las novedades de los últimos dos años: qué cambian y qué no</p>
+  <aside class="notas"><p>Vuelta del descanso. Primero responde a la pregunta del descanso (diapositiva siguiente). Energía alta: es el momento más difícil de la sesión.</p></aside>
+</section>
+
+<section class="slide" data-t="Paradoja de Moravec">
+  <div class="etiqueta">la pregunta del descanso</div>
+  <h2>¿Ajedrez o doblar una camiseta?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">El ajedrez lo resolvimos en <b>1997</b>.</p>
+      <p class="f">Doblar ropa arrugada sigue siendo un reto para los robots de hoy.</p>
+      <p class="f cita" style="font-size:40px">Lo difícil es fácil y lo fácil es difícil.</p>
+      <p class="f autor" style="padding-left:58px">— paradoja de Moravec (1988)</p>
+    </div>
+    <img class="img f" src="img/libros/hojalata.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Lo que a nosotros nos cuesta (cálculo, ajedrez) es reciente en la evolución; lo que nos parece trivial (percibir, manipular) lleva cientos de millones de años de optimización. Abre el tema: no todos los problemas son difíciles de la misma manera.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un agente">
+  <h2>De conversar a actuar: los agentes</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 800 560" style="width:100%">
+      <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8eef4"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <circle cx="400" cy="280" r="110" fill="#0c131b" stroke="#ff3d9a" stroke-width="4"/>
+        <text x="400" y="272" fill="#ff3d9a" font-size="34">LLM</text><text x="400" y="310" fill="#8fa1b3" font-size="20">predice tokens</text>
+        <rect x="290" y="20" width="220" height="70" rx="12" fill="#0c131b" stroke="#2fe0d0" stroke-width="3"/><text x="400" y="64" fill="#2fe0d0" font-size="26">1 · planear</text>
+        <rect x="600" y="245" width="190" height="70" rx="12" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="695" y="289" fill="#ffb020" font-size="26">2 · actuar</text>
+        <rect x="290" y="470" width="220" height="70" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/><text x="400" y="514" fill="#7cf06a" font-size="26">3 · observar</text>
+        <rect x="10" y="245" width="190" height="70" rx="12" fill="#0c131b" stroke="#a98bff" stroke-width="3"/><text x="105" y="289" fill="#a98bff" font-size="26">4 · recordar</text>
+        <path d="M510 60 Q680 80 690 240" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M690 318 Q680 480 512 505" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M288 505 Q120 480 110 320" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <path d="M110 243 Q120 80 288 60" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fa)"/>
+        <text x="760" y="200" fill="#8fa1b3" font-size="18" text-anchor="end">buscar · programar</text>
+        <text x="760" y="360" fill="#8fa1b3" font-size="18" text-anchor="end">ejecutar · enviar</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">Un agente es un LLM metido en un <b>bucle</b>, con <span class="a">herramientas</span>: buscador, intérprete de código, navegador, correo, otras IA…</p>
+      <p class="f">Puede encadenar decenas o cientos de pasos sin intervención humana.</p>
+      <p class="f tenue">Programar una aplicación entera, investigar un tema, operar un ordenador.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>El progreso es real y rapidísimo. No se trata de minimizarlo. Pero ¿qué hay en el centro del bucle? El mismo predictor de tokens.</p></aside>
+</section>
+
+<section class="slide" data-t="Los errores se multiplican">
+  <h2>Cuando los pasos se encadenan, los errores <em>se multiplican</em></h2>
+  <table class="t" style="max-width:1400px">
+    <tr><th>acierto en cada paso</th><th>10 pasos</th><th>50 pasos</th><th>100 pasos</th></tr>
+    <tr class="f"><td class="mono">99 %</td><td class="v">90 %</td><td class="a">61 %</td><td class="m">37 %</td></tr>
+    <tr class="f"><td class="mono">95 %</td><td class="a">60 %</td><td class="m">8 %</td><td class="m">0,6 %</td></tr>
+    <tr class="f"><td class="mono">90 %</td><td class="m">35 %</td><td class="m">0,5 %</td><td class="m">≈ 0 %</td></tr>
+  </table>
+  <p class="f mt">Probabilidad de que <b>todos</b> los pasos salgan bien (si son independientes).</p>
+  <aside class="notas"><p>0,95¹⁰ ≈ 0,60; 0,95⁵⁰ ≈ 0,077; 0,99¹⁰⁰ ≈ 0,37. Simplificación: los agentes buenos detectan y corrigen errores, y eso mejora mucho las cifras. Pero la intuición es correcta: la fiabilidad por paso es lo que manda. Un agente no arregla la falta de comprensión: la multiplica por el número de pasos.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Agentes: el motor es el mismo">
+  <p class="grande">Los agentes amplían lo que el modelo <span class="r">puede hacer</span>.<br>No cambian lo que el modelo <span class="r">es</span>.</p>
+  <p class="f tenue mt" style="font-size:34px">Sin mundo, sin aprendizaje continuo, sin anclaje en la verdad: ahora con manos.</p>
+  <aside class="notas"><p>Vuelve sobre la lista del bloque 4. Ninguno de los cinco problemas se resuelve con un bucle. Algunos se agravan (responsabilidad: ¿quién respondió al correo?).</p></aside>
+</section>
+
+<section class="slide" data-t="Modelos de razonamiento">
+  <div class="etiqueta">desde 2024</div>
+  <h2>Los modelos de «razonamiento»</h2>
+  <ul>
+    <li class="f">Se entrenan con <span class="m">refuerzo</span> sobre su propia cadena de pensamiento</li>
+    <li class="f">Se les premia por acertar en tareas <b>verificables</b>: problemas matemáticos, programas que deben pasar pruebas</li>
+    <li class="f">Generan largos razonamientos intermedios, revisan pasos, se corrigen</li>
+    <li class="f">Mejoran muchísimo en matemáticas, programación y ciencia</li>
+  </ul>
+  <aside class="notas"><p>Anexo de nuestro libro, «Modelos de razonamiento y memoria externa». Es un avance genuino. La pregunta es filosófica y técnica a la vez: ¿razonan o simulan razonar?</p></aside>
+</section>
+
+<section class="slide" data-t="Razonamiento simulado">
+  <div class="cols">
+    <div>
+      <div class="etiqueta">razonamiento simulado</div>
+      <h2>Un borrador que se lee a sí mismo</h2>
+      <p class="f">La cadena de pensamiento es <b>texto generado</b> que el modelo vuelve a leer.</p>
+      <p class="f">Funciona: escribir pasos intermedios da más «espacio de cálculo».</p>
+      <p class="f">Pero se ha documentado que la cadena <span class="m">no siempre refleja</span> cómo se llegó a la respuesta.</p>
+    </div>
+    <img class="img" src="img/libros/img_05_02_chain_of_thought.jpg" alt="">
+  </div>
+  <aside class="notas"><p>«Siguen siendo estrategias de generación y de agregación estadística: no introducen un sujeto que busque la necesidad de lo que afirma» (anexo). Estudios de fidelidad de la cadena de pensamiento han mostrado que los modelos a veces usan pistas que luego no mencionan.</p></aside>
+</section>
+
+<section class="slide" data-t="Calcular no es demostrar">
+  <h2>Calcular no es lo mismo que demostrar</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Cálculo</h3>
+      <p class="mono" style="font-size:40px">3.847 × 2.916 = ?</p>
+      <p>Un procedimiento mecánico. Una calculadora de 1 € lo hace sin error, siempre.</p>
+      <p class="tenue peq">Un LLM lo hace token a token, y con números largos puede fallar.</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>Deducción</h3>
+      <p class="mono" style="font-size:40px">√2 no es una fracción</p>
+      <p>Encontrar <b>por qué</b> tiene que ser así, para todos los casos, sin excepción.</p>
+      <p class="tenue peq">Ninguna calculadora puede. Exige ver la necesidad.</p>
+    </div>
+  </div>
+  <p class="f mt">Las habilidades de cálculo no son lo mismo que las habilidades matemáticas.</p>
+  <aside class="notas"><p>3.847 × 2.916 = 11.217.852. Pregunta: ¿qué es más «inteligente»? Paradójicamente, a los LLM se les dan mejor las demostraciones que los cálculos largos, porque las demostraciones abundan en los textos y los cálculos concretos no.</p></aside>
+</section>
+
+<section class="slide" data-t="La solución: delegar">
+  <h2>La solución práctica: que la neurona llame al bit</h2>
+  <div class="cols">
+    <div>
+      <p class="f">¿Cálculo? El modelo escribe un programa y <b>lo ejecuta</b> un ordenador clásico.</p>
+      <p class="f">¿Demostración? El modelo propone y un <span class="c">verificador formal</span> (Lean, Coq…) comprueba cada paso con lógica estricta.</p>
+      <p class="f">2024–2025: sistemas así alcanzan nivel de medalla en la Olimpiada Matemática Internacional.</p>
+    </div>
+    <div class="tarjeta a f">
+      <h3>Fijaos</h3>
+      <p>La <b>necesidad</b> la pone el verificador, no la red neuronal. El éxito viene de <em>combinar</em> dos modelos de computación distintos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>AlphaProof y AlphaGeometry (DeepMind, plata en 2024); en 2025, modelos de Google DeepMind y OpenAI anunciaron nivel de oro. Primera aparición clara de la idea final: cada carga, al modelo de computación donde es más eficiente y fiable. Neuronas que proponen, bits que verifican. Faltan los qubits.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Coherencia no es necesidad">
+  <div class="cols it" style="width:100%">
+    <img class="img" src="img/libros/img_05_03_coherencia_vs_necesidad.jpg" alt="">
+    <p class="cita" style="font-size:52px">La coherencia de un texto no es la necesidad de una demostración.</p>
+  </div>
+  <aside class="notas"><p>Idea del capítulo 5 de <i>Máquinas que aprenden de nosotros</i>: la fe que busca entender, el razonamiento que busca la necesidad. Un texto puede ser perfectamente coherente y falso.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 4: humanos contra la máquina">
+  <div class="sello">🧠 encargo 4 · individual · 5 min</div>
+  <h2 style="margin-bottom:20px">Humanos contra la máquina</h2>
+  <div class="cols" style="align-items:start">
+    <div>
+      <div class="tarjeta a"><h3>Problema A</h3><p>Un granjero quiere cruzar un río con una cabra. Tiene una barca en la que caben él y un animal. ¿Cuántos viajes necesita como mínimo?</p></div>
+      <div class="tarjeta a mt"><h3>Problema B</h3><p>Alicia tiene 3 hermanos y 2 hermanas. ¿Cuántas hermanas tiene un hermano de Alicia?</p></div>
+    </div>
+    <div>
+      <p class="peq">1. Respondedlo <b>vosotros</b> (en el chat, en privado al ponente).</p>
+      <p class="peq">2. Preguntádselo a un chatbot (el que uséis). Copiad su respuesta.</p>
+      <p class="peq">3. ¿Coinciden? ¿Cómo «razonó»?</p>
+      <div class="crono mt" data-min="5"></div>
+    </div>
+  </div>
+  <aside class="notas">
+    <p>Soluciones: A = <b>un viaje</b> (no hay lobo ni col). B = <b>3</b> (sus 2 hermanas más la propia Alicia).</p>
+    <p>Muchos modelos (sobre todo sin razonamiento) responden a A con la solución larga del acertijo clásico del lobo, la cabra y la col. B es del estudio «Alice in Wonderland» (Nezhurina et al., 2024), que mostró fallos sistemáticos en muchos modelos. Los modelos de razonamiento recientes suelen acertar ambos: si aciertan, también es un dato interesante para debatir.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Debrief: reconocer la forma">
+  <h2>¿Qué ha pasado?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Cuando fallan, suele ser porque <b>reconocen la forma</b> de un problema famoso y aplican su solución.</p>
+      <p class="f">Cuando aciertan, ¿lo han entendido o han visto suficientes variaciones?</p>
+      <p class="f">Y nosotros, ¿cómo sabemos que lo hemos entendido?</p>
+    </div>
+    <div class="tarjeta m f"><h3>La siguiente pregunta</h3><p>Supongamos que un sistema <b>entiende perfectamente</b> un problema. ¿Basta eso para resolverlo?</p></div>
+  </div>
+  <aside class="notas"><p>Ronda rápida con 2–3 personas: qué contestó su chatbot. Transición al bloque 6: entender ≠ poder resolver a escala.</p></aside>
+</section>
+
+<!-- ===================== 6 · COMPLEJIDAD ===================== -->
+<section class="slide bloque" data-bloque="6 · Entender no es resolver" data-inicio="185" data-acento="ambar">
+  <div class="img-bloque" style="background-image:url(img/generadas/06_portada.jpg), url(img/libros/niveles.jpg)"></div>
+  <div class="hora">3:05</div>
+  <div class="num">6</div>
+  <h1>Entender no es resolver</h1>
+  <p class="lema">La complejidad computacional, o por qué hay problemas que nadie, ni humano ni máquina, puede resolver a escala</p>
+  <aside class="notas"><p>Bloque «fascinante»: aquí se descubre que la dificultad tiene leyes. Mucho juego con la demo del viajante.</p></aside>
+</section>
+
+<section class="slide" data-t="El problema del viajante">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">un problema que entiende un niño</div>
+      <h2>El repartidor</h2>
+      <p>Una furgoneta tiene que visitar <b>n</b> ciudades y volver al almacén. ¿Cuál es la ruta <b>más corta</b>?</p>
+      <p class="f">Lo entendemos perfectamente. Sabemos escribir el algoritmo en tres líneas:</p>
+      <div class="terminal f" style="font-size:28px">para cada orden posible de las ciudades:<br>&nbsp;&nbsp;mide la ruta<br>quédate con la más corta</div>
+    </div>
+    <img class="img" src="img/libros/ciudad.jpg" alt="">
+  </div>
+  <aside class="notas"><p>El problema del viajante (TSP). Pregunta: ¿cuántas rutas hay con 5 ciudades? ¿y con 20? Que adivinen antes de la demo.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: el viajante">
+  <h2 style="margin-bottom:20px">Probemos todas las rutas</h2>
+  <div class="flex1" data-demo="viajante"></div>
+  <aside class="notas"><p>Con 6–8 ciudades pulsa «fuerza bruta»: la encuentra al instante. Sube el deslizador despacio: 10 → menos de 1 ms; 15 → 43 s; 20 → 2 años; 25 → 10 millones de años; 28 → más que la edad del universo a mil millones por segundo. Con el mayor supercomputador (10¹⁸/s) solo ganas unas pocas ciudades más. A partir de ahí la máquina «sabe» perfectamente qué hacer… y no puede hacerlo.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Entender ≠ resolver">
+  <p class="grande">Entender un problema a la perfección y poder resolverlo a escala son <span class="r">cosas distintas</span>.</p>
+  <p class="f tenue mt" style="font-size:36px">Y la segunda no depende de lo listo que seas, sino de <b>cómo crece</b> el problema.</p>
+  <aside class="notas"><p>Frase central del bloque.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: cómo crecen los problemas">
+  <h2 style="margin-bottom:20px">Cómo crecen los problemas</h2>
+  <div class="flex1" data-demo="crecimiento"></div>
+  <aside class="notas"><p>Escala logarítmica: cada línea horizontal es multiplicar por mucho. n, n², n³ (polinómicos) se quedan tranquilos; 2ⁿ y n! se disparan y cruzan «la edad del universo» con n ridículamente pequeños. Mueve el deslizador a 200.</p></aside>
+</section>
+
+<section class="slide" data-t="Polinómico frente a exponencial">
+  <h2>Dos tipos de problemas</h2>
+  <div class="cols">
+    <div class="tarjeta v f">
+      <h3>«Fáciles» (polinómicos, P)</h3>
+      <p>El tiempo crece como n, n², n³…</p>
+      <ul class="peq"><li>ordenar una lista</li><li>la ruta más corta entre dos puntos (GPS)</li><li>multiplicar números</li><li>saber si un número es primo</li></ul>
+    </div>
+    <div class="tarjeta m f">
+      <h3>«Difíciles» (exponenciales)</h3>
+      <p>Con lo mejor que conocemos, el tiempo crece como 2ⁿ o n!</p>
+      <ul class="peq"><li>la ruta del repartidor por todas las ciudades</li><li>horarios con restricciones</li><li>empaquetar cajas óptimamente</li><li>factorizar números enormes</li></ul>
+    </div>
+  </div>
+  <aside class="notas"><p>Sorpresa: saber si un número es primo es fácil (AKS, 2002), pero encontrar sus factores parece difícil. La diferencia entre comprobar y encontrar es el siguiente tema.</p></aside>
+</section>
+
+<section class="slide" data-t="NP: comprobar vs encontrar">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">NP</div>
+      <h2>Fácil de comprobar, difícil de encontrar</h2>
+      <p class="f">Un sudoku resuelto se comprueba en segundos. Encontrar la solución puede costar horas.</p>
+      <p class="f">¿15 = 3 × 5? Se comprueba al instante. ¿Cuáles son los factores de un número de 600 cifras?</p>
+      <p class="f">NP = problemas cuya solución, si te la dan, <b>se verifica rápido</b>.</p>
+    </div>
+    <div class="f" style="display:grid;grid-template-columns:repeat(9,1fr);gap:2px;font-family:var(--mono);font-size:30px;text-align:center;background:var(--ambar);padding:4px;border-radius:10px;aspect-ratio:1">
+      <span style="background:#0c131b">5</span><span style="background:#0c131b">3</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">7</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">1</span><span style="background:#0c131b">9</span><span style="background:#0c131b">5</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b">9</span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">3</span>
+      <span style="background:#0c131b">4</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b">3</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">1</span>
+      <span style="background:#0c131b">7</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">2</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">2</span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">4</span><span style="background:#0c131b">1</span><span style="background:#0c131b">9</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">5</span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">7</span><span style="background:#0c131b">9</span>
+    </div>
+  </div>
+  <aside class="notas"><p>NP no significa «no polinómico» sino «polinómico no determinista»: si alguien adivinara la solución, comprobarla sería rápido.</p></aside>
+</section>
+
+<section class="slide" data-t="P frente a NP">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">la pregunta del millón (literal)</div>
+      <h2>¿P = NP?</h2>
+      <p class="f">¿Todo lo que se comprueba rápido se puede también <b>encontrar</b> rápido?</p>
+      <p class="f">Es uno de los siete Problemas del Milenio del Instituto Clay: <span class="a">un millón de dólares</span>.</p>
+      <p class="f">Casi todos los expertos creen que <b>no</b>. Nadie lo ha demostrado.</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>NP-completos</h3>
+      <p>Desde 1971 (Cook) sabemos que miles de problemas difíciles son <b>el mismo problema disfrazado</b>: rutas, horarios, empaquetado, circuitos, sudokus gigantes…</p>
+      <p>Resuelve uno eficientemente y los habrás resuelto todos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Si P = NP, la criptografía caería y la creatividad matemática se automatizaría (encontrar demostraciones sería tan fácil como comprobarlas). Por eso se cree que P ≠ NP.</p></aside>
+</section>
+
+<section class="slide" data-t="Ajedrez, Go y el universo">
+  <h2>Jugar bien no es resolver el juego</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><div class="cifra" style="font-size:80px">~10⁴⁴</div><div class="cifra-pie">posiciones legales del ajedrez</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:80px;color:var(--magenta)">~10¹⁷⁰</div><div class="cifra-pie">posiciones legales del Go</div></div>
+    <div class="tarjeta a f"><div class="cifra" style="font-size:80px;color:var(--ambar)">~10⁸⁰</div><div class="cifra-pie">átomos en el universo observable</div></div>
+  </div>
+  <p class="f mt">Deep Blue y AlphaGo <b>no</b> resolvieron sus juegos: los juegan mejor que nadie usando <em>heurísticas</em> (atajos que suelen funcionar).</p>
+  <aside class="notas"><p>Las damas sí se resolvieron (Schaeffer, 2007: tablas con juego perfecto). El ajedrez no se resolverá probablemente nunca por fuerza bruta. Heurística: lo que hacen las redes neuronales es, en el fondo, aprender heurísticas extraordinarias.</p></aside>
+</section>
+
+<section class="slide" data-t="El peligro: confundir entender con resolver">
+  <h2>El peligro</h2>
+  <ul style="max-width:1500px">
+    <li class="f">Un LLM puede escribir un algoritmo <b>correcto</b> que tardaría más que la edad del universo. Y explicártelo con total seguridad</li>
+    <li class="f">«Una superinteligencia lo resolverá todo»: si P ≠ NP, <span class="m">ninguna inteligencia</span> esquiva el muro exponencial. Solo encuentra mejores atajos</li>
+    <li class="f">Plegar proteínas, diseñar fármacos, optimizar redes eléctricas: formularlos bien es el principio, no el final</li>
+    <li class="f">Hay sistemas caóticos (el tiempo atmosférico) donde un error mínimo en el dato inicial crece sin remedio</li>
+  </ul>
+  <aside class="notas"><p>Mensaje: la complejidad es una ley de la naturaleza del cálculo, como la termodinámica lo es de la energía. No se negocia con más inteligencia. Se negocia con <b>otra forma de calcular</b>, con <b>más recursos</b>, o con <b>aproximaciones</b>. Esas son las tres salidas de los bloques 7, 8 y 10.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: el mapa de la complejidad">
+  <h2>El mapa de la dificultad</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 900 620" style="width:100%">
+      <g font-family="Space Grotesk, Inter, sans-serif" font-weight="600">
+        <ellipse cx="430" cy="320" rx="410" ry="280" fill="rgba(143,161,179,.06)" stroke="#8fa1b3" stroke-width="2"/>
+        <text x="430" y="70" text-anchor="middle" fill="#8fa1b3" font-size="30">PSPACE</text>
+        <ellipse cx="360" cy="340" rx="250" ry="200" fill="rgba(255,61,154,.08)" stroke="#ff3d9a" stroke-width="3"/>
+        <text x="200" y="210" fill="#ff3d9a" font-size="34">NP</text>
+        <ellipse cx="340" cy="380" rx="130" ry="110" fill="rgba(124,240,106,.12)" stroke="#7cf06a" stroke-width="3"/>
+        <text x="300" y="395" fill="#7cf06a" font-size="40">P</text>
+        <path d="M150 470 Q160 540 300 540" stroke="#ff3d9a" stroke-width="6" fill="none" stroke-dasharray="4 8"/>
+        <text x="120" y="575" fill="#ff3d9a" font-size="22">NP-completos (viajante, sudoku…)</text>
+        <g class="f">
+          <ellipse cx="500" cy="360" rx="230" ry="160" fill="rgba(169,139,255,.16)" stroke="#a98bff" stroke-width="4"/>
+          <text x="640" y="270" fill="#a98bff" font-size="42">BQP</text>
+          <circle cx="530" cy="330" r="10" fill="#a98bff"/><text x="548" y="338" fill="#e8eef4" font-size="22">factorizar</text>
+          <circle cx="620" cy="420" r="10" fill="#a98bff"/><text x="638" y="428" fill="#e8eef4" font-size="22">simular moléculas</text>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <p class="f"><span class="vi">BQP</span>: lo que un ordenador cuántico resuelve eficientemente.</p>
+      <p class="f">Contiene a P. Incluye problemas que creemos difíciles clásicamente (factorizar, simular la naturaleza).</p>
+      <p class="f"><b>No</b> se cree que contenga a los NP-completos.</p>
+      <p class="f tenue peq">Mapa según lo que se conjetura hoy: casi ninguna de estas fronteras está demostrada.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada muy importante: desactiva el mito «el cuántico prueba todas las soluciones a la vez y resuelve el viajante». No. Aparece una región nueva, pero no se come el mapa. Lo desarrollaremos en el bloque 8.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: fácil de entender, imposible de calcular">
+  <div class="sello">💬 debate · 8 min</div>
+  <p class="pregunta">¿Qué problema de <span class="m">tu campo</span> es fácil de entender pero imposible de calcular?</p>
+  <div class="pistas"><span>horarios de un hospital</span><span>diseño de un fármaco</span><span>rutas de reparto</span><span>la cartera de inversión óptima</span><span>predecir una pandemia</span></div>
+  <div class="cols" style="margin-top:40px;align-items:center"><div class="crono" data-min="8"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas"><p>Usa la formación de base de cada participante (tabla de presentaciones) para personalizar. Pregunta de seguimiento: ¿cómo se resuelve hoy en la práctica? Casi siempre con heurísticas, aproximaciones o fuerza bruta en un supercomputador. Esto lleva al bloque 7.</p></aside>
+</section>
+
+<!-- ===================== 7 · IA Y SUPERCOMPUTACIÓN ===================== -->
+<section class="slide bloque" data-bloque="7 · IA y supercomputación" data-inicio="210">
+  <div class="img-bloque" style="background-image:url(img/generadas/07_portada.jpg), url(img/libros/bunker.jpg)"></div>
+  <div class="hora">3:30</div>
+  <div class="num">7</div>
+  <h1>IA y supercomputación</h1>
+  <p class="lema">Una estrategia para decidir qué calcular, una máquina para calcularlo… y un callejón sin salida</p>
+  <aside class="notas"><p>Bloque de transición hacia la cuántica. Que lleguen al final con la sensación de que «más de lo mismo» ya no basta.</p></aside>
+</section>
+
+<section class="slide" data-t="Qué es un supercomputador">
+  <div class="etiqueta">HPC · high performance computing</div>
+  <h2>Miles de ordenadores que piensan como uno</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Decenas de miles de procesadores y GPU conectados por redes ultrarrápidas.</p>
+      <p class="f"><b>Exaescala</b>: 10¹⁸ operaciones por segundo. Un trillón, en la escala española (un millón de billones).</p>
+      <p class="f">Frontier (EE. UU., 2022) fue el primero. JUPITER (Alemania, 2025), el primero europeo. En Barcelona, <span class="c">MareNostrum 5</span>.</p>
+    </div>
+    <div class="tarjeta c f"><div class="cifra">10¹⁸</div><div class="cifra-pie">operaciones por segundo. Si cada persona del planeta hiciera una cuenta por segundo, tardaríamos <b>más de 4 años</b> en hacer lo que él hace en un segundo.</div></div>
+  </div>
+  <aside class="notas"><p>10¹⁸ / 8·10⁹ personas ≈ 1,25·10⁸ s ≈ 4 años. MareNostrum 5 (BSC, 2023) es uno de los mayores de Europa; el BSC alberga además ordenadores cuánticos, lo cual es un buen guiño para el final.</p></aside>
+</section>
+
+<section class="slide" data-t="CPU frente a GPU">
+  <h2>¿Por qué la IA vive en tarjetas gráficas?</h2>
+  <div class="cols">
+    <div class="tarjeta c f"><span class="icono">👨‍🍳</span><h3>CPU</h3><p>Unos pocos cocineros expertos. Cada uno hace cualquier receta, una detrás de otra, muy rápido.</p></div>
+    <div class="tarjeta m f"><span class="icono">🔪🔪🔪🔪</span><h3>GPU</h3><p>Miles de pinches que solo saben cortar cebolla. Pero la cortan <b>todos a la vez</b>.</p></div>
+  </div>
+  <p class="f mt">Un transformer es, sobre todo, multiplicar matrices enormes: cortar muchísima cebolla. La GPU nació para los videojuegos y acabó moviendo la IA.</p>
+  <aside class="notas"><p>Recuerda AlexNet 2012. El negocio de NVIDIA lo resume: el cuello de botella de la IA es hardware.</p></aside>
+</section>
+
+<section class="slide" data-t="Dos papeles complementarios">
+  <h2>Quién piensa la estrategia y quién hace las cuentas</h2>
+  <div class="cols">
+    <div class="tarjeta m f">
+      <h3>La IA diseña la estrategia</h3>
+      <ul class="peq"><li>decide qué simulaciones merece la pena hacer</li><li>sustituye cálculos caros por aproximaciones aprendidas (<i>modelos sustitutos</i>)</li><li>busca en espacios enormes (moléculas, materiales)</li></ul>
+    </div>
+    <div class="tarjeta c f">
+      <h3>El HPC ejecuta los cálculos</h3>
+      <ul class="peq"><li>simula la física con precisión</li><li>genera los datos con los que se entrena la IA</li><li>entrena los propios modelos</li></ul>
+    </div>
+  </div>
+  <p class="f mt">No compiten: <em>se necesitan</em>.</p>
+  <aside class="notas"><p>Esta es la relación «natural» de la que habla el guion: por un lado se diseñan las estrategias de cálculo y por otro se implementan de manera efectiva.</p></aside>
+</section>
+
+<section class="slide" data-t="Ejemplo: predicción meteorológica">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">un ejemplo precioso</div>
+      <h2>El tiempo de los próximos diez días</h2>
+      <p class="f"><b>Clásico</b>: simular la atmósfera con las ecuaciones de la física. Horas de supercomputador.</p>
+      <p class="f"><b>IA</b> (GraphCast, 2023, y sucesores): predicción a 10 días en <span class="c">menos de un minuto</span>, con precisión comparable o mejor en muchas variables.</p>
+      <p class="f">¿Con qué se entrenó? Con <span class="a">décadas de reanálisis</span> producidos… por supercomputadores.</p>
+    </div>
+    <img class="img" src="img/libros/amanecer.jpg" alt="">
+  </div>
+  <aside class="notas"><p>GraphCast (Google DeepMind, publicado en Science en 2023), entrenado con el reanálisis ERA5 del ECMWF. El Centro Europeo ya opera un modelo basado en IA (AIFS). Moraleja: la IA no sustituye a la simulación, la <b>destila</b>. Sin HPC no habría datos; sin IA no habría velocidad.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="AlphaFold">
+  <div class="fondo" style="background-image:url(img/libros/img_06_03_amplificacion.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">otro ejemplo</div>
+    <h2>AlphaFold: un atajo de 50 años</h2>
+    <p>Predecir la forma 3D de una proteína a partir de su secuencia: un problema abierto desde los años 70.</p>
+    <p class="f">AlphaFold (2020) lo hace en minutos con precisión casi experimental. Ha predicho más de <b>200 millones</b> de estructuras.</p>
+    <p class="f tenue">No «resuelve» la física del plegamiento: <em>aprende</em> de las 200.000 estructuras medidas en laboratorio durante décadas.</p>
+  </div>
+  <aside class="notas"><p>Nobel de Química 2024. Conecta con el bloque 6: el plegamiento como problema de búsqueda es intratable; AlphaFold aprende una heurística extraordinaria a partir de datos. Si no hubiera esos datos, no habría AlphaFold.</p></aside>
+</section>
+
+<section class="slide" data-t="El primer muro: la energía">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 1</div>
+  <h2>La energía</h2>
+  <div class="cols3">
+    <div class="tarjeta v f"><div class="cifra" style="font-size:96px;color:var(--verde)">20 W</div><div class="cifra-pie">tu cerebro, pensando ahora mismo</div></div>
+    <div class="tarjeta c f"><div class="cifra" style="font-size:96px">~20 MW</div><div class="cifra-pie">un supercomputador de exaescala: una ciudad pequeña</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:96px;color:var(--magenta)">GW</div><div class="cifra-pie">campus de centros de datos para IA en construcción: centrales eléctricas enteras</div></div>
+  </div>
+  <p class="f mt">Un millón de veces más potencia que un cerebro para hacer cosas que un cerebro hace… y otras que no.</p>
+  <aside class="notas"><p>Frontier consume ~21 MW. Varias empresas han anunciado campus de IA de 1 GW o más y acuerdos con centrales nucleares. El consumo de los centros de datos crece más deprisa que la mejora de eficiencia.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo 5: la factura">
+  <div class="sello">⚡ encargo 5 · individual · 4 min</div>
+  <p class="pregunta" style="font-size:56px">¿Cuántas consultas a una IA haces al día? ¿Cuánta energía crees que consumen todas las del mundo?</p>
+  <p class="tenue mt peq">Escribid vuestra estimación en el chat. Luego lo calculamos juntos.</p>
+  <div class="crono mt" data-min="4"></div>
+  <aside class="notas"><p>Que den cifras antes de ver la calculadora (suelen sobreestimar mucho o subestimar mucho). Luego, en la siguiente diapositiva, ajusta los deslizadores con sus números.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: calculadora de energía">
+  <h2 style="margin-bottom:24px">La factura de pensar en máquina</h2>
+  <div class="flex1" data-demo="energia"></div>
+  <aside class="notas"><p>Mil millones de consultas al día a 0,5 Wh → 500 MWh/día ≈ 55.000 hogares. Con razonamiento largo (5 Wh) se multiplica por 10. El cerebro de 20 W es el contrapunto: la eficiencia energética biológica sigue siendo inalcanzable.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="El segundo muro: Moore">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 2</div>
+  <h2>Los transistores tocan fondo</h2>
+  <div class="cols">
+    <div>
+      <p class="f"><b>Ley de Moore</b>: el número de transistores en un chip se duplicaba cada ~2 años. Se está frenando.</p>
+      <p class="f">Desde ~2006 ya no podemos subir la frecuencia: el chip se derretiría.</p>
+      <p class="f">Los transistores miden ya <b>decenas de átomos</b>.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Y a esa escala…</h3>
+      <p>…los electrones empiezan a atravesar barreras que deberían detenerlos: el <span class="vi">efecto túnel</span>.</p>
+      <p>La física cuántica deja de ser un detalle y se convierte en <b>un problema</b>. ¿O en una oportunidad?</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada: la cuántica aparece primero como enemiga de la computación clásica (fugas, ruido). La idea de Feynman es darle la vuelta: usar esas propiedades en lugar de combatirlas.</p></aside>
+</section>
+
+<section class="slide" data-t="El tercer muro: el tiempo">
+  <div class="etiqueta" style="color:var(--rojo)">el callejón sin salida · 3</div>
+  <h2>El tiempo: lo exponencial no se compra</h2>
+  <p class="f">Un supercomputador mil veces más rápido te deja añadir… <b>tres o cuatro ciudades</b> más al viajante.</p>
+  <p class="f">Multiplicar la potencia por un factor fijo no vence a un problema que se multiplica por dos con cada dato nuevo.</p>
+  <p class="f mt grande" style="font-size:60px">Más grande, más rápido y más caro no cambia <span class="r">las reglas del juego</span>.</p>
+  <aside class="notas"><p>Recuerda la demo del viajante: con el supercomputador solo ganábamos unas pocas ciudades. Esto cierra el razonamiento: necesitamos otras reglas.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Demo: simular qubits">
+  <h2 style="margin-bottom:10px">¿Cuánta memoria hace falta para simular qubits?</h2>
+  <p class="tenue peq" style="margin-bottom:10px">La idea de Feynman, con números</p>
+  <div class="flex1" data-demo="memoriaqubits"></div>
+  <aside class="notas"><p>Cada qubit que añades <b>duplica</b> la memoria. 30 qubits caben en un portátil (17 GB). ~37 qubits, en un gran servidor de 2 TB. Alrededor de 50, ni el mayor supercomputador puede guardar el estado completo. Hay trucos (redes de tensores) que van más allá para ciertos circuitos, pero no en general. Pregunta: ¿y si el propio sistema físico fuera el ordenador?</p></aside>
+</section>
+
+<section class="slide centro" data-t="Hace falta otro paradigma">
+  <p class="grande">Si la naturaleza calcula con <span class="r">amplitudes</span>, quizá podamos pedirle que calcule por nosotros.</p>
+  <p class="f tenue mt" style="font-size:36px">Un nuevo paradigma: usar <b>otras propiedades de la física</b>.</p>
+  <aside class="notas"><p>Transición al bloque 8. Pequeña pausa dramática.</p></aside>
+</section>
+
+<!-- ===================== 8 · COMPUTACIÓN CUÁNTICA ===================== -->
+<section class="slide bloque" data-bloque="8 · Computación cuántica" data-inicio="230" data-acento="violeta">
+  <div class="img-bloque" style="background-image:url(img/generadas/08_portada.jpg), url(img/libros/cristal.jpg)"></div>
+  <div class="hora">3:50</div>
+  <div class="num">8</div>
+  <h1>Computación cuántica</h1>
+  <p class="lema">Calcular con amplitudes: qué es un qubit, qué puede hacer y qué no</p>
+  <aside class="notas"><p>Muchos llegan con ideas de divulgación («está en 0 y 1 a la vez», «prueba todas las soluciones»). El objetivo es sustituirlas por una sola idea correcta: <b>interferencia de amplitudes</b>. Todas las pinceladas violetas confluyen aquí.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Bit y qubit">
+  <h2>Del bit al qubit</h2>
+  <div class="cols">
+    <div class="tarjeta c">
+      <h3>Bit</h3>
+      <p class="mono" style="font-size:60px">0 <span class="tenue">o</span> 1</p>
+      <p>Una moneda sobre la mesa: cara o cruz. Siempre sabes cuál.</p>
+    </div>
+    <div class="tarjeta vi f">
+      <h3>Qubit</h3>
+      <p class="mono" style="font-size:46px">α|0⟩ + β|1⟩</p>
+      <p>Dos <b>amplitudes</b>, α y β. Al medirlo obtienes <b>0</b> con probabilidad |α|² y <b>1</b> con probabilidad |β|².</p>
+    </div>
+  </div>
+  <p class="f mt">Las amplitudes no son probabilidades: pueden ser <span class="vi">negativas</span> (y complejas). Ahí está todo.</p>
+  <aside class="notas"><p>Evita «está en 0 y en 1 a la vez»: no es falso del todo, pero lleva a pensar en paralelismo mágico. Mejor: «tiene dos amplitudes, y las amplitudes pueden cancelarse».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: esfera de Bloch">
+  <h2 style="margin-bottom:20px">Un qubit, en una esfera</h2>
+  <div class="flex1" data-demo="bloch"></div>
+  <aside class="notas">
+    <p>1) Estado |0⟩ (polo norte). Aplica <b>H</b>: va al ecuador, 50/50. «Preparar y medir ×100»: ~50/50.</p>
+    <p>2) Aplica <b>Z</b>: gira en el ecuador. Las probabilidades no cambian… pero el estado sí (fase). Aplica <b>H</b> otra vez: ahora va a |1⟩, no a |0⟩. ¡La fase invisible importaba!</p>
+    <p>3) «Medir una vez»: colapsa a un polo. La superposición se pierde.</p>
+  </aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Tres reglas del qubit">
+  <h2>Tres reglas que acabamos de ver</h2>
+  <div class="cols3">
+    <div class="tarjeta vi f"><span class="icono">🎛</span><h3>Las puertas giran</h3><p>Se calcula girando el estado de forma reversible y precisa.</p></div>
+    <div class="tarjeta m f"><span class="icono">🎲</span><h3>Medir es azar</h3><p>Solo obtienes 0 o 1. La superposición se ve en la <b>estadística</b> de muchas repeticiones.</p></div>
+    <div class="tarjeta a f"><span class="icono">💥</span><h3>Medir destruye</h3><p>Al mirar, el estado colapsa. No puedes «echar un vistazo» sin estropearlo.</p></div>
+  </div>
+  <aside class="notas"><p>De aquí sale la principal dificultad de la algoritmia cuántica: tienes un estado riquísimo, pero al leerlo obtienes muy poco.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: moneda frente a qubit">
+  <h2 style="margin-bottom:20px">Interferencia: la moneda y el qubit</h2>
+  <div class="flex1" data-demo="interferencia"></div>
+  <aside class="notas">
+    <p>Modo moneda: lanzas dos veces. Paso a paso: ½, ½ → ¼ ×4 → 50 % y 50 %. Aleatoriedad al cuadrado sigue siendo aleatoriedad.</p>
+    <p>Modo qubit (dos H seguidas): las amplitudes del camino hacia «1» son +½ y −½: <b>se cancelan</b>. Resultado: 100 % «0». Dos operaciones «aleatorias» dan algo determinista. Ninguna moneda puede hacer eso.</p>
+  </aside>
+</section>
+
+<section class="slide centro" data-acento="violeta" data-t="Qué es computar cuánticamente">
+  <p class="grande">Un algoritmo cuántico no prueba todas las soluciones a la vez.<br>Organiza la <span class="r">interferencia</span> para que las respuestas incorrectas <span class="r">se cancelen</span> y la correcta <span class="r">se refuerce</span>.</p>
+  <aside class="notas"><p>La frase más importante del bloque. Si se llevan solo esto, la sesión ha valido la pena. Es la idea que defiende, por ejemplo, Scott Aaronson frente a la divulgación del «paralelismo cuántico».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Entrelazamiento">
+  <h2 style="margin-bottom:10px">Entrelazamiento: dos qubits, un solo estado</h2>
+  <p class="tenue peq" style="margin-bottom:16px">H en q0 y luego CNOT: el estado de Bell</p>
+  <div class="flex1" data-demo="circuito" data-preset="bell"></div>
+  <aside class="notas"><p>Pulsa «medir ×1000»: solo salen 00 y 11, mitad y mitad. Nunca 01 ni 10. Cada qubit por separado es una moneda perfecta, pero siempre coinciden. No se puede describir cada qubit por su cuenta: el estado es del par. Prueba también: vaciar → H q0, H q0 (interferencia otra vez).</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Bell y el Nobel 2022">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">«acción fantasmal a distancia»</div>
+      <h2>¿Simplemente estaban de acuerdo desde el principio?</h2>
+      <p class="f">Einstein pensaba que sí: «variables ocultas».</p>
+      <p class="f">John Bell (1964) demostró que eso dejaría una huella medible… y los experimentos dicen que <span class="vi">no</span>: las correlaciones cuánticas son más fuertes que cualquier acuerdo previo.</p>
+      <p class="f tenue">Nobel de Física 2022: Aspect, Clauser y Zeilinger.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>Importante</h3><p>El entrelazamiento <b>no</b> permite enviar mensajes más rápido que la luz. Lo que permite es <em>correlaciones</em> que ningún sistema clásico puede reproducir.</p><p>Y esas correlaciones son difíciles de <b>aprender</b> para un modelo clásico (bloque 10).</p></div>
+  </div>
+  <aside class="notas"><p>Señala la última frase: es la conexión con QML.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Muchos qubits">
+  <h2>n qubits: un océano y una cucharilla</h2>
+  <div class="cols">
+    <div class="tarjeta vi"><h3>El océano</h3><p>El estado de <b>n</b> qubits tiene <b>2ⁿ</b> amplitudes. Con 300 qubits, más que átomos en el universo.</p></div>
+    <div class="tarjeta a f"><h3>La cucharilla</h3><p>Al medir obtienes solo <b>n</b> bits. Una muestra. Si quieres saber más, repite todo desde el principio.</p></div>
+  </div>
+  <p class="f mt">El arte de la algoritmia cuántica: conseguir que la cucharilla saque <em>justo</em> lo que te interesa.</p>
+  <aside class="notas"><p>2³⁰⁰ ≈ 2·10⁹⁰ &gt; 10⁸⁰. Teorema de Holevo: n qubits no pueden transmitir más de n bits clásicos de información. Por eso no sirve «cargar todos los datos y leer la respuesta».</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Lo que sí puede hacer">
+  <h2>Lo que sí puede hacer (que sepamos)</h2>
+  <table class="t">
+    <tr><th>problema</th><th>ventaja</th><th>idea</th></tr>
+    <tr class="f"><td><b>Simular la naturaleza</b>: moléculas, materiales, física</td><td class="vi">exponencial (en muchos casos)</td><td>la idea original de Feynman</td></tr>
+    <tr class="f"><td><b>Factorizar</b> (Shor)</td><td class="vi">exponencial</td><td>encontrar periodos por interferencia</td></tr>
+    <tr class="f"><td><b>Buscar</b> sin estructura (Grover)</td><td class="a">cuadrática: √N en vez de N</td><td>amplificar la amplitud buscada</td></tr>
+    <tr class="f"><td><b>Muestrear</b> ciertas distribuciones</td><td class="vi">probablemente exponencial</td><td>la propia medición es la muestra</td></tr>
+  </table>
+  <aside class="notas"><p>Las ventajas exponenciales requieren <b>estructura</b> en el problema. Grover es universal pero modesta. Veámoslo.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Demo: Grover">
+  <h2 style="margin-bottom:10px">Grover: una aguja entre 16 <span class="sub" style="display:inline;margin-left:16px">clic en una barra para esconder la aguja</span></h2>
+  <div class="flex1" data-demo="grover"></div>
+  <aside class="notas"><p>Alterna 1 (oráculo: invierte el signo del buscado, invisible para las probabilidades) y 2 (difusión: refleja todo respecto a la media; el negativo sale disparado). Tras 3 iteraciones: ~96 %. Si sigues, ¡baja! Es una rotación, no una acumulación. Clásicamente: 8 intentos de media; cuántico: 3. Con un millón de elementos: 500.000 frente a ~800.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Lo que no puede hacer">
+  <h2>Lo que <em>no</em> puede hacer</h2>
+  <ul style="max-width:1500px">
+    <li class="f">Resolver eficientemente los problemas NP-completos (según todo lo que sabemos)</li>
+    <li class="f">Ser más rápido en todo: una hoja de cálculo, un vídeo o un LLM irían <b>peor</b></li>
+    <li class="f">Tragarse grandes volúmenes de datos: cargarlos ya cuesta tanto como procesarlos clásicamente</li>
+    <li class="f">Funcionar sin un ordenador clásico al lado que lo controle, lo calibre y corrija sus errores</li>
+  </ul>
+  <aside class="notas"><p>El último punto es clave para el bloque 10: el ordenador cuántico es un <b>acelerador</b>, como una GPU, no un sustituto.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Mitos y realidades">
+  <h2>Mitos frente a realidades</h2>
+  <table class="t">
+    <tr><th>mito</th><th>realidad</th></tr>
+    <tr class="f"><td>«Prueba todas las soluciones a la vez»</td><td>Organiza interferencias; al final solo lees una muestra</td></tr>
+    <tr class="f"><td>«Sustituirá a los ordenadores normales»</td><td>Será un acelerador para tareas concretas</td></tr>
+    <tr class="f"><td>«Ya rompe la criptografía»</td><td>Hacen falta millones de qubits físicos corregidos; se migra ya a criptografía poscuántica por precaución</td></tr>
+    <tr class="f"><td>«La IA cuántica será consciente»</td><td>Ver bloque 4: no es un problema de hardware</td></tr>
+  </table>
+  <aside class="notas"><p>Sobre criptografía: el NIST publicó en 2024 los primeros estándares poscuánticos. «Cosechar ahora, descifrar después» es la razón para migrar ya.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="El hardware">
+  <h2>¿Cómo se fabrica un qubit?</h2>
+  <div class="cols3" style="gap:30px">
+    <div class="tarjeta vi f"><h3>Superconductores</h3><p>Circuitos a −273 °C, más fríos que el espacio. IBM, Google.</p></div>
+    <div class="tarjeta vi f"><h3>Iones atrapados</h3><p>Átomos cargados suspendidos con campos eléctricos y manejados con láser. Quantinuum, IonQ.</p></div>
+    <div class="tarjeta vi f"><h3>Átomos neutros</h3><p>Cientos de átomos colocados con «pinzas» de luz. QuEra, Pasqal.</p></div>
+    <div class="tarjeta vi f"><h3>Fotones</h3><p>Partículas de luz en chips ópticos. PsiQuantum, Xanadu.</p></div>
+    <div class="tarjeta vi f"><h3>Espín en silicio</h3><p>Electrones en chips casi convencionales. Intel y otros.</p></div>
+    <div class="tarjeta a f"><h3>¿Cuál ganará?</h3><p>Nadie lo sabe. Quizá ninguno solo: cada uno tiene ventajas distintas.</p></div>
+  </div>
+  <aside class="notas"><p>Los superconductores operan a ~10–15 milikelvin; el espacio profundo está a 2,7 K. Los «candelabros» dorados de las fotos son los refrigeradores de dilución. Buen momento para enseñar una foto real (ver prompts de imágenes).</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Ruido y corrección de errores">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">el gran enemigo</div>
+      <h2>El ruido</h2>
+      <p class="f">Cualquier vibración, calor o campo perdido «mide» el qubit sin querer: <span class="m">decoherencia</span>.</p>
+      <p class="f">Hoy: cientos o miles de qubits <b>ruidosos</b> (era NISQ).</p>
+      <p class="f">Solución: <span class="vi">corrección de errores</span>. Muchos qubits físicos forman un qubit lógico fiable.</p>
+      <p class="f">2024: Google (Willow) muestra que añadir qubits de corrección <b>reduce</b> el error. Las hojas de ruta apuntan a máquinas tolerantes a fallos hacia el final de la década.</p>
+    </div>
+    <div class="tarjeta c f"><h3>Fijaos</h3><p>Decodificar los errores en tiempo real (millones de veces por segundo) lo hace un <b>ordenador clásico</b>… y cada vez más, una <b>red neuronal</b> (AlphaQubit, 2024).</p><p class="tenue">Los tres círculos ya se tocan.</p></div>
+  </div>
+  <aside class="notas"><p>IBM anunció en 2025 el objetivo de un sistema tolerante a fallos (Starling, ~200 qubits lógicos) para 2029. AlphaQubit: Google DeepMind, decodificador neuronal publicado en Nature (2024). Esto adelanta el bloque 10.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Distribuciones de probabilidad">
+  <h2>Un ordenador cuántico es una máquina de muestrear</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Prepara un circuito, mide: obtienes una cadena de bits. Repite: obtienes <b>otra</b>.</p>
+      <p class="f">Lo que produce es una <span class="vi">distribución de probabilidad</span>, definida por las amplitudes.</p>
+      <p class="f">¿Os acordáis? <em>Un modelo generativo es una distribución de probabilidad. Generar es muestrear.</em></p>
+    </div>
+    <div class="terminal f" style="font-size:28px">
+      <span class="tt">5 mediciones de un circuito de 8 qubits</span>
+      01101001<br>01101001<br>11010010<br>01101001<br>10010110<br>
+      <span class="tenue">…cada una, una muestra</span>
+    </div>
+  </div>
+  <aside class="notas"><p>Esta es la pincelada del bloque 2 que vuelve. Un ordenador cuántico es, físicamente, un modelo generativo.</p></aside>
+</section>
+
+<section class="slide" data-acento="violeta" data-t="Por qué es difícil clásicamente">
+  <h2>¿Por qué es tan difícil imitarlo con un ordenador clásico?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Para calcular la probabilidad de un resultado hay que sumar las amplitudes de <b>todos los caminos</b> que llevan a él: exponencialmente muchos.</p>
+      <p class="f">Con probabilidades (todo positivo) podríamos muestrear unos cuantos caminos y estimar: Monte Carlo.</p>
+      <p class="f">Con amplitudes, positivos y negativos <span class="m">se cancelan</span>: una muestra parcial no dice nada. Es el <b>problema del signo</b>.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>La consecuencia</h3><p>Hay distribuciones que un circuito cuántico de unas decenas de qubits produce sin esfuerzo y que ningún ordenador clásico puede muestrear de forma eficiente (si se cumplen conjeturas de complejidad muy razonables).</p><p class="tenue">Es lo que mostró Sycamore en 2019.</p></div>
+  </div>
+  <aside class="notas"><p>Feynman otra vez: suma sobre caminos. El problema del signo es el mismo que atasca la simulación clásica de muchos materiales. Y aquí está la conexión con el ML: si un modelo cuántico puede representar distribuciones con estas correlaciones, puede aprender cosas que un modelo clásico de tamaño comparable no puede representar.</p></aside>
+</section>
+
+<section class="slide debate" data-acento="violeta" data-t="Verdadero o falso">
+  <div class="sello" style="background:var(--violeta)">⚡ comprobación rápida · en el chat · 2 min</div>
+  <h2>¿Verdadero o falso?</h2>
+  <ol>
+    <li class="f">Un ordenador cuántico prueba todas las soluciones a la vez</li>
+    <li class="f">Dos puertas H seguidas devuelven el qubit al estado inicial</li>
+    <li class="f">El entrelazamiento permite comunicarse más rápido que la luz</li>
+    <li class="f">Simular 60 qubits exactamente es imposible para cualquier supercomputador actual</li>
+  </ol>
+  <aside class="notas"><p>1 F · 2 V · 3 F · 4 V (sin trucos especiales, guardar 2⁶⁰ amplitudes son ~18 exabytes). Que respondan con «V/F V/F…» en el chat. Lee los resultados y corrige.</p></aside>
+</section>
+
+<!-- ===================== 9 · MODELOS DE COMPUTACIÓN ===================== -->
+<section class="slide bloque" data-bloque="9 · Tres maneras de calcular" data-inicio="255">
+  <div class="img-bloque" style="background-image:url(img/generadas/09_portada.jpg), url(img/libros/cinta.jpg)"></div>
+  <div class="hora">4:15</div>
+  <div class="num">9</div>
+  <h1>Tres maneras de calcular</h1>
+  <p class="lema">Bits, neuronas y qubits: equivalentes en lo que pueden calcular, muy distintos en lo que les cuesta</p>
+  <aside class="notas"><p>Bloque corto y conceptual. Vuelve la máquina de Turing del bloque 1.</p></aside>
+</section>
+
+<section class="slide" data-t="Tesis de Church-Turing">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">1936, otra vez</div>
+      <h2>¿Qué significa «calcular»?</h2>
+      <p class="f">Turing (con su cinta) y Church (con su cálculo lambda) llegan a la vez a la misma respuesta por caminos distintos.</p>
+      <p class="f cita" style="font-size:38px">Todo lo que puede calcularse siguiendo un procedimiento mecánico lo puede calcular una máquina de Turing.</p>
+      <p class="f tenue peq">Es una tesis, no un teorema: nadie ha encontrado un contraejemplo en noventa años.</p>
+    </div>
+    <img class="img" src="img/libros/cinta.jpg" alt="">
+  </div>
+  <aside class="notas"><p>Turing demostró también que hay problemas que <b>ninguna</b> máquina puede resolver: el problema de la parada (saber si un programa cualquiera terminará). Un límite absoluto, que vale para cualquier tipo de ordenador.</p></aside>
+</section>
+
+<section class="slide" data-t="Turing completo">
+  <h2>Ser «Turing completo»</h2>
+  <p>Un sistema es <b>Turing completo</b> si puede imitar a una máquina de Turing universal (con memoria suficiente). Algunos lo son sin querer:</p>
+  <div class="cols4 mt">
+    <div class="tarjeta c f"><h3>Tu portátil</h3><p>Obviamente.</p></div>
+    <div class="tarjeta a f"><h3>El Juego de la Vida</h3><p>Cuatro reglas sobre una cuadrícula (Conway, 1970).</p></div>
+    <div class="tarjeta m f"><h3>Minecraft</h3><p>Con circuitos de <i>redstone</i>.</p></div>
+    <div class="tarjeta v f"><h3>PowerPoint</h3><p>Solo con animaciones y clics (sí, en serio).</p></div>
+  </div>
+  <p class="f mt">Ser universal es <em>fácil</em>. Lo difícil es ser <em>eficiente</em>.</p>
+  <aside class="notas"><p>PowerPoint: Tom Wildenhain, 2017, construyó una máquina de Turing con animaciones. Momento de risa. La lección: la universalidad es barata; la eficiencia, no.</p></aside>
+</section>
+
+<section class="slide" data-t="¿Y las redes neuronales?">
+  <h2>¿Son Turing completas las redes neuronales?</h2>
+  <div class="cols">
+    <div class="tarjeta m f"><h3>Sí… en teoría</h3><p>Las redes recurrentes con precisión infinita lo son (Siegelmann y Sontag, 1995). Los transformers que pueden escribir pasos intermedios, también, bajo ciertos supuestos.</p></div>
+    <div class="tarjeta a f"><h3>En la práctica…</h3><p>Una red concreta, con pesos fijos y precisión finita, es una función finita: un aproximador universal, no una máquina universal.</p><p>Por eso, cuando un LLM ejecuta código <b>de verdad</b>, se lo pasa a un intérprete clásico.</p></div>
+  </div>
+  <aside class="notas"><p>El matiz importa: las neuronas son extraordinarias para aproximar funciones a partir de ejemplos, pero no son la forma natural de ejecutar procedimientos exactos (bloque 5: cálculo ≠ deducción).</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="¿Y los ordenadores cuánticos?">
+  <h2>¿Y los ordenadores cuánticos?</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Un ordenador cuántico es Turing completo (puede hacer todo lo clásico).</p>
+      <p class="f">Pero un ordenador clásico también puede <b>simular</b> uno cuántico: basta guardar las 2ⁿ amplitudes.</p>
+      <p class="f">Conclusión: calculan <span class="vi">exactamente las mismas cosas</span>. Ni una más.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>La diferencia</h3><p>Simularlo cuesta un tiempo y una memoria <b>exponenciales</b>. Lo que es computable es igual; lo que es <em>factible</em>, no.</p></div>
+  </div>
+  <aside class="notas"><p>Deutsch (1985) lo formuló así. La cuántica no viola la tesis de Church-Turing; pone en cuestión su versión «extendida» (que todo modelo físico razonable se simula eficientemente con una máquina de Turing probabilista).</p></aside>
+</section>
+
+<section class="slide centro" data-t="Equivalentes pero no iguales">
+  <p class="grande">Los tres modelos calculan <span class="r">lo mismo</span>.<br>Lo que cambia es <span class="r">cuánto les cuesta</span>.</p>
+  <aside class="notas"><p>Computabilidad (qué) frente a complejidad (cuánto). La frase central del bloque.</p></aside>
+</section>
+
+<section class="slide" data-t="La analogía del viaje">
+  <h2>Andando, en bicicleta o en avión</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><span class="icono">🚶</span><h3>Andando</h3><p>Puedes llegar a cualquier ciudad del continente. En teoría.</p></div>
+    <div class="tarjeta m f"><span class="icono">🚲</span><h3>En bici</h3><p>A las mismas ciudades. Mucho más rápido en distancias medias.</p></div>
+    <div class="tarjeta vi f"><span class="icono">✈</span><h3>En avión</h3><p>A las mismas ciudades. Imbatible para ir lejos; absurdo para ir a la panadería.</p></div>
+  </div>
+  <p class="f mt">Los destinos alcanzables son los mismos. Pero algunos <b>solo son alcanzables en la práctica</b> con un medio concreto.</p>
+  <aside class="notas"><p>Y nadie va al aeropuerto andando: se combinan. Esto anticipa el quantum-centric supercomputing.</p></aside>
+</section>
+
+<section class="slide" data-t="Comparativa">
+  <h2 style="margin-bottom:24px">Bits, neuronas y qubits, cara a cara</h2>
+  <table class="t" style="font-size:25px">
+    <tr><th></th><th class="c">bits</th><th class="m">neuronas</th><th class="vi">qubits</th></tr>
+    <tr class="f"><td><b>unidad</b></td><td>0 o 1</td><td>un número real (peso)</td><td>dos amplitudes</td></tr>
+    <tr class="f"><td><b>se programa</b></td><td>escribiendo reglas</td><td>con ejemplos</td><td>diseñando interferencias</td></tr>
+    <tr class="f"><td><b>brilla en</b></td><td>lógica exacta, control, contabilidad</td><td>patrones, percepción, lenguaje</td><td>simular la naturaleza, muestrear, problemas con estructura</td></tr>
+    <tr class="f"><td><b>sufre con</b></td><td>problemas exponenciales, percepción</td><td>exactitud, pocos datos, fuera de distribución</td><td>ruido, cargar datos, lo cotidiano</td></tr>
+    <tr class="f"><td><b>se equivoca</b></td><td>casi nunca</td><td>con seguridad</td><td>constantemente (sin corrección)</td></tr>
+  </table>
+  <aside class="notas"><p>Tabla para fotografiar. Señala que las columnas son complementarias: donde uno sufre, otro brilla.</p></aside>
+</section>
+
+<section class="slide" data-t="Sesgo inductivo">
+  <h2>Cada máquina tiene sus preferencias</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Con datos finitos, muchas funciones explican igual de bien los ejemplos. Cada tipo de modelo <b>prefiere</b> unas sobre otras: su <span class="a">sesgo inductivo</span>.</p>
+      <p class="f">Las redes neuronales prefieren funciones suaves. Las de convolución, patrones que se repiten en el espacio. Los transformers, relaciones entre posiciones.</p>
+      <p class="f">Los modelos cuánticos prefieren distribuciones con <span class="vi">estructura de interferencia y entrelazamiento</span>.</p>
+    </div>
+    <div class="tarjeta a f"><h3>Por eso</h3><p>Con los mismos datos, modelos distintos <b>generalizan distinto</b>. No es un defecto: es la clave de la diversidad (bloque 10).</p></div>
+  </div>
+  <aside class="notas"><p>Teorema del «no hay almuerzo gratis» (Wolpert y Macready, 1997): ningún algoritmo de aprendizaje es mejor que otro promediando sobre todos los problemas posibles. Ser bueno en algo es ser peor en otra cosa.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: ¿importa la máquina?">
+  <div class="sello">💬 debate · 8 min</div>
+  <p class="pregunta">Si la verdad es única, un modelo perfectamente entrenado debería llegar a ella. Entonces, <span class="m">¿importa la máquina?</span></p>
+  <div class="pistas"><span>¿qué es «perfectamente entrenado»?</span><span>¿con qué datos?</span><span>¿en cuánto tiempo?</span><span>¿y si no hay datos?</span></div>
+  <div class="cols" style="margin-top:36px;align-items:center"><div class="crono" data-min="8"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas">
+    <p>Deja que se posicionen. Argumentos que suelen salir: «sí, al final todos convergen» / «no, depende de los datos y del coste».</p>
+    <p>Síntesis que preparas: en el <b>límite</b> (datos infinitos, tiempo infinito) todos los modelos universales convergen a la misma función: da igual la máquina. Pero nunca estamos en el límite. Con datos finitos importa el sesgo inductivo; con tiempo finito importa la complejidad. En el mundo real, la máquina importa muchísimo. Puente al bloque 10.</p>
+  </aside>
+</section>
+
+<!-- ===================== 10 · CONVERGENCIA ===================== -->
+<section class="slide bloque" data-bloque="10 · Bits, neuronas y qubits juntos" data-inicio="270" data-acento="violeta">
+  <div class="img-bloque" style="background-image:url(img/generadas/10_portada.jpg), url(img/libros/puerta.jpg)"></div>
+  <div class="hora">4:30</div>
+  <div class="num">10</div>
+  <h1>Bits, neuronas y qubits juntos</h1>
+  <p class="lema">Las dos historias paralelas por fin se encuentran</p>
+  <aside class="notas"><p>Aquí se recogen todas las pinceladas violetas. Si vas justo de tiempo, prioriza: máquina de Born, pocos datos, ensembles, LLMs que buscan algoritmos, QCSC y el encargo final.</p></aside>
+</section>
+
+<section class="slide" data-t="Las pinceladas, juntas">
+  <h2>¿Os acordáis de las pinceladas?</h2>
+  <div class="cols3" style="gap:26px">
+    <div class="tarjeta vi f"><p class="peq"><b>Feynman, 1981</b>: para simular la naturaleza, hazlo cuántico</p></div>
+    <div class="tarjeta vi f"><p class="peq"><b>Bloque 2</b>: un modelo generativo es una distribución de probabilidad</p></div>
+    <div class="tarjeta vi f"><p class="peq"><b>Bloque 3</b>: espacios enormes; amplitudes que se cancelan</p></div>
+    <div class="tarjeta vi f"><p class="peq"><b>Bloque 6</b>: BQP, una región nueva en el mapa de la dificultad</p></div>
+    <div class="tarjeta vi f"><p class="peq"><b>Bloque 7</b>: a 50 qubits, el supercomputador se rinde</p></div>
+    <div class="tarjeta vi f"><p class="peq"><b>Bloque 8</b>: un ordenador cuántico es una máquina de muestrear</p></div>
+  </div>
+  <p class="f mt">Juntadlas y sale una pregunta: <em>¿puede un ordenador cuántico aprender?</em></p>
+  <aside class="notas"><p>Pide que alguien en voz alta conecte dos de ellas antes de revelar la pregunta.</p></aside>
+</section>
+
+<section class="slide" data-t="QML: cuatro combinaciones">
+  <div class="etiqueta">quantum machine learning</div>
+  <h2>Cuatro maneras de mezclar</h2>
+  <table class="t" style="font-size:28px">
+    <tr><th></th><th>algoritmo clásico</th><th>algoritmo cuántico</th></tr>
+    <tr class="f"><td><b>datos clásicos</b></td><td>el ML de siempre</td><td class="vi">modelos cuánticos que aprenden de datos normales (imágenes, pacientes…)</td></tr>
+    <tr class="f"><td><b>datos cuánticos</b></td><td class="m">IA que calibra, controla y corrige ordenadores cuánticos</td><td class="vi">aprender directamente de experimentos cuánticos, sin medirlos antes</td></tr>
+  </table>
+  <p class="f mt">La casilla de abajo a la izquierda ya funciona hoy en los laboratorios. Las de la derecha son la frontera de la investigación.</p>
+  <aside class="notas"><p>Clasificación habitual (Schuld, Petruccione y otros). Los datos cuánticos son el terreno donde se han demostrado ventajas exponenciales más claras (p. ej., Huang et al., Science 2022: aprender de experimentos cuánticos con memoria cuántica requiere exponencialmente menos repeticiones).</p></aside>
+</section>
+
+<section class="slide" data-t="Circuitos con perillas">
+  <h2>Un modelo cuántico usa… los mismos ladrillos</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 860 520" style="width:100%">
+      <defs><marker id="fq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8eef4"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <g stroke="#8fa1b3" stroke-width="2"><line x1="40" y1="80" x2="500" y2="80"/><line x1="40" y1="160" x2="500" y2="160"/><line x1="40" y1="240" x2="500" y2="240"/></g>
+        <g fill="#0c131b" stroke="#a98bff" stroke-width="3">
+          <rect x="80" y="55" width="90" height="50" rx="8"/><rect x="80" y="135" width="90" height="50" rx="8"/><rect x="80" y="215" width="90" height="50" rx="8"/>
+          <rect x="330" y="55" width="90" height="50" rx="8"/><rect x="330" y="135" width="90" height="50" rx="8"/><rect x="330" y="215" width="90" height="50" rx="8"/>
+        </g>
+        <g fill="#a98bff" font-size="22"><text x="125" y="88">θ₁</text><text x="125" y="168">θ₂</text><text x="125" y="248">θ₃</text><text x="375" y="88">θ₄</text><text x="375" y="168">θ₅</text><text x="375" y="248">θ₆</text></g>
+        <g stroke="#ff3d9a" stroke-width="3"><line x1="230" y1="80" x2="230" y2="160"/><line x1="280" y1="160" x2="280" y2="240"/></g>
+        <g fill="#ff3d9a"><circle cx="230" cy="80" r="8"/><circle cx="280" cy="160" r="8"/></g>
+        <g fill="none" stroke="#ff3d9a" stroke-width="3"><circle cx="230" cy="160" r="16"/><circle cx="280" cy="240" r="16"/></g>
+        <rect x="520" y="50" width="120" height="220" rx="12" fill="#0c131b" stroke="#ffb020" stroke-width="3"/><text x="580" y="168" fill="#ffb020" font-size="26">medir</text>
+        <rect x="600" y="380" width="230" height="80" rx="12" fill="#0c131b" stroke="#7cf06a" stroke-width="3"/><text x="715" y="428" fill="#7cf06a" font-size="24">error (pérdida)</text>
+        <rect x="140" y="380" width="300" height="80" rx="12" fill="#0c131b" stroke="#2fe0d0" stroke-width="3"/><text x="290" y="418" fill="#2fe0d0" font-size="22">ordenador clásico</text><text x="290" y="446" fill="#2fe0d0" font-size="18">descenso por gradiente</text>
+        <path d="M640 270 Q715 320 715 376" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fq)"/>
+        <path d="M598 420 L444 420" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fq)"/>
+        <path d="M200 378 Q150 330 140 272" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fq)"/>
+        <text x="110" y="330" fill="#8fa1b3" font-size="18">nuevos θ</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">Las puertas tienen <span class="vi">ángulos ajustables</span>: perillas (ladrillo 2).</p>
+      <p class="f">Medimos y calculamos un <span class="v">error</span> (ladrillo 3).</p>
+      <p class="f">Un ordenador clásico ajusta los ángulos por <span class="c">descenso por gradiente</span> (ladrillo 4).</p>
+      <p class="f tenue">Es un modelo híbrido: el qubit calcula, el bit decide. Se llaman <b>circuitos variacionales</b>.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Señala que no hay que aprender nada nuevo: todo el bloque 2 se reutiliza. Esta es la ventaja pedagógica de haber construido los ladrillos.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: máquina de Born">
+  <h2 style="margin-bottom:10px">Máquina de Born: un circuito que aprende</h2>
+  <p class="tenue peq" style="margin-bottom:16px">3 qubits simulados, 9 ángulos. Aprende a imitar la distribución de los datos.</p>
+  <div class="flex1" data-demo="born"></div>
+  <aside class="notas">
+    <p>«Dos picos» → entrenar: las barras violetas se ajustan a las ámbar. «Correlación par» (solo salen cadenas con un número par de unos): es una correlación de paridad, del tipo que el entrelazamiento expresa con naturalidad. «Ángulos al azar» y reentrena.</p>
+    <p>Se llama así por la regla de Born (probabilidad = amplitud²). Con 3 qubits lo simulamos aquí; con 60, ningún ordenador clásico podría y la muestra saldría directamente del chip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Correlaciones difíciles">
+  <h2>¿Dónde podría ganar un modelo cuántico?</h2>
+  <div class="cols">
+    <div class="tarjeta vi f"><h3>Correlaciones complejas</h3><p>Hay distribuciones con correlaciones que un circuito cuántico expresa con pocos qubits y que un modelo clásico de tamaño comparable no puede representar ni muestrear eficientemente.</p><p class="tenue peq">Se han demostrado separaciones de este tipo para distribuciones concretas.</p></div>
+    <div class="tarjeta a f"><h3>Pero ojo</h3><p>Que un modelo <b>pueda representar</b> algo no garantiza que se pueda <b>entrenar</b> bien: hay paisajes de pérdida casi planos («mesetas estériles») donde la bola no sabe hacia dónde rodar.</p></div>
+  </div>
+  <aside class="notas"><p>Honestidad científica: la ventaja de QML con datos clásicos en problemas reales <b>no está demostrada</b> todavía. Hay separaciones teóricas (p. ej., Sweke et al. 2021; Gao, Zhang y Duan 2018) y problemas abiertos (mesetas estériles, McClean et al. 2018; y la «decuantización» de algunos algoritmos, Tang 2019). Recuerda la bola del bloque 2.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="Pocos datos: enfermedades raras">
+  <div class="fondo" style="background-image:url(img/libros/img_12_03_aprendizaje.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">donde no hay más datos</div>
+    <h2>Enfermedades raras</h2>
+    <p>Más de <b>6.000</b> enfermedades raras. Unos <b>300 millones</b> de personas en el mundo.</p>
+    <p class="f">De muchas hay solo <span class="m">decenas de pacientes</span> documentados. No se puede «recoger más datos».</p>
+    <p class="f">El deep learning clásico vive de la abundancia. Aquí <em>no la hay</em>.</p>
+    <p class="f">Resultados teóricos sugieren que ciertos modelos cuánticos, con pocos parámetros y una buena estructura, <span class="vi">generalizan a partir de pocos ejemplos</span>.</p>
+  </div>
+  <aside class="notas"><p>En la UE una enfermedad es rara si afecta a menos de 5 de cada 10.000 personas. Caro et al. (Nature Communications, 2022): «Generalization in quantum machine learning from few training data». Es una línea de investigación prometedora, no un producto. Conecta con el bloque 4: un niño aprende con pocos ejemplos; los LLM, no.</p></aside>
+</section>
+
+<section class="slide centro" data-t="No va de datasets a medida">
+  <p class="grande">Esto no va de fabricar datasets a medida de las máquinas.<br>Va de <span class="r">elegir la máquina</span> a medida del problema.</p>
+  <p class="f tenue mt" style="font-size:34px">El paciente con una enfermedad rara no va a generar mil millones de ejemplos para que nuestro modelo favorito funcione.</p>
+  <aside class="notas"><p>Doble crítica: (1) a los benchmarks de QML diseñados para que gane lo cuántico; (2) a la tentación del ML clásico de redefinir problemas para que haya muchos datos. El problema manda.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: ensembles y diversidad">
+  <h2 style="margin-bottom:10px">La sabiduría de los modelos diversos</h2>
+  <p class="tenue peq" style="margin-bottom:16px">Varios modelos votan. ¿Cuánto mejora el acierto?</p>
+  <div class="flex1" data-demo="ensemble"></div>
+  <aside class="notas"><p>Acierto individual 65 %. Modelos independientes (verde): con 21 votando, más del 90 %. Modelos idénticos (rojo): siempre 65 %, da igual cuántos. Sube la correlación: la mejora se desvanece. La clave no es tener el mejor modelo, sino modelos que <b>se equivoquen en cosas distintas</b>. Y modelos con sesgos inductivos distintos (clásicos, neuronales, cuánticos) se equivocan en cosas distintas.</p></aside>
+</section>
+
+<section class="slide" data-t="Equivalencia y complementariedad">
+  <h2>Equivalentes en el límite, complementarios en la práctica</h2>
+  <div class="cols">
+    <div class="tarjeta c f"><h3>En el límite</h3><p>Si la verdad es única, cualquier modelo universal, perfectamente entrenado con datos infinitos, se acercaría a ella. Clásico, cuántico o del tipo que sea.</p></div>
+    <div class="tarjeta m f"><h3>En la práctica</h3><p>Nunca estamos en el límite. Con datos, tiempo y energía finitos, cada modelo ve una parte distinta del paisaje.</p></div>
+  </div>
+  <p class="f mt grande" style="font-size:56px">Lo bueno será <span class="r">la combinación</span>: ensembles, diversidad, cada técnica donde rinde.</p>
+  <aside class="notas"><p>Respuesta al debate del bloque 9. Recupera la frase del bloque 2: entrenar no es descubrir la verdad, es bajar hasta donde se pueda en un paisaje que no vemos.</p></aside>
+</section>
+
+<section class="slide" data-t="La IA al mando de los qubits">
+  <h2>La IA al mando de los qubits</h2>
+  <div class="cols4" style="gap:24px">
+    <div class="tarjeta m f"><h3>Calibrar</h3><p>Ajustar a diario cientos de parámetros de cada qubit. Refuerzo y optimización.</p></div>
+    <div class="tarjeta m f"><h3>Corregir</h3><p>Redes neuronales que decodifican errores en tiempo real (AlphaQubit, 2024).</p></div>
+    <div class="tarjeta m f"><h3>Compilar</h3><p>Traducir un algoritmo a pulsos con el menor número de puertas.</p></div>
+    <div class="tarjeta m f"><h3>Diseñar</h3><p>Algoritmos que proponen experimentos cuánticos que ningún humano había imaginado.</p></div>
+  </div>
+  <p class="f mt">Cálculos cuánticos <b>controlados por IA</b>: la neurona como sistema nervioso del qubit.</p>
+  <aside class="notas"><p>Diseñar: el programa MELVIN (Krenn et al., 2016) encontró configuraciones de óptica cuántica para generar estados entrelazados nuevos. IBM usa refuerzo en su transpilador. Esta es la casilla «datos cuánticos + algoritmo clásico» de la tabla.</p></aside>
+</section>
+
+<section class="slide" data-t="LLMs que buscan algoritmos cuánticos">
+  <h2>LLMs que buscan algoritmos cuánticos</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 820 560" style="width:100%">
+      <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8eef4"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <rect x="270" y="20" width="280" height="110" rx="16" fill="#0c131b" stroke="#ff3d9a" stroke-width="4"/><text x="410" y="68" fill="#ff3d9a" font-size="30">LLM</text><text x="410" y="102" fill="#8fa1b3" font-size="18">propone circuitos e ideas</text>
+        <rect x="540" y="380" width="260" height="110" rx="16" fill="#0c131b" stroke="#2fe0d0" stroke-width="4"/><text x="670" y="428" fill="#2fe0d0" font-size="30">HPC</text><text x="670" y="462" fill="#8fa1b3" font-size="18">simula y verifica</text>
+        <rect x="20" y="380" width="260" height="110" rx="16" fill="#0c131b" stroke="#a98bff" stroke-width="4"/><text x="150" y="428" fill="#a98bff" font-size="30">QPU</text><text x="150" y="462" fill="#8fa1b3" font-size="18">ejecuta a escala</text>
+        <path d="M552 110 Q680 200 670 374" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fl2)"/>
+        <path d="M536 440 L286 440" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fl2)"/>
+        <path d="M150 374 Q140 200 266 100" stroke="#e8eef4" stroke-width="3" fill="none" marker-end="url(#fl2)"/>
+        <text x="700" y="240" fill="#8fa1b3" font-size="18">instancias pequeñas</text>
+        <text x="410" y="425" fill="#8fa1b3" font-size="18">lo que funciona</text>
+        <text x="110" y="240" fill="#8fa1b3" font-size="18">resultados</text>
+      </g>
+    </svg>
+    <div>
+      <p class="f">Diseñar algoritmos cuánticos es dificilísimo: la intuición humana es clásica.</p>
+      <p class="f">Un LLM puede proponer miles de candidatos… pero <b>no puede saber</b> si funcionan solo «pensando».</p>
+      <p class="f">Hay que darle la posibilidad de <span class="c">hacer los cálculos</span> de manera efectiva: simuladores, supercomputadores y qubits reales.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Es la lección del bloque 5 (neuronas que proponen, bits que verifican) aplicada a la cuántica. Precedente: AlphaEvolve (Google DeepMind, 2025) combinó LLMs con evaluadores automáticos y encontró algoritmos nuevos, entre ellos una multiplicación de matrices 4×4 complejas con 48 multiplicaciones. Lo mismo se está explorando para circuitos cuánticos.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: tres círculos">
+  <h2 style="margin-bottom:10px">Bits, neuronas y qubits</h2>
+  <div class="flex1" data-demo="venn"></div>
+  <aside class="notas"><p>Haz clic en cada región, de fuera hacia dentro. Termina en el centro. Es la imagen que deben llevarse de la sesión.</p></aside>
+</section>
+
+<section class="slide" data-t="Quantum-centric supercomputing">
+  <div class="etiqueta">quantum-centric supercomputing</div>
+  <h2>Cada carga, allí donde es más eficiente</h2>
+  <div class="cols">
+    <div>
+      <p class="f">Los ordenadores cuánticos se instalan <b>dentro</b> de los centros de supercomputación, como un acelerador más junto a CPU y GPU.</p>
+      <p class="f">Un programa se descompone: la parte de control, a la <span class="c">CPU</span>; la de álgebra y redes, a la <span class="m">GPU</span>; la parte cuántica, a la <span class="vi">QPU</span>.</p>
+    </div>
+    <div class="tarjeta vi f"><h3>Ejemplo real: química</h3><p>El QPU genera muestras de las configuraciones electrónicas relevantes de una molécula; el supercomputador resuelve el problema reducido que es imposible de plantear entero.</p><p class="tenue peq">IBM y RIKEN, con el superordenador Fugaku (2025).</p></div>
+  </div>
+  <aside class="notas"><p>Diagonalización cuántica basada en muestras (SQD). Otros centros con QPU integrados: BSC (Barcelona), Jülich, LRZ… La idea: el cuántico no sustituye al supercomputador, lo extiende.</p></aside>
+</section>
+
+<section class="slide" data-t="Demo: enrutado de cargas">
+  <h2 style="margin-bottom:20px">Enrutar el trabajo</h2>
+  <div class="flex1" data-demo="qcsc"></div>
+  <aside class="notas"><p>Empieza con «todo en CPU»: el tiempo se dispara por las tareas de simulación cuántica. «CPU + GPU»: mejora mucho, pero la simulación cuántica sigue siendo cara. «Enrutado»: cada tarea a su máquina. Costes ilustrativos: la idea es cualitativa.</p></aside>
+</section>
+
+<section class="slide actividad" data-t="Encargo final: tu problema en el Venn">
+  <div class="sello">🎯 encargo final · individual · 6 min</div>
+  <p class="pregunta" style="font-size:56px">Elige un problema de tu campo. ¿En qué región de los tres círculos lo colocarías? ¿Por qué?</p>
+  <div class="pistas"><span>¿hay muchos datos o pocos?</span><span>¿necesita exactitud o patrones?</span><span>¿es naturaleza cuántica?</span><span>¿crece exponencialmente?</span></div>
+  <div class="cols" style="margin-top:36px;align-items:center"><div class="crono" data-min="6"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas"><p>3 minutos para pensar, luego ronda con todos (30 s cada uno). Vuelve a la diapositiva del Venn si quieres señalar la región de cada respuesta. Recuerda los problemas que dieron en el debate del bloque 6: este encargo los cierra.</p></aside>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+<section class="slide fondo-img" data-bloque="Cierre" data-inicio="295" data-t="Vuelta a ELIZA">
+  <div class="fondo" style="background-image:url(img/libros/eliza.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">volvamos al principio</div>
+    <h2>1966 · 2026</h2>
+    <p>Una máquina sencillísima nos engañó porque <b>queríamos ser escuchados</b>.</p>
+    <p class="f">Sesenta años después, las máquinas son extraordinarias. Y el reto sigue siendo nuestro:</p>
+    <p class="f" style="font-size:44px"><span class="c">entender</span> qué hacen, <span class="m">reconocer</span> lo que no son y <span class="vi">decidir</span> para qué las queremos.</p>
+  </div>
+  <aside class="notas"><p>Cierre del arco narrativo. Despacio.</p></aside>
+</section>
+
+<section class="slide" data-t="Cinco ideas para llevarse">
+  <h2>Cinco ideas para llevarse</h2>
+  <ol>
+    <li class="f">Un transformer está hecho de <b>ladrillos sencillos</b>: vectores, perillas, gradientes, atención</li>
+    <li class="f">Simular razonar no es razonar; calcular no es <b>deducir</b></li>
+    <li class="f">Entender un problema no es poder <b>resolverlo a escala</b></li>
+    <li class="f">Un ordenador cuántico no prueba todo a la vez: <b>orquesta interferencias</b></li>
+    <li class="f">El futuro no es elegir máquina: es <b>combinarlas</b> y llevar cada carga adonde rinde</li>
+  </ol>
+  <aside class="notas"><p>Una por una. Si alguien quiere añadir una sexta, invítale.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Una palabra, otra vez">
+  <div class="sello">💬 en el chat</div>
+  <p class="pregunta">Otra vez, <span class="m">una sola palabra</span>: ¿qué sientes ahora cuando oyes «inteligencia artificial»?</p>
+  <p class="pregunta f mt" style="font-size:54px;color:var(--violeta)">¿Y «computación cuántica»?</p>
+  <aside class="notas"><p>Compáralas con las del principio de la sesión. Suele haber menos miedo y menos magia, y más curiosidad. Coméntalo.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Pregunta para llevarse">
+  <div class="sello">🎒 para llevarse</div>
+  <p class="pregunta">¿Qué problema te gustaría que resolvieran juntos los bits, las neuronas y los qubits?</p>
+  <p class="pregunta f mt" style="font-size:54px;color:var(--texto)">¿Y qué decisión no deberíamos <span class="m">delegar nunca</span> en ninguno de ellos?</p>
+  <aside class="notas"><p>No hace falta responder ahora. Recuerda la Declaración de Roma: el dedo humano en el botón.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Gracias">
+  <h1 style="font-size:130px"><span class="c">Gracias</span></h1>
+  <div class="fila mt2" style="gap:60px;justify-content:center">
+    <img src="img/libros/portada_metropolis.jpg" style="height:420px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)" alt="De Metrópolis a ChatGPT">
+    <img src="img/libros/portada_maquinas.jpg" style="height:420px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)" alt="Máquinas que aprenden de nosotros">
+  </div>
+  <p class="tenue mt" style="font-size:30px">Muchas de las historias de hoy vienen de <i>De Metrópolis a ChatGPT</i> y <i>Máquinas que aprenden de nosotros</i>.</p>
+  <aside class="notas"><p>Turno abierto de preguntas si queda tiempo.</p></aside>
+</section>
+
+</div>
+<script src="js/demos/comun.js"></script>
+<script src="js/demos/ml.js"></script>
+<script src="js/demos/complejidad.js"></script>
+<script src="js/demos/cuantica.js"></script>
+<script src="js/motor.js"></script>
+</body>
+</html>

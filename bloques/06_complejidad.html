@@ -1,0 +1,161 @@
+<!-- ===================== 6 · COMPLEJIDAD ===================== -->
+<section class="slide bloque" data-bloque="6 · Entender no es resolver" data-inicio="185" data-acento="ambar">
+  <div class="img-bloque" style="background-image:url(img/generadas/06_portada.jpg), url(img/libros/niveles.jpg)"></div>
+  <div class="hora">3:05</div>
+  <div class="num">6</div>
+  <h1>Entender no es resolver</h1>
+  <p class="lema">La complejidad computacional, o por qué hay problemas que nadie, ni humano ni máquina, puede resolver a escala</p>
+  <aside class="notas"><p>Bloque «fascinante»: aquí se descubre que la dificultad tiene leyes. Mucho juego con la demo del viajante.</p></aside>
+</section>
+
+<section class="slide" data-t="El problema del viajante">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">un problema que entiende un niño</div>
+      <h2>El repartidor</h2>
+      <p>Una furgoneta tiene que visitar <b>n</b> ciudades y volver al almacén. ¿Cuál es la ruta <b>más corta</b>?</p>
+      <p class="f">Lo entendemos perfectamente. Sabemos escribir el algoritmo en tres líneas:</p>
+      <div class="terminal f" style="font-size:28px">para cada orden posible de las ciudades:<br>&nbsp;&nbsp;mide la ruta<br>quédate con la más corta</div>
+    </div>
+    <img class="img" src="img/libros/ciudad.jpg" alt="">
+  </div>
+  <aside class="notas"><p>El problema del viajante (TSP). Pregunta: ¿cuántas rutas hay con 5 ciudades? ¿y con 20? Que adivinen antes de la demo.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: el viajante">
+  <h2 style="margin-bottom:20px">Probemos todas las rutas</h2>
+  <div class="flex1" data-demo="viajante"></div>
+  <aside class="notas"><p>Con 6–8 ciudades pulsa «fuerza bruta»: la encuentra al instante. Sube el deslizador despacio: 10 → menos de 1 ms; 15 → 43 s; 20 → 2 años; 25 → 10 millones de años; 28 → más que la edad del universo a mil millones por segundo. Con el mayor supercomputador (10¹⁸/s) solo ganas unas pocas ciudades más. A partir de ahí la máquina «sabe» perfectamente qué hacer… y no puede hacerlo.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Entender ≠ resolver">
+  <p class="grande">Entender un problema a la perfección y poder resolverlo a escala son <span class="r">cosas distintas</span>.</p>
+  <p class="f tenue mt" style="font-size:36px">Y la segunda no depende de lo listo que seas, sino de <b>cómo crece</b> el problema.</p>
+  <aside class="notas"><p>Frase central del bloque.</p></aside>
+</section>
+
+<section class="slide" data-acento="ambar" data-t="Demo: cómo crecen los problemas">
+  <h2 style="margin-bottom:20px">Cómo crecen los problemas</h2>
+  <div class="flex1" data-demo="crecimiento"></div>
+  <aside class="notas"><p>Escala logarítmica: cada línea horizontal es multiplicar por mucho. n, n², n³ (polinómicos) se quedan tranquilos; 2ⁿ y n! se disparan y cruzan «la edad del universo» con n ridículamente pequeños. Mueve el deslizador a 200.</p></aside>
+</section>
+
+<section class="slide" data-t="Polinómico frente a exponencial">
+  <h2>Dos tipos de problemas</h2>
+  <div class="cols">
+    <div class="tarjeta v f">
+      <h3>«Fáciles» (polinómicos, P)</h3>
+      <p>El tiempo crece como n, n², n³…</p>
+      <ul class="peq"><li>ordenar una lista</li><li>la ruta más corta entre dos puntos (GPS)</li><li>multiplicar números</li><li>saber si un número es primo</li></ul>
+    </div>
+    <div class="tarjeta m f">
+      <h3>«Difíciles» (exponenciales)</h3>
+      <p>Con lo mejor que conocemos, el tiempo crece como 2ⁿ o n!</p>
+      <ul class="peq"><li>la ruta del repartidor por todas las ciudades</li><li>horarios con restricciones</li><li>empaquetar cajas óptimamente</li><li>factorizar números enormes</li></ul>
+    </div>
+  </div>
+  <aside class="notas"><p>Sorpresa: saber si un número es primo es fácil (AKS, 2002), pero encontrar sus factores parece difícil. La diferencia entre comprobar y encontrar es el siguiente tema.</p></aside>
+</section>
+
+<section class="slide" data-t="NP: comprobar vs encontrar">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">NP</div>
+      <h2>Fácil de comprobar, difícil de encontrar</h2>
+      <p class="f">Un sudoku resuelto se comprueba en segundos. Encontrar la solución puede costar horas.</p>
+      <p class="f">¿15 = 3 × 5? Se comprueba al instante. ¿Cuáles son los factores de un número de 600 cifras?</p>
+      <p class="f">NP = problemas cuya solución, si te la dan, <b>se verifica rápido</b>.</p>
+    </div>
+    <div class="f" style="display:grid;grid-template-columns:repeat(9,1fr);gap:2px;font-family:var(--mono);font-size:30px;text-align:center;background:var(--ambar);padding:4px;border-radius:10px;aspect-ratio:1">
+      <span style="background:#0c131b">5</span><span style="background:#0c131b">3</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">7</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">1</span><span style="background:#0c131b">9</span><span style="background:#0c131b">5</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b">9</span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">3</span>
+      <span style="background:#0c131b">4</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b">3</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">1</span>
+      <span style="background:#0c131b">7</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">2</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">6</span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b">6</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">2</span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">4</span><span style="background:#0c131b">1</span><span style="background:#0c131b">9</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">5</span>
+      <span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">8</span><span style="background:#0c131b"></span><span style="background:#0c131b"></span><span style="background:#0c131b">7</span><span style="background:#0c131b">9</span>
+    </div>
+  </div>
+  <aside class="notas"><p>NP no significa «no polinómico» sino «polinómico no determinista»: si alguien adivinara la solución, comprobarla sería rápido.</p></aside>
+</section>
+
+<section class="slide" data-t="P frente a NP">
+  <div class="cols t">
+    <div>
+      <div class="etiqueta">la pregunta del millón (literal)</div>
+      <h2>¿P = NP?</h2>
+      <p class="f">¿Todo lo que se comprueba rápido se puede también <b>encontrar</b> rápido?</p>
+      <p class="f">Es uno de los siete Problemas del Milenio del Instituto Clay: <span class="a">un millón de dólares</span>.</p>
+      <p class="f">Casi todos los expertos creen que <b>no</b>. Nadie lo ha demostrado.</p>
+    </div>
+    <div class="tarjeta m f">
+      <h3>NP-completos</h3>
+      <p>Desde 1971 (Cook) sabemos que miles de problemas difíciles son <b>el mismo problema disfrazado</b>: rutas, horarios, empaquetado, circuitos, sudokus gigantes…</p>
+      <p>Resuelve uno eficientemente y los habrás resuelto todos.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Si P = NP, la criptografía caería y la creatividad matemática se automatizaría (encontrar demostraciones sería tan fácil como comprobarlas). Por eso se cree que P ≠ NP.</p></aside>
+</section>
+
+<section class="slide" data-t="Ajedrez, Go y el universo">
+  <h2>Jugar bien no es resolver el juego</h2>
+  <div class="cols3">
+    <div class="tarjeta c f"><div class="cifra" style="font-size:80px">~10⁴⁴</div><div class="cifra-pie">posiciones legales del ajedrez</div></div>
+    <div class="tarjeta m f"><div class="cifra" style="font-size:80px;color:var(--magenta)">~10¹⁷⁰</div><div class="cifra-pie">posiciones legales del Go</div></div>
+    <div class="tarjeta a f"><div class="cifra" style="font-size:80px;color:var(--ambar)">~10⁸⁰</div><div class="cifra-pie">átomos en el universo observable</div></div>
+  </div>
+  <p class="f mt">Deep Blue y AlphaGo <b>no</b> resolvieron sus juegos: los juegan mejor que nadie usando <em>heurísticas</em> (atajos que suelen funcionar).</p>
+  <aside class="notas"><p>Las damas sí se resolvieron (Schaeffer, 2007: tablas con juego perfecto). El ajedrez no se resolverá probablemente nunca por fuerza bruta. Heurística: lo que hacen las redes neuronales es, en el fondo, aprender heurísticas extraordinarias.</p></aside>
+</section>
+
+<section class="slide" data-t="El peligro: confundir entender con resolver">
+  <h2>El peligro</h2>
+  <ul style="max-width:1500px">
+    <li class="f">Un LLM puede escribir un algoritmo <b>correcto</b> que tardaría más que la edad del universo. Y explicártelo con total seguridad</li>
+    <li class="f">«Una superinteligencia lo resolverá todo»: si P ≠ NP, <span class="m">ninguna inteligencia</span> esquiva el muro exponencial. Solo encuentra mejores atajos</li>
+    <li class="f">Plegar proteínas, diseñar fármacos, optimizar redes eléctricas: formularlos bien es el principio, no el final</li>
+    <li class="f">Hay sistemas caóticos (el tiempo atmosférico) donde un error mínimo en el dato inicial crece sin remedio</li>
+  </ul>
+  <aside class="notas"><p>Mensaje: la complejidad es una ley de la naturaleza del cálculo, como la termodinámica lo es de la energía. No se negocia con más inteligencia. Se negocia con <b>otra forma de calcular</b>, con <b>más recursos</b>, o con <b>aproximaciones</b>. Esas son las tres salidas de los bloques 7, 8 y 10.</p></aside>
+</section>
+
+<section class="slide pincelada" data-t="Pincelada: el mapa de la complejidad">
+  <h2>El mapa de la dificultad</h2>
+  <div class="cols t">
+    <svg viewBox="0 0 900 620" style="width:100%">
+      <g font-family="Space Grotesk, Inter, sans-serif" font-weight="600">
+        <ellipse cx="430" cy="320" rx="410" ry="280" fill="rgba(143,161,179,.06)" stroke="#8fa1b3" stroke-width="2"/>
+        <text x="430" y="70" text-anchor="middle" fill="#8fa1b3" font-size="30">PSPACE</text>
+        <ellipse cx="360" cy="340" rx="250" ry="200" fill="rgba(255,61,154,.08)" stroke="#ff3d9a" stroke-width="3"/>
+        <text x="200" y="210" fill="#ff3d9a" font-size="34">NP</text>
+        <ellipse cx="340" cy="380" rx="130" ry="110" fill="rgba(124,240,106,.12)" stroke="#7cf06a" stroke-width="3"/>
+        <text x="300" y="395" fill="#7cf06a" font-size="40">P</text>
+        <path d="M150 470 Q160 540 300 540" stroke="#ff3d9a" stroke-width="6" fill="none" stroke-dasharray="4 8"/>
+        <text x="120" y="575" fill="#ff3d9a" font-size="22">NP-completos (viajante, sudoku…)</text>
+        <g class="f">
+          <ellipse cx="500" cy="360" rx="230" ry="160" fill="rgba(169,139,255,.16)" stroke="#a98bff" stroke-width="4"/>
+          <text x="640" y="270" fill="#a98bff" font-size="42">BQP</text>
+          <circle cx="530" cy="330" r="10" fill="#a98bff"/><text x="548" y="338" fill="#e8eef4" font-size="22">factorizar</text>
+          <circle cx="620" cy="420" r="10" fill="#a98bff"/><text x="638" y="428" fill="#e8eef4" font-size="22">simular moléculas</text>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <p class="f"><span class="vi">BQP</span>: lo que un ordenador cuántico resuelve eficientemente.</p>
+      <p class="f">Contiene a P. Incluye problemas que creemos difíciles clásicamente (factorizar, simular la naturaleza).</p>
+      <p class="f"><b>No</b> se cree que contenga a los NP-completos.</p>
+      <p class="f tenue peq">Mapa según lo que se conjetura hoy: casi ninguna de estas fronteras está demostrada.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Pincelada muy importante: desactiva el mito «el cuántico prueba todas las soluciones a la vez y resuelve el viajante». No. Aparece una región nueva, pero no se come el mapa. Lo desarrollaremos en el bloque 8.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Debate: fácil de entender, imposible de calcular">
+  <div class="sello">💬 debate · 8 min</div>
+  <p class="pregunta">¿Qué problema de <span class="m">tu campo</span> es fácil de entender pero imposible de calcular?</p>
+  <div class="pistas"><span>horarios de un hospital</span><span>diseño de un fármaco</span><span>rutas de reparto</span><span>la cartera de inversión óptima</span><span>predecir una pandemia</span></div>
+  <div class="cols" style="margin-top:40px;align-items:center"><div class="crono" data-min="8"></div><div class="ruleta" style="transform:scale(.75);transform-origin:center"></div></div>
+  <aside class="notas"><p>Usa la formación de base de cada participante (tabla de presentaciones) para personalizar. Pregunta de seguimiento: ¿cómo se resuelve hoy en la práctica? Casi siempre con heurísticas, aproximaciones o fuerza bruta en un supercomputador. Esto lleva al bloque 7.</p></aside>
+</section>

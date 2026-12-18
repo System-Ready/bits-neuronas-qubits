@@ -1,0 +1,173 @@
+<!-- ===================== 0 · APERTURA ===================== -->
+<section class="slide centro" data-bloque="0 · Apertura" data-inicio="0" data-t="Portada">
+  <div class="etiqueta">sesión inspiracional · 5 horas</div>
+  <h1 style="font-size:150px"><span class="c">Bits</span>, <span class="m">neuronas</span><br>y <span class="vi">qubits</span></h1>
+  <p class="tenue mt" style="font-size:40px">Inteligencia artificial, computación cuántica<br>y lo que pasa cuando se encuentran</p>
+  <aside class="notas">
+    <p>Antes de empezar: pulsa <b>T</b> para arrancar el reloj de sesión y <b>N</b> para abrir esta ventana de notas. Comparte solo la pestaña de las diapositivas.</p>
+    <p>No te presentes todavía. Empieza directamente con la historia: el impacto funciona mejor sin preámbulo.</p>
+  </aside>
+</section>
+
+<section class="slide fondo-img" data-t="MIT, 1966">
+  <div class="fondo" style="background-image:url(img/libros/eliza.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">MIT · 1966</div>
+    <h2>Un profesor escribe un programa para demostrar que las máquinas <em>no</em> pueden conversar</h2>
+    <p class="f">Se llama Joseph Weizenbaum. El programa, <b>ELIZA</b>.</p>
+    <p class="f">Imita a un psicoterapeuta: devuelve como pregunta lo que le escribes.</p>
+  </div>
+  <aside class="notas">
+    <p>Cuéntalo despacio, como un cuento. Weizenbaum lo concibió casi como una <b>parodia</b>: quería enseñar lo superficial que era la comunicación persona-máquina.</p>
+    <p>Lo contamos en <i>De Metrópolis a ChatGPT</i>, cap. de los años 60.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Diálogo con ELIZA">
+  <div class="etiqueta">una conversación real (traducida)</div>
+  <div class="terminal" style="font-size:38px;max-width:1500px">
+    <span class="tt">ELIZA · 1966</span>
+    <div class="f"><span class="u">&gt; Los hombres son todos iguales.</span></div>
+    <div class="f">¿EN QUÉ SENTIDO?</div>
+    <div class="f"><span class="u">&gt; Siempre nos están molestando por una cosa u otra.</span></div>
+    <div class="f">¿PUEDES PENSAR EN UN EJEMPLO CONCRETO?</div>
+    <div class="f"><span class="u">&gt; Bueno, mi novio me hizo venir aquí.</span></div>
+    <div class="f">TU NOVIO TE HIZO VENIR AQUÍ.</div>
+    <div class="f"><span class="u">&gt; Dice que estoy deprimida casi siempre.</span></div>
+    <div class="f">SIENTO OÍR QUE ESTÁS DEPRIMIDA.<span class="cursor"></span></div>
+  </div>
+  <aside class="notas">
+    <p>Es el ejemplo del artículo original de Weizenbaum (1966). Ve revelando línea a línea. Pregunta retórica: «¿parece que entiende?».</p>
+  </aside>
+</section>
+
+<section class="slide centro" data-t="La secretaria">
+  <p class="grande">Su secretaria, que lo había visto programarlo, le pidió que <span class="r">saliera de la sala</span>.</p>
+  <p class="f tenue mt" style="font-size:40px">Quería hablar con ELIZA <b>en privado</b>.</p>
+  <aside class="notas">
+    <p>Pausa. Deja que se rían o que se inquieten. Luego: Weizenbaum quedó tan perturbado que dedicó el resto de su carrera a advertir contra los usos deshumanizadores de la informática.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Cómo funcionaba ELIZA">
+  <h2>¿Qué había dentro?<span class="sub">Ninguna comprensión. Solo reglas de reformulación.</span></h2>
+  <div class="cols">
+    <div>
+      <div class="terminal" style="font-size:30px">
+        <span class="tt">REGLA</span>
+        si aparece <span class="u">«mi X me Y»</span><br>→ responde <span class="u">«¿Quién más en tu familia te Y?»</span>
+      </div>
+      <div class="terminal f mt" style="font-size:30px">
+        <span class="u">&gt; Mi madre me odia.</span><br>¿QUIÉN MÁS EN TU FAMILIA TE ODIA?
+      </div>
+    </div>
+    <div>
+      <ul>
+        <li class="f">Buscar una palabra clave</li>
+        <li class="f">Cambiar «yo» por «tú»</li>
+        <li class="f">Devolverlo como pregunta</li>
+        <li class="f">Si no encuentra nada: <b>«Háblame más de eso»</b></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notas"><p>El punto: con un mecanismo trivial, los humanos <b>proyectamos</b> comprensión. Guarda esta idea: volverá con los LLM, que son infinitamente más sofisticados, pero el riesgo de proyección es el mismo.</p></aside>
+</section>
+
+<section class="slide fondo-img" data-t="30 de noviembre de 2022">
+  <div class="fondo" style="background-image:url(img/libros/caja.jpg)"></div>
+  <div class="sobre">
+    <div class="etiqueta">30 de noviembre de 2022</div>
+    <h2>Una página web con una caja de texto</h2>
+    <p class="f"><span class="cifra" style="font-size:90px">1 millón</span><br>de usuarios en cinco días</p>
+    <p class="f"><span class="cifra" style="font-size:90px;color:var(--magenta)">100 millones</span><br>en dos meses</p>
+  </div>
+  <aside class="notas"><p>La adopción más rápida de una tecnología de consumo de la historia. Cien años de ficción esperando a la máquina que habla… y llega como servicio web con versión gratuita.</p></aside>
+</section>
+
+<section class="slide centro" data-t="El eslabón débil">
+  <p class="cita" style="text-align:left">El eslabón débil de la conversación con las máquinas no es la máquina. Somos nosotros, y nuestras inagotables ganas de que alguien nos escuche.</p>
+  <p class="autor" style="align-self:flex-start;padding-left:178px">— <i>De Metrópolis a ChatGPT</i></p>
+  <aside class="notas"><p>Cita de nuestro libro. Hemos respondido exactamente como Weizenbaum temió en 1966, multiplicado por cien millones.</p></aside>
+</section>
+
+<section class="slide" data-t="La promesa de hoy">
+  <h2>Hoy vamos a abrir la caja</h2>
+  <div class="cols3 flex1" style="align-items:stretch">
+    <div class="tarjeta c f"><span class="icono">⌁</span><h3>Bits</h3><p>Qué es calcular, qué es fácil y qué es imposible a escala.</p></div>
+    <div class="tarjeta m f"><span class="icono">◉</span><h3>Neuronas</h3><p>Cómo aprende una máquina, qué hay dentro de un ChatGPT y qué le falta.</p></div>
+    <div class="tarjeta vi f"><span class="icono">◐</span><h3>Qubits</h3><p>Un modo de calcular que usa otras leyes de la física, y lo que puede aportar a la IA.</p></div>
+  </div>
+  <p class="f mt tenue">Y al final: qué ocurre cuando los tres círculos se cruzan.</p>
+  <aside class="notas"><p>Promesa de viaje: entender, no memorizar jerga. Seremos técnicos y rigurosos, pero sin usar el vocabulario para confundir.</p></aside>
+</section>
+
+<section class="slide" data-t="Mapa del día">
+  <h2>Mapa del día</h2>
+  <table class="t peq">
+    <tr><th>hora</th><th>bloque</th><th>hora</th><th>bloque</th></tr>
+    <tr><td class="mono c">0:00</td><td>Apertura y presentaciones</td><td class="mono c">2:45</td><td>5 · Agentes y razonamiento simulado</td></tr>
+    <tr><td class="mono c">0:30</td><td>1 · Cien años de máquinas pensantes</td><td class="mono c">3:05</td><td>6 · Entender ≠ resolver: complejidad</td></tr>
+    <tr><td class="mono c">1:00</td><td>2 · Los ladrillos del aprendizaje</td><td class="mono c">3:30</td><td>7 · IA y supercomputación</td></tr>
+    <tr><td class="mono c">1:35</td><td>3 · Dentro de un transformer</td><td class="mono c">3:50</td><td>8 · Computación cuántica</td></tr>
+    <tr><td class="mono c">2:00</td><td>4 · Por qué no es (todavía) una IAG</td><td class="mono c">4:15</td><td>9 · Modelos de computación</td></tr>
+    <tr><td class="mono a">2:25</td><td class="a">☕ Descanso (20 min)</td><td class="mono c">4:30</td><td>10 · Bits, neuronas y qubits juntos</td></tr>
+  </table>
+  <aside class="notas"><p>Cada ~30 min hay un encargo o un debate. No hace falta leer la tabla; basta con decir que habrá descanso a mitad.</p></aside>
+</section>
+
+<section class="slide" data-t="Reglas del juego">
+  <h2>Reglas del juego</h2>
+  <div class="cols">
+    <ul>
+      <li class="f">📷 Cámara encendida: hablamos con caras, no con iconos</li>
+      <li class="f">💬 El chat está siempre abierto: preguntas, objeciones, ocurrencias</li>
+      <li class="f">🎲 Habrá rondas: os daré la palabra por turno</li>
+      <li class="f">🙋 No hay preguntas tontas. Hay preguntas que nadie se atrevió a hacer</li>
+    </ul>
+    <div class="tarjeta vi f">
+      <h3>Atención a este símbolo</h3>
+      <div style="display:flex;align-items:center;gap:30px">
+        <div style="width:90px;height:90px;flex:none;border-radius:50%;border:3px solid var(--violeta);box-shadow:0 0 30px rgba(169,139,255,.55);background:radial-gradient(circle at 50% 30%, var(--violeta) 0 8px, transparent 9px), linear-gradient(var(--violeta),var(--violeta)) center/3px 100% no-repeat"></div>
+        <p style="margin:0">Cuando aparezca, os estaré dejando una <b>pincelada cuántica</b>. Guardadlas: al final las juntaremos.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notas"><p>Explica el distintivo violeta: hilo conductor de la sesión. La cuántica se siembra desde el principio para que el final no llegue de golpe.</p></aside>
+</section>
+
+<!-- ===================== PRESENTACIONES ===================== -->
+<section class="slide actividad" data-bloque="Presentaciones" data-inicio="8" data-t="Ronda de presentaciones">
+  <div class="sello">🎤 ronda de presentaciones</div>
+  <p class="pregunta">¿Quién eres y qué te trae aquí?</p>
+  <div class="cols4 mt2">
+    <div class="tarjeta a"><h3>1</h3><p>Nombre</p></div>
+    <div class="tarjeta a"><h3>2</h3><p>Formación de base</p></div>
+    <div class="tarjeta a"><h3>3</h3><p>Qué te interesa o te inquieta de la IA</p></div>
+    <div class="tarjeta a"><h3>4</h3><p>Tu nivel de 0 a 5 en <span class="c">IA</span>, <span class="a">ML clásico</span> y <span class="vi">cuántica</span></p></div>
+  </div>
+  <p class="tenue mt peq">0 = «nunca he oído hablar de ello» · 3 = «lo entiendo y lo uso» · 5 = «trabajo en ello»</p>
+  <aside class="notas">
+    <p>Unos 60–90 segundos por persona. Empieza tú para marcar el tono y la duración.</p>
+    <p>Mientras hablan, rellena la tabla de la diapositiva siguiente; los gráficos del grupo se actualizan solos. Los nombres alimentan la ruleta de turnos de toda la sesión.</p>
+  </aside>
+</section>
+
+<section class="slide" data-t="Tabla de participantes">
+  <h2 style="margin-bottom:24px">Quiénes somos</h2>
+  <div class="flex1" data-demo="participantes"></div>
+  <aside class="notas"><p>Escribe aquí mientras cada persona se presenta. Se guarda en este navegador (localStorage). Al acabar, comenta el perfil del grupo: dónde está el nivel medio y cómo vas a adaptar el ritmo.</p></aside>
+</section>
+
+<section class="slide centro" data-t="Ruleta de turnos">
+  <div class="etiqueta">turno de palabra</div>
+  <div class="ruleta"></div>
+  <aside class="notas"><p>Ruleta genérica: úsala aquí para ordenar las presentaciones o vuelve a esta diapositiva cuando la necesites (O → índice). Cada actividad tiene su propia ruleta.</p></aside>
+</section>
+
+<section class="slide debate" data-t="Calentamiento: una palabra">
+  <div class="sello">💬 calentamiento · en el chat</div>
+  <p class="pregunta">Escribe <span class="m">una sola palabra</span>: ¿qué sientes cuando oyes «inteligencia artificial»?</p>
+  <p class="pregunta f mt" style="font-size:54px;color:var(--violeta)">¿Y cuando oyes «computación cuántica»?</p>
+  <div class="pistas"><span>curiosidad</span><span>miedo</span><span>hype</span><span>trabajo</span><span>magia</span><span>…</span></div>
+  <aside class="notas"><p>Lee algunas en voz alta. Suele salir más miedo con la IA y más misterio o magia con la cuántica. Anótalo: al cierre volveremos a preguntar.</p></aside>
+</section>
