@@ -1,5 +1,7 @@
 # Bits, neuronas y qubits
 
+Autor: **Ginés Carrascal de las Heras**
+
 Presentación HTML para una sesión inspiracional online de 5 horas sobre IA, *machine learning* y computación cuántica: 182 diapositivas numeradas y 25 interactivos. No tiene dependencias; solo usa Google Fonts si hay conexión y, si no, tira de las fuentes del sistema.
 
 ## Uso
@@ -37,3 +39,7 @@ GitHub Pages es **público** para cualquiera que tenga la URL. Para controlar cu
 - desde un repositorio privado (requiere GitHub Pro o Team), activa Pages solo cuando quieras dar acceso.
 
 Los datos de los participantes (tabla y ruleta) se guardan solo en el navegador de quien presenta (localStorage); no se publican.
+
+## Copyright
+
+© 2026 Ginés Carrascal de las Heras. Todos los derechos reservados. Queda prohibida la reproducción, distribución o modificación de este material sin autorización expresa del autor.
