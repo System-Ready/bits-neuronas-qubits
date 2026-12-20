@@ -37,3 +37,16 @@ GitHub Pages es **público** para cualquiera que tenga la URL. Para controlar cu
 - desde un repositorio privado (requiere GitHub Pro o Team), activa Pages solo cuando quieras dar acceso.
 
 Los datos de los participantes (tabla y ruleta) se guardan solo en el navegador de quien presenta (localStorage); no se publican.
+
+## Versión PDF
+
+```
+python3 herramientas/generar_pdf.py            # → bits-neuronas-qubits.pdf (~36 MB)
+python3 herramientas/generar_pdf.py --calidad 55   # más ligero
+```
+
+Captura cada diapositiva con Chrome sin interfaz, con todos los fragmentos visibles y las demos en su estado inicial; tarda unos 3 minutos. Necesita macOS (usa `sips`) y Google Chrome. El PDF no se versiona: se publica como recurso de una *release*:
+
+```
+gh release create vX.Y bits-neuronas-qubits.pdf --title "…" --notes "…"
+```
